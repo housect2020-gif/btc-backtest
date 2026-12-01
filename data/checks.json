@@ -1,0 +1,94 @@
+{
+  "run_at": "2026-12-01T17:22:43+00:00",
+  "demo": false,
+  "cities": {
+    "tokyo": {
+      "name": "Tokyo",
+      "status": "verified",
+      "notes": [],
+      "verified": [
+        "7203.T",
+        "6758.T",
+        "6501.T",
+        "7974.T"
+      ],
+      "disputed": []
+    },
+    "hong-kong": {
+      "name": "Hong Kong",
+      "status": "verified",
+      "notes": [],
+      "verified": [
+        "0939.HK"
+      ],
+      "disputed": []
+    },
+    "london": {
+      "name": "London",
+      "status": "verified",
+      "notes": [],
+      "verified": [
+        "AZN.L",
+        "ULVR.L",
+        "GSK.L",
+        "REL.L",
+        "DGE.L",
+        "LSEG.L"
+      ],
+      "disputed": []
+    },
+    "frankfurt": {
+      "name": "Frankfurt",
+      "status": "verified",
+      "notes": [],
+      "verified": [
+        "ALV.DE",
+        "MUV2.DE"
+      ],
+      "disputed": []
+    },
+    "new-york": {
+      "name": "New York",
+      "status": "verified",
+      "notes": [],
+      "verified": [
+        "AAPL",
+        "AMZN",
+        "V"
+      ],
+      "disputed": []
+    },
+    "toronto": {
+      "name": "Toronto",
+      "status": "verified",
+      "notes": [],
+      "verified": [
+        "CNR.TO",
+        "BN.TO",
+        "CP.TO"
+      ],
+      "disputed": []
+    }
+  },
+  "verified": {
+    "7203.T": "tokyo",
+    "6758.T": "tokyo",
+    "6501.T": "tokyo",
+    "7974.T": "tokyo",
+    "0939.HK": "hong-kong",
+    "AZN.L": "london",
+    "ULVR.L": "london",
+    "GSK.L": "london",
+    "REL.L": "london",
+    "DGE.L": "london",
+    "LSEG.L": "london",
+    "ALV.DE": "frankfurt",
+    "MUV2.DE": "frankfurt",
+    "AAPL": "new-york",
+    "AMZN": "new-york",
+    "V": "new-york",
+    "CNR.TO": "toronto",
+    "BN.TO": "toronto",
+    "CP.TO": "toronto"
+  }
+}

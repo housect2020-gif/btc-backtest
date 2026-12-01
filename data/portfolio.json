@@ -1,0 +1,22 @@
+{
+  "start_date": "2026-12-01",
+  "start_value": 1000,
+  "cash": 1000,
+  "positions": {},
+  "history": [
+    {
+      "date": "2026-12-01",
+      "value": 1000,
+      "benchmark_value": 1000.0
+    }
+  ],
+  "benchmark": {
+    "ticker": "SPY",
+    "start_price": 737.37
+  },
+  "next_id": 6,
+  "realized_pl": 0.0,
+  "demo": false,
+  "value": 1000,
+  "updated_at": "2026-12-01T17:22:43+00:00"
+}

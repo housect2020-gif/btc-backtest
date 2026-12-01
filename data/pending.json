@@ -1,0 +1,52 @@
+[
+  {
+    "ticker": "LSEG.L",
+    "city": "london",
+    "side": "Buy",
+    "amount_usd": 200.0,
+    "reason": "#1 worldwide: +18.4% over 3 months, above 50-day average",
+    "id": 1,
+    "created": "2026-12-01",
+    "issue": 1
+  },
+  {
+    "ticker": "6758.T",
+    "city": "tokyo",
+    "side": "Buy",
+    "amount_usd": 200.0,
+    "reason": "#2 worldwide: +17.0% over 3 months, above 50-day average",
+    "id": 2,
+    "created": "2026-12-01",
+    "issue": 1
+  },
+  {
+    "ticker": "AZN.L",
+    "city": "london",
+    "side": "Buy",
+    "amount_usd": 200.0,
+    "reason": "#3 worldwide: +16.1% over 3 months, above 50-day average",
+    "id": 3,
+    "created": "2026-12-01",
+    "issue": 1
+  },
+  {
+    "ticker": "DGE.L",
+    "city": "london",
+    "side": "Buy",
+    "amount_usd": 200.0,
+    "reason": "#4 worldwide: +15.6% over 3 months, above 50-day average",
+    "id": 4,
+    "created": "2026-12-01",
+    "issue": 1
+  },
+  {
+    "ticker": "REL.L",
+    "city": "london",
+    "side": "Buy",
+    "amount_usd": 198.5,
+    "reason": "#5 worldwide: +14.8% over 3 months, above 50-day average",
+    "id": 5,
+    "created": "2026-12-01",
+    "issue": 1
+  }
+]
