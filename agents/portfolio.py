@@ -22,6 +22,7 @@ import argparse
 import datetime as dt
 
 import github_api
+import supabase_api
 from common import DATA, FAKE, limits, load, markets, save, today, utcnow
 
 PF_FILE = DATA / "portfolio.json"
@@ -145,11 +146,16 @@ class Desk:
 
     # ------------------------------------------------------------ approvals
     def process_approvals(self, value, kill_switch):
+        # Website clicks (Supabase) and GitHub Issue replies both count.
+        # If both exist for the same order, the website click wins.
+        self.supa_rows = supabase_api.unprocessed()
+        web = supabase_api.decisions_by_order(self.supa_rows)
         keep, issues = [], {}
         for o in self.pending:
             issues.setdefault(o.get("issue"), []).append(o)
         for issue, orders in issues.items():
             decisions = github_api.read_decisions(issue, [o["id"] for o in orders])
+            decisions.update({i: d for i, d in web.items() if i in {o["id"] for o in orders}})
             left = 0
             for o in orders:
                 d = decisions.get(o["id"])
@@ -272,6 +278,7 @@ class Desk:
         save(PF_FILE, self.pf)
         save(PENDING_FILE, self.pending)
         save(LEDGER_FILE, self.ledger)
+        supabase_api.mark_processed(getattr(self, "supa_rows", []))
         self.report(value, day_change, kill_switch, new_waiting)
 
     def issue_body(self, orders):
