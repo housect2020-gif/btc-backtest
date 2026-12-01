@@ -63,6 +63,14 @@ button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radi
 button[aria-pressed=false]{background:transparent;color:var(--ink)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .approve{border:2px solid var(--red);border-radius:14px;padding:18px;background:var(--bg)}
+.authbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px;padding:12px 14px;background:var(--panel);border-radius:12px}
+.authbar input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 220px;max-width:340px}
+.authbar input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btns button{min-height:40px;padding:6px 12px}
+button.no{background:transparent;color:var(--ink)}
+button:disabled{opacity:.5;cursor:wait}
+.msg{font-weight:600;margin:10px 0 0}.msg.bad{color:var(--redt)}.msg.ok{color:var(--ok)}
 code{background:var(--panel);padding:2px 6px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
 .flow div{border-top:4px solid var(--ink);padding-top:10px}.flow div.you{border-top-color:var(--red)}
@@ -129,6 +137,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <footer class="band"><div class="wrap"><p style="margin:0">Paper trading only: no real money and no broker connection. Educational, not financial advice. Data from a free source can be late or wrong, which is why the checker exists.</p></div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -194,13 +203,62 @@ function board(){
     <div><span class="pill ${sc}">Checker: ${esc(st)}</span>${sig&&sig.problems.length?` <span class="pill s-warn">${sig.problems.length} data problem${sig.problems.length>1?"s":""}</span>`:""}</div>
     ${pk}</article>`;}).join("");
 }
+let sb=null,session=null,busy=false,poll=null;const sent=new Map();
+async function initAuth(){
+  const cfg=await get("config/site.json");
+  const key=cfg&&cfg.supabase_publishable_key;
+  if(!cfg||!key||key.startsWith("PASTE")||!window.supabase){S.auth="off";return;}
+  S.cfg=cfg;S.auth="on";
+  try{
+    sb=window.supabase.createClient(cfg.supabase_url,key);
+    const {data}=await sb.auth.getSession();session=data.session;
+    sb.auth.onAuthStateChange((_e,s)=>{session=s;pending();});
+    if(location.hash.includes("access_token"))history.replaceState(null,"",location.pathname+location.search);
+  }catch(e){S.auth="off";}
+}
+function authBar(){
+  if(S.auth!=="on")return `<p class="note">Approve and Decline buttons appear here once Supabase is set up (config/site.json). Until then, reply on the GitHub Issue.</p>`;
+  if(!session)return `<form class="authbar" id="signin"><label for="em" style="font-weight:600">Sign in to approve:</label><input id="em" type="email" required placeholder="you@example.com" autocomplete="email"><button type="submit">Email me a sign-in link</button></form>`;
+  return `<div class="authbar"><span>Signed in as <b>${esc(session.user.email)}</b></span><button type="button" class="no" id="signout">Sign out</button></div>`;
+}
 function pending(){
   const P=S.pending||[],L=S.limits||{};
-  if(!P.length){$("pending").innerHTML=`<p>Nothing is waiting. When the desk wants to place an order over ${usd(L.approval_over_usd)}, it appears here and in a GitHub Issue.</p>`;return;}
-  const issues=[...new Set(P.map(p=>p.issue).filter(Boolean))];
-  $("pending").innerHTML=`<div class="approve"><table class="stack"><thead><tr><th>ID</th><th>Side</th><th>Stock</th><th>Market</th><th>Amount</th><th>Why</th></tr></thead><tbody>${
-    P.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.side)}</td><td><b>${esc(p.ticker)}</b></td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td class="n">${usd(p.amount_usd)}</td><td>${esc(p.reason)}</td></tr>`).join("")}</tbody></table>
-    <p style="margin:14px 0 0">To decide, reply on the GitHub Issue${issues.length>1?"s":""} ${issues.map(n=>{const u=issueUrl(n);return u?`<a href="${esc(u)}">#${esc(n)}</a>`:"#"+esc(n)}).join(", ")} with <code>approve all</code>, <code>decline all</code>, or IDs like <code>approve ${esc(P[0].id)}</code>. Orders expire after ${esc(L.pending_expires_after_days)} days.</p></div>`;
+  const can=S.auth==="on"&&!!session;
+  let html=authBar();
+  if(!P.length){html+=`<p>Nothing is waiting. When the desk wants to place an order over ${usd(L.approval_over_usd)}, it appears here and in a GitHub Issue.</p>`;}
+  else{
+    const issues=[...new Set(P.map(p=>p.issue).filter(Boolean))];
+    const open=P.filter(p=>!sent.has(p.id));
+    html+=`<div class="approve">${can&&open.length?`<div class="btns" style="margin-bottom:12px"><button type="button" data-all="approve">Approve all (${open.length})</button><button type="button" class="no" data-all="decline">Decline all</button></div>`:""}
+    <table class="stack"><thead><tr><th>ID</th><th>Side</th><th>Stock</th><th>Market</th><th>Amount</th><th>Why</th>${can?"<th>Your call</th>":""}</tr></thead><tbody>${
+    P.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.side)}</td><td><b>${esc(p.ticker)}</b></td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td class="n">${usd(p.amount_usd)}</td><td>${esc(p.reason)}</td>${can?`<td>${sent.has(p.id)?`<span class="pill ${sent.get(p.id)==="approve"?"s-ok":"s-bad"}">${sent.get(p.id)==="approve"?"Approve sent":"Decline sent"}</span>`:`<div class="btns"><button type="button" data-id="${esc(p.id)}" data-d="approve">Approve</button><button type="button" class="no" data-id="${esc(p.id)}" data-d="decline">Decline</button></div>`}</td>`:""}</tr>`).join("")}</tbody></table>
+    <p class="msg" id="dmsg" hidden></p>
+    <p class="note" style="margin:12px 0 0">${can?"Or r":"R"}eply on the GitHub Issue${issues.length>1?"s":""} ${issues.map(n=>{const u=issueUrl(n);return u?`<a href="${esc(u)}">#${esc(n)}</a>`:"#"+esc(n)}).join(", ")} with <code>approve all</code>, <code>decline all</code>, or IDs like <code>approve ${esc(P[0].id)}</code>. Orders expire after ${esc(L.pending_expires_after_days)} days.</p></div>`;
+  }
+  $("pending").innerHTML=html;
+  const f=$("signin");
+  if(f)f.addEventListener("submit",async ev=>{ev.preventDefault();const b=f.querySelector("button");b.disabled=true;
+    const {error}=await sb.auth.signInWithOtp({email:$("em").value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
+    b.disabled=false;f.insertAdjacentHTML("afterend",`<p class="msg ${error?"bad":"ok"}">${esc(error?"Couldn't send the link: "+error.message:"Check your email and click the link. It brings you back here, signed in.")}</p>`);});
+  const so=$("signout");if(so)so.addEventListener("click",()=>sb.auth.signOut());
+  $("pending").querySelectorAll("button[data-id]").forEach(b=>b.addEventListener("click",()=>decide([{order_id:+b.dataset.id,decision:b.dataset.d}])));
+  $("pending").querySelectorAll("button[data-all]").forEach(b=>b.addEventListener("click",()=>decide((S.pending||[]).filter(p=>!sent.has(p.id)).map(p=>({order_id:+p.id,decision:b.dataset.all})))));
+}
+function say(t,kind){const m=$("dmsg");if(!m)return;m.hidden=false;m.className="msg "+(kind||"");m.textContent=t;}
+async function decide(list){
+  if(busy||!list.length)return;busy=true;
+  $("pending").querySelectorAll(".approve button").forEach(b=>b.disabled=true);
+  say("Sending…");
+  let res;
+  try{res=await sb.functions.invoke(S.cfg.decide_function||"decide",{body:{decisions:list}});}catch(e){res={error:e};}
+  busy=false;
+  if(res.error){let t=res.error.message||"unknown error";try{const b=await res.error.context.json();if(b&&b.error)t=b.error;}catch(e){}
+    pending();say("Not sent: "+t,"bad");return;}
+  list.forEach(d=>sent.set(d.order_id,d.decision));pending();
+  const d=res.data||{};
+  say(d.desk_started?"Saved. The desk is processing it now. This page refreshes on its own in about a minute.":`Saved, but GitHub didn't start the desk (status ${d.github_status}). It will be handled at the next daily run. Check the GH_TOKEN secret.`,d.desk_started?"ok":"bad");
+  clearInterval(poll);let n=0;
+  poll=setInterval(async()=>{n++;await load();if(n>=12||!(S.pending||[]).some(p=>sent.has(p.id))){clearInterval(poll);}},20000);
 }
 function positions(){
   const pos=Object.entries((S.pf&&S.pf.positions)||{});
@@ -225,6 +283,7 @@ function limits(){
   $("limits").innerHTML=items.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b??"—")}</dd></div>`).join("");
 }
 async function load(){
+  if(!S.auth)await initAuth();
   const [markets,lim,pf,pend,ledger,checks]=await Promise.all(["config/markets.json","config/limits.json","data/portfolio.json","data/pending.json","data/ledger.json","data/checks.json"].map(get));
   Object.assign(S,{markets:markets||{},limits:lim,pf,pending:pend||[],ledger:ledger||[],checks,sig:{}});
   const sigs=await Promise.all(order.map(c=>get(`data/signals/${c}.json`)));
