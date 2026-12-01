@@ -1,0 +1,68 @@
+# Checker + portfolio agents. Runs once a day after the last markets close,
+# and again whenever you reply on an approval Issue.
+name: Desk (checker + portfolio)
+
+on:
+  schedule:
+    - cron: "17 22 * * 1-5"   # after New York and Toronto agents
+  workflow_dispatch:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: desk-data
+  cancel-in-progress: false
+
+jobs:
+  desk:
+    # Only react to comments written by you (the repo owner).
+    if: github.event_name != 'issue_comment' || github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Checker agent
+        if: github.event_name != 'issue_comment'
+        run: python agents/checker.py
+
+      - name: Portfolio agent (full daily run)
+        if: github.event_name != 'issue_comment'
+        run: python agents/portfolio.py | tee desk_output.txt
+
+      - name: Portfolio agent (process your approval replies)
+        if: github.event_name == 'issue_comment'
+        run: python agents/portfolio.py --approvals-only | tee desk_output.txt
+
+      - name: Show results on the run page
+        if: always()
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat desk_output.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save account and log to the repo
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Desk run: ${{ github.event_name }}"
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

@@ -1,0 +1,88 @@
+# City market agents. Each city runs on its own, about 20-50 minutes after
+# its stock market closes (times below are UTC, Monday to Friday).
+# They only analyse and report; they never trade.
+name: City market agents
+
+on:
+  schedule:
+    - cron: "13 7 * * 1-5"    # Tokyo      (closes 06:30 UTC)
+    - cron: "43 8 * * 1-5"    # Hong Kong  (closes 08:00 UTC)
+    - cron: "53 16 * * 1-5"   # London     (closes 16:30 UTC in winter)
+    - cron: "7 17 * * 1-5"    # Frankfurt  (closes 16:30 UTC in winter)
+    - cron: "23 21 * * 1-5"   # New York   (closes 21:00 UTC in winter)
+    - cron: "37 21 * * 1-5"   # Toronto    (closes 21:00 UTC in winter)
+  workflow_dispatch:
+    inputs:
+      city:
+        description: "Which city agent to run"
+        type: choice
+        default: all
+        options: [all, tokyo, hong-kong, london, frankfurt, new-york, toronto]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desk-data
+  cancel-in-progress: false
+
+jobs:
+  market-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Pick the city for this run
+        id: pick
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          CHOICE: ${{ inputs.city }}
+        run: |
+          case "$SCHEDULE" in
+            "13 7 * * 1-5")  CITIES="tokyo" ;;
+            "43 8 * * 1-5")  CITIES="hong-kong" ;;
+            "53 16 * * 1-5") CITIES="london" ;;
+            "7 17 * * 1-5")  CITIES="frankfurt" ;;
+            "23 21 * * 1-5") CITIES="new-york" ;;
+            "37 21 * * 1-5") CITIES="toronto" ;;
+            *) CITIES="${CHOICE:-all}" ;;
+          esac
+          if [ "$CITIES" = "all" ]; then
+            CITIES="tokyo hong-kong london frankfurt new-york toronto"
+          fi
+          echo "cities=$CITIES" >> "$GITHUB_OUTPUT"
+
+      - name: Run city agent(s)
+        env:
+          CITIES: ${{ steps.pick.outputs.cities }}
+        run: |
+          FAILED=""
+          for c in $CITIES; do
+            echo "::group::$c"
+            python agents/market_agent.py --city "$c" || FAILED="$FAILED $c"
+            echo "::endgroup::"
+          done
+          if [ -n "$FAILED" ]; then echo "::warning::No usable data for:$FAILED"; fi
+
+      - name: Save reports to the repo
+        env:
+          CITIES: ${{ steps.pick.outputs.cities }}
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Market agents: $CITIES"
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
