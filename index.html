@@ -84,20 +84,41 @@ footer{background:#0d0f11;color:#c9d0d6}footer a{color:#eef1f3}
 @media(max-width:960px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.board,.flow{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+
+[hidden]{display:none!important}
+.lede{font-size:18px;color:var(--mute)}
+.gate{max-width:760px}
+.gatebox{background:var(--panel);border-radius:16px;padding:22px;display:grid;gap:14px;margin-top:22px}
+.gatebox .authbar{margin:0;padding:0;background:none}
+button.google{justify-self:start;font-size:17px;padding:10px 22px;min-height:48px}
+nav .navbtn{min-height:36px;padding:4px 12px;border-color:var(--bg);background:transparent;color:var(--bg);font-size:14px}
+#navlinks{display:flex;flex-wrap:wrap;gap:4px 18px}
+.cash{display:flex;gap:6px;align-items:center}
+.cash input{font:inherit;font-size:16px;width:110px;min-height:40px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.cash input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cash button{min-height:40px;padding:6px 12px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <nav><div class="wrap"><b><i></i>Global Paper Desk</b>
-<a href="#markets">Markets</a><a href="#approvals">Approvals</a><a href="#positions">Positions</a><a href="#log">Log</a><a href="#how">How it works</a><a href="console.html">Practice console</a><a href="explained.html">Bitcoin test</a></div></nav>
+<span id="navlinks" hidden><a href="#markets">Markets</a><a href="#approvals">Approvals</a><a href="#positions">Positions</a><a href="#log">Log</a><a href="#how">How it works</a><a href="#admin" id="navadmin" hidden>Admin</a><a href="explained.html">Bitcoin test</a></span>
+<button type="button" class="navbtn" id="signout" hidden>Sign out</button></div></nav>
 <div class="demo" id="demo" hidden>Simulated test data, not real market prices.</div>
 
+<section class="band" id="gate"><div class="wrap gate">
+<h1>A private paper-trading desk, run by agents</h1>
+<p class="lede">Six city agents scan the world's stock markets each day and propose trades for your own paper account. Members only.</p>
+<div id="gatebox" class="gatebox"><p class="note">Loading…</p></div>
+</div></section>
+
+<div id="app" hidden>
 <section class="band"><div class="wrap">
-<h1>Six city agents scan the world's markets each day. You approve every trade over $50.</h1>
-<p class="note" id="updated">Loading the desk…</p>
+<h1>Your desk: six city agents scan the world's markets each day. You approve every trade over $50.</h1>
+<p class="note" id="updated"></p>
 <div class="kpis" id="kpis"></div>
-<div class="fig" id="fig"><svg id="chart" role="img" aria-label="Paper account value compared with the S&amp;P 500"></svg><div class="empty" id="chartEmpty" hidden></div></div>
-<div class="legend"><span><i style="background:var(--ink)"></i>Paper account</span><span><i style="background:var(--red)"></i>Same money in the S&amp;P 500 (SPY)</span></div>
+<div class="fig" id="fig"><svg id="chart" role="img" aria-label="Your paper account value compared with the S&amp;P 500"></svg><div class="empty" id="chartEmpty" hidden></div></div>
+<div class="legend"><span><i style="background:var(--ink)"></i>Your paper account</span><span><i style="background:var(--red)"></i>Same money in the S&amp;P 500 (SPY)</span></div>
 </div></section>
 
 <section class="band alt" id="markets"><div class="wrap">
@@ -119,7 +140,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="band" id="log"><div class="wrap">
 <h2>Activity log</h2>
-<p>Every order the desk considered: proposed, executed, declined, expired, rejected by a limit, or skipped.</p>
+<p>Every order the desk considered for you: proposed, executed, declined, expired, rejected by a limit, or skipped.</p>
 <div class="filters" id="filters"></div>
 <div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Stock</th><th>Market</th><th>Side</th><th class="n">Amount</th><th>Status</th><th>Reason</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div></section>
@@ -129,13 +150,20 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="flow">
 <div><h3>1. City agents</h3><p>Six independent programs, one per market. Each downloads its prices, rejects bad data and ranks stocks by the written rule.</p></div>
 <div><h3>2. Checker</h3><p>Re-downloads every pick and re-calculates it. If the numbers don't match, or a price jumped 20% in a day, the pick is disputed and can't be traded.</p></div>
-<div><h3>3. Portfolio + risk</h3><p>Picks the strongest verified stocks worldwide and checks every order against the hard limits below, in code.</p></div>
-<div class="you"><h3>4. You</h3><p>Orders over the approval amount open a GitHub Issue. Reply <code>approve all</code>, <code>decline 7</code> and so on.</p></div>
+<div><h3>3. Portfolio + risk</h3><p>Runs each member's private account: picks the strongest verified stocks worldwide and checks every order against the hard limits below.</p></div>
+<div class="you"><h3>4. You</h3><p>Orders over the approval amount wait here for your Approve or Decline. Nobody else can see or decide on your desk.</p></div>
 </div>
-<p style="margin-top:18px"><b>The rule:</b> a stock qualifies if its price is above its 50-day average and up over 3 months. The desk holds the strongest five worldwide, sells when one drops below its average or falls well out of the top list, and compares itself with the S&amp;P 500.</p>
-<h3 style="margin-top:22px">Hard limits (edit config/limits.json on GitHub to change)</h3>
+<p style="margin-top:18px"><b>The rule:</b> a stock qualifies if its price is above its 50-day average and up over 3 months. Each desk holds the strongest five worldwide, sells when one drops below its average or falls well out of the top list, and compares itself with the S&amp;P 500.</p>
+<h3 style="margin-top:22px">Hard limits</h3>
 <dl id="limits"></dl>
 </div></section>
+
+<section class="band" id="admin" hidden><div class="wrap">
+<h2>Admin: members</h2>
+<p>New people who sign in wait here until you approve them. Starting cash applies when their desk is created, at the first daily run after approval (weekdays around 5–6 PM New York time).</p>
+<div id="members"></div>
+</div></section>
+</div>
 
 <footer class="band"><div class="wrap"><p style="margin:0">Paper trading only: no real money and no broker connection. Educational, not financial advice. Data from a free source can be late or wrong, which is why the checker exists.</p></div></footer>
 
@@ -145,33 +173,77 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const usd=v=>v==null||isNaN(v)?"—":"$"+Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const pct=v=>v==null||isNaN(v)?"—":(v>=0?"+":"")+(v*100).toFixed(1)+"%";
+const pct=v=>v==null||isNaN(v)||!isFinite(v)?"—":(v>=0?"+":"")+(v*100).toFixed(1)+"%";
 const cls=v=>v>0?"up":v<0?"dn":"";
 const get=p=>fetch(p+"?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
 const order=["tokyo","hong-kong","london","frankfurt","new-york","toronto"];
-const S={};
-const host=location.hostname.endsWith("github.io")?{o:location.hostname.split(".")[0],r:location.pathname.split("/")[1]}:null;
-const issueUrl=n=>host&&n?`https://github.com/${encodeURIComponent(host.o)}/${encodeURIComponent(host.r)}/issues/${encodeURIComponent(n)}`:null;
+const S={markets:{},sig:{}};
+let sb=null,session=null,me=null,busy=false,poll=null;const sent=new Map();
+const home=location.origin+location.pathname;
 
 function ago(iso){if(!iso)return"never";const m=(Date.now()-new Date(iso))/60000;
   if(m<1)return"just now";if(m<60)return Math.round(m)+" min ago";if(m<1440)return Math.round(m/60)+" h ago";return Math.round(m/1440)+" days ago";}
+function cleanUrl(){if(/[#&?](access_token|code|error)=/.test(location.href))history.replaceState(null,"",location.pathname);}
 
-function kpis(){
-  const pf=S.pf,L=S.limits||{};
-  if(!pf){$("kpis").innerHTML=`<div class="kpi" style="grid-column:1/-1"><span>Account</span><b>Not started yet</b></div>`;return;}
-  const h=pf.history||[],last=h[h.length-1]||{};
-  const since=pf.value/pf.start_value-1;
-  const bench=last.benchmark_value?last.benchmark_value/pf.start_value-1:null;
-  const k=[["Paper account",usd(pf.value),""],["Since "+esc(pf.start_date),pct(since),cls(since)],
-    ["S&P 500 same period",pct(bench),cls(bench)],["Cash",usd(pf.cash),""],["Waiting for you",String((S.pending||[]).length),(S.pending||[]).length?"dn":""]];
-  $("kpis").innerHTML=k.map(([a,b,c])=>`<div class="kpi"><span>${a}</span><b class="${c}">${esc(b)}</b></div>`).join("");
+/* ---------- gate: who are you? ---------- */
+function gate(html){$("gatebox").innerHTML=html;$("gate").hidden=false;$("app").hidden=true;$("navlinks").hidden=true;$("signout").hidden=!session;}
+function signInBox(msg){
+  gate(`${msg?`<p class="msg bad">${esc(msg)}</p>`:""}
+  <button type="button" class="google" id="g">Continue with Google</button>
+  <form id="mail" class="authbar"><label for="em">or get a sign-in link by email:</label><input id="em" type="email" required placeholder="you@example.com" autocomplete="email"><button type="submit" class="no">Email me a link</button></form>
+  <p class="note">New here? Sign in, and the admin will be asked to approve you.</p>`);
+  $("g").addEventListener("click",async()=>{const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:home}});if(error)signInBox("Google sign-in isn't available: "+error.message);});
+  $("mail").addEventListener("submit",async e=>{e.preventDefault();const b=$("mail").querySelector("button");b.disabled=true;
+    const {error}=await sb.auth.signInWithOtp({email:$("em").value.trim(),options:{emailRedirectTo:home}});b.disabled=false;
+    $("mail").insertAdjacentHTML("afterend",`<p class="msg ${error?"bad":"ok"}">${esc(error?"Couldn't send the link: "+error.message:"Check your email and click the link. It brings you back here.")}</p>`);});
+}
+async function whoAmI(){
+  if(!session){me=null;signInBox();return;}
+  const {data,error}=await sb.from("members").select("*").eq("user_id",session.user.id).maybeSingle();
+  if(error){gate(`<p class="msg bad">Couldn't check your access: ${esc(error.message)}</p>`);return;}
+  me=data;
+  if(!me){gate(`<p>Signed in as <b>${esc(session.user.email)}</b>. Your access request is being set up. Refresh in a moment.</p>`);return;}
+  if(me.status==="pending"){gate(`<p>Signed in as <b>${esc(me.email)}</b>.</p><p class="msg">Waiting for the admin to approve you. Check back later; you'll get your own private paper desk.</p>`);return;}
+  if(me.status==="blocked"){gate(`<p>Signed in as <b>${esc(me.email)}</b>.</p><p class="msg bad">This account doesn't have access.</p>`);return;}
+  $("gate").hidden=true;$("app").hidden=false;$("navlinks").hidden=false;$("signout").hidden=false;
+  $("navadmin").hidden=$("admin").hidden=me.role!=="admin";
+  await load();
 }
 
+/* ---------- data ---------- */
+async function load(){
+  const uid=session.user.id;
+  const pub=Promise.all(["config/markets.json","config/limits.json","data/checks.json"].map(get));
+  const sigs=Promise.all(order.map(c=>get(`data/signals/${c}.json`)));
+  const [acc,ord,led]=await Promise.all([
+    sb.from("accounts").select("data").eq("user_id",uid).maybeSingle(),
+    sb.from("orders").select("*").eq("user_id",uid).eq("status","pending").order("order_id"),
+    sb.from("ledger").select("*").eq("user_id",uid).order("time",{ascending:false}).limit(300)]);
+  const [markets,lim,checks]=await pub;const sg=await sigs;
+  Object.assign(S,{markets:markets||{},limits:lim||{},checks,pf:acc.data?acc.data.data:null,
+    pending:(ord.data||[]).map(o=>({...o,id:o.order_id})),ledger:(led.data||[]).slice().reverse()});
+  order.forEach((c,i)=>S.sig[c]=sg[i]);
+  const err=acc.error||ord.error||led.error;
+  $("demo").hidden=!((S.pf&&S.pf.demo)||sg.some(s=>s&&s.demo));
+  $("updated").textContent=err?"Couldn't load your desk: "+err.message:S.pf?`Signed in as ${me.email}. Your desk was last updated ${ago(S.pf.updated_at)}. Paper money only.`:`Signed in as ${me.email}. Your desk starts at the next daily run (weekdays around 5–6 PM New York time) with ${usd(me.start_cash)} of paper money.`;
+  kpis();drawChart();board();pending();positions();log();limits();
+  if(me.role==="admin")await members();
+}
+
+/* ---------- account ---------- */
+function kpis(){
+  const pf=S.pf;
+  if(!pf){$("kpis").innerHTML=`<div class="kpi" style="grid-column:1/-1"><span>Paper account</span><b>Starts at the next daily run</b></div>`;return;}
+  const h=pf.history||[],last=h[h.length-1]||{};
+  const since=pf.value/pf.start_value-1,bench=last.benchmark_value?last.benchmark_value/pf.start_value-1:null;
+  const k=[["Paper account",usd(pf.value),""],["Since "+pf.start_date,pct(since),cls(since)],["S&P 500 same period",pct(bench),cls(bench)],
+    ["Cash",usd(pf.cash),""],["Waiting for you",String(S.pending.length),S.pending.length?"dn":""]];
+  $("kpis").innerHTML=k.map(([a,b,c])=>`<div class="kpi"><span>${esc(a)}</span><b class="${c}">${esc(b)}</b></div>`).join("");
+}
 const chart=$("chart");
 function drawChart(){
-  const h=(S.pf&&S.pf.history)||[];const W=chart.clientWidth,H=chart.clientHeight;
-  const emp=$("chartEmpty");
-  if(h.length<2){emp.hidden=false;emp.textContent=h.length?"The chart starts after the second daily run.":"No runs yet. The first city agent runs after Tokyo closes.";chart.innerHTML="";return;}
+  const h=(S.pf&&S.pf.history)||[],W=chart.clientWidth,H=chart.clientHeight,emp=$("chartEmpty");
+  if(h.length<2){emp.hidden=false;emp.textContent=h.length?"The chart starts after your desk's second daily run.":"Your chart appears after your desk's first two daily runs.";chart.innerHTML="";return;}
   emp.hidden=true;if(!W||!H)return;
   const vals=h.flatMap(d=>[d.value,d.benchmark_value]).filter(v=>v!=null);
   const lo=Math.min(...vals)*0.995,hi=Math.max(...vals)*1.005,pl=58,pr=14,pt=16,pb=28;
@@ -180,126 +252,119 @@ function drawChart(){
     return pts.length>1?`<polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="6 5"':""} stroke-linejoin="round"/>`:""};
   let grid="";for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3,yy=y(v);
     grid+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/>`+(W>420?`<text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--mute)">$${Math.round(v).toLocaleString()}</text>`:"");}
-  const first=h[0].date,lastd=h[h.length-1].date;
   chart.innerHTML=grid+line("benchmark_value","var(--red)",2,true)+line("value","var(--ink)",3)+
-   `<text x="${pl}" y="${H-8}" font-size="12" fill="var(--mute)">${esc(first)}</text><text x="${W-pr}" y="${H-8}" font-size="12" text-anchor="end" fill="var(--mute)">${esc(lastd)}</text>`;
+   `<text x="${pl}" y="${H-8}" font-size="12" fill="var(--mute)">${esc(h[0].date)}</text><text x="${W-pr}" y="${H-8}" font-size="12" text-anchor="end" fill="var(--mute)">${esc(h[h.length-1].date)}</text>`;
 }
 new ResizeObserver(drawChart).observe(chart);
 
+/* ---------- markets ---------- */
 function isOpen(m){
   const p=new Intl.DateTimeFormat("en-GB",{timeZone:m.timezone,weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
   const g=t=>p.find(x=>x.type===t)?.value;const wd=g("weekday"),hm=g("hour")+":"+g("minute");
   return {open:!["Sat","Sun"].includes(wd)&&hm>=m.open&&hm<m.close,time:hm};
 }
 function board(){
-  const M=S.markets||{};const C=(S.checks&&S.checks.cities)||{};
+  const M=S.markets,C=(S.checks&&S.checks.cities)||{};
   $("board").innerHTML=order.filter(c=>M[c]).map(c=>{
-    const m=M[c],sig=S.sig[c],chk=C[c],o=isOpen(m);
-    const st=chk?chk.status:"not checked yet";
-    const sc=st==="verified"?"s-ok":st==="partly verified"?"s-warn":st==="not checked yet"||st==="not run yet"?"s-off":"s-bad";
+    const m=M[c],sig=S.sig[c],chk=C[c],o=isOpen(m),st=chk?chk.status:"not checked yet";
+    const sc=st==="verified"?"s-ok":st==="partly verified"?"s-warn":/not/.test(st)?"s-off":"s-bad";
     const ver=new Set(chk?chk.verified:[]);
     const picks=sig?sig.stocks.filter(s=>s.rank).sort((a,b)=>a.rank-b.rank).slice(0,3):[];
     const pk=picks.length?`<ul class="picks">${picks.map(s=>`<li><b>${esc(s.ticker)}</b><span class="${cls(s.momentum_3m)}">${pct(s.momentum_3m)} 3 mo${ver.has(s.ticker)?" ✓":""}</span></li>`).join("")}</ul>`:`<p class="note" style="margin:0">${sig?"No stock passes the rule today.":"Agent hasn't run yet."}</p>`;
     return `<article class="city"><header><b>${esc(m.name)}</b><span class="clock">${esc(o.time)} <span class="pill ${o.open?"s-ok":"s-off"}">${o.open?"Open":"Closed"}</span></span></header>
     <div class="note">${esc(m.exchange)} · ${esc(m.currency)} · agent ran ${esc(ago(sig&&sig.run_at))}</div>
-    <div><span class="pill ${sc}">Checker: ${esc(st)}</span>${sig&&sig.problems.length?` <span class="pill s-warn">${sig.problems.length} data problem${sig.problems.length>1?"s":""}</span>`:""}</div>
-    ${pk}</article>`;}).join("");
+    <div><span class="pill ${sc}">Checker: ${esc(st)}</span>${sig&&sig.problems.length?` <span class="pill s-warn">${sig.problems.length} data problem${sig.problems.length>1?"s":""}</span>`:""}</div>${pk}</article>`;}).join("");
 }
-let sb=null,session=null,busy=false,poll=null;const sent=new Map();
-async function initAuth(){
-  const cfg=await get("config/site.json");
-  const key=cfg&&cfg.supabase_publishable_key;
-  if(!cfg||!key||key.startsWith("PASTE")||!window.supabase){S.auth="off";return;}
-  S.cfg=cfg;S.auth="on";
-  try{
-    sb=window.supabase.createClient(cfg.supabase_url,key);
-    const {data}=await sb.auth.getSession();session=data.session;
-    sb.auth.onAuthStateChange((_e,s)=>{session=s;pending();});
-    if(location.hash.includes("access_token"))history.replaceState(null,"",location.pathname+location.search);
-  }catch(e){S.auth="off";}
-}
-function authBar(){
-  if(S.auth!=="on")return `<p class="note">Approve and Decline buttons appear here once Supabase is set up (config/site.json). Until then, reply on the GitHub Issue.</p>`;
-  if(!session)return `<form class="authbar" id="signin"><label for="em" style="font-weight:600">Sign in to approve:</label><input id="em" type="email" required placeholder="you@example.com" autocomplete="email"><button type="submit">Email me a sign-in link</button></form>`;
-  return `<div class="authbar"><span>Signed in as <b>${esc(session.user.email)}</b></span><button type="button" class="no" id="signout">Sign out</button></div>`;
-}
+
+/* ---------- approvals ---------- */
 function pending(){
-  const P=S.pending||[],L=S.limits||{};
-  const can=S.auth==="on"&&!!session;
-  let html=authBar();
-  if(!P.length){html+=`<p>Nothing is waiting. When the desk wants to place an order over ${usd(L.approval_over_usd)}, it appears here and in a GitHub Issue.</p>`;}
-  else{
-    const issues=[...new Set(P.map(p=>p.issue).filter(Boolean))];
-    const open=P.filter(p=>!sent.has(p.id));
-    html+=`<div class="approve">${can&&open.length?`<div class="btns" style="margin-bottom:12px"><button type="button" data-all="approve">Approve all (${open.length})</button><button type="button" class="no" data-all="decline">Decline all</button></div>`:""}
-    <table class="stack"><thead><tr><th>ID</th><th>Side</th><th>Stock</th><th>Market</th><th class="n">Amount</th><th>Why</th>${can?"<th>Your call</th>":""}</tr></thead><tbody>${
-    P.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.side)}</td><td><b>${esc(p.ticker)}</b></td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td class="n">${usd(p.amount_usd)}</td><td>${esc(p.reason)}</td>${can?`<td>${sent.has(p.id)?`<span class="pill ${sent.get(p.id)==="approve"?"s-ok":"s-bad"}">${sent.get(p.id)==="approve"?"Approve sent":"Decline sent"}</span>`:`<div class="btns"><button type="button" data-id="${esc(p.id)}" data-d="approve">Approve</button><button type="button" class="no" data-id="${esc(p.id)}" data-d="decline">Decline</button></div>`}</td>`:""}</tr>`).join("")}</tbody></table>
-    <p class="msg" id="dmsg" hidden></p>
-    <p class="note" style="margin:12px 0 0">${can?"Or r":"R"}eply on the GitHub Issue${issues.length>1?"s":""} ${issues.map(n=>{const u=issueUrl(n);return u?`<a href="${esc(u)}">#${esc(n)}</a>`:"#"+esc(n)}).join(", ")} with <code>approve all</code>, <code>decline all</code>, or IDs like <code>approve ${esc(P[0].id)}</code>. Orders expire after ${esc(L.pending_expires_after_days)} days.</p></div>`;
-  }
-  $("pending").innerHTML=html;
-  const f=$("signin");
-  if(f)f.addEventListener("submit",async ev=>{ev.preventDefault();const b=f.querySelector("button");b.disabled=true;
-    const {error}=await sb.auth.signInWithOtp({email:$("em").value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
-    b.disabled=false;f.insertAdjacentHTML("afterend",`<p class="msg ${error?"bad":"ok"}">${esc(error?"Couldn't send the link: "+error.message:"Check your email and click the link. It brings you back here, signed in.")}</p>`);});
-  const so=$("signout");if(so)so.addEventListener("click",()=>sb.auth.signOut());
+  const P=S.pending,L=S.limits;
+  if(!P.length){$("pending").innerHTML=`<p>Nothing is waiting. When your desk wants to place an order over ${usd(L.approval_over_usd)}, it appears here.</p>`;return;}
+  const open=P.filter(p=>!sent.has(p.id));
+  $("pending").innerHTML=`<div class="approve">${open.length?`<div class="btns" style="margin-bottom:12px"><button type="button" data-all="approve">Approve all (${open.length})</button><button type="button" class="no" data-all="decline">Decline all</button></div>`:""}
+  <table class="stack"><thead><tr><th>ID</th><th>Side</th><th>Stock</th><th>Market</th><th class="n">Amount</th><th>Why</th><th>Your call</th></tr></thead><tbody>${
+  P.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.side)}</td><td><b>${esc(p.ticker)}</b></td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td class="n">${usd(p.amount_usd)}</td><td>${esc(p.reason)}</td><td>${sent.has(p.id)?`<span class="pill ${sent.get(p.id)==="approve"?"s-ok":"s-bad"}">${sent.get(p.id)==="approve"?"Approve sent":"Decline sent"}</span>`:`<div class="btns"><button type="button" data-id="${esc(p.id)}" data-d="approve">Approve</button><button type="button" class="no" data-id="${esc(p.id)}" data-d="decline">Decline</button></div>`}</td></tr>`).join("")}</tbody></table>
+  <p class="msg" id="dmsg" hidden></p><p class="note" style="margin:12px 0 0">Orders with no decision expire after ${esc(L.pending_expires_after_days)} days.</p></div>`;
   $("pending").querySelectorAll("button[data-id]").forEach(b=>b.addEventListener("click",()=>decide([{order_id:+b.dataset.id,decision:b.dataset.d}])));
-  $("pending").querySelectorAll("button[data-all]").forEach(b=>b.addEventListener("click",()=>decide((S.pending||[]).filter(p=>!sent.has(p.id)).map(p=>({order_id:+p.id,decision:b.dataset.all})))));
+  $("pending").querySelectorAll("button[data-all]").forEach(b=>b.addEventListener("click",()=>decide(S.pending.filter(p=>!sent.has(p.id)).map(p=>({order_id:+p.id,decision:b.dataset.all})))));
 }
 function say(t,kind){const m=$("dmsg");if(!m)return;m.hidden=false;m.className="msg "+(kind||"");m.textContent=t;}
 async function decide(list){
   if(busy||!list.length)return;busy=true;
-  $("pending").querySelectorAll(".approve button").forEach(b=>b.disabled=true);
-  say("Sending…");
-  let res;
-  try{res=await sb.functions.invoke(S.cfg.decide_function||"decide",{body:{decisions:list}});}catch(e){res={error:e};}
+  $("pending").querySelectorAll(".approve button").forEach(b=>b.disabled=true);say("Sending…");
+  let res;try{res=await sb.functions.invoke((S.cfg&&S.cfg.decide_function)||"decide",{body:{decisions:list}});}catch(e){res={error:e};}
   busy=false;
   if(res.error){let t=res.error.message||"unknown error";try{const b=await res.error.context.json();if(b&&b.error)t=b.error;}catch(e){}
     pending();say("Not sent: "+t,"bad");return;}
   list.forEach(d=>sent.set(d.order_id,d.decision));pending();
   const d=res.data||{};
-  say(d.desk_started?"Saved. The desk is processing it now. This page refreshes on its own in about a minute.":`Saved, but GitHub didn't start the desk (status ${d.github_status}). It will be handled at the next daily run. Check the GH_TOKEN secret.`,d.desk_started?"ok":"bad");
+  say(d.desk_started?"Saved. The desk is processing it now. This page refreshes on its own in about a minute.":`Saved, but GitHub didn't start the desk (status ${d.github_status}). It will be handled at the next daily run.`,d.desk_started?"ok":"bad");
   clearInterval(poll);let n=0;
-  poll=setInterval(async()=>{n++;await load();if(n>=12||!(S.pending||[]).some(p=>sent.has(p.id))){clearInterval(poll);}},20000);
+  poll=setInterval(async()=>{n++;await load();if(n>=12||!S.pending.some(p=>sent.has(p.id)))clearInterval(poll);},20000);
 }
+
+/* ---------- positions + log + limits ---------- */
 function positions(){
   const pf=S.pf||{},pos=Object.entries(pf.positions||{});
   if(!pos.length){$("pos").innerHTML="<p>No positions yet.</p>";return;}
   const total=pf.value||1,cost=pos.reduce((a,[,p])=>a+(p.cost_usd||0),0),val=pos.reduce((a,[,p])=>a+(p.value_usd||0),0);
   const num=v=>Number(v).toLocaleString("en-US",{maximumFractionDigits:v<1?4:2});
-  $("pos").innerHTML=`<p class="note">Gain starts slightly negative because each purchase paid ${esc(S.limits&&S.limits.cost_per_trade_pct)}% in fees and slippage. Prices are converted to US dollars.</p>
+  $("pos").innerHTML=`<p class="note">Gain starts slightly negative because each purchase paid ${esc(S.limits.cost_per_trade_pct)}% in fees and slippage. Prices are converted to US dollars.</p>
   <table class="stack"><thead><tr><th>Stock</th><th>Market</th><th>Bought</th><th class="n">Shares</th><th class="n">Price</th><th class="n">Cost</th><th class="n">Value</th><th class="n">Gain</th><th class="n">Share of account</th></tr></thead><tbody>${
     pos.map(([t,p])=>`<tr><td><b>${esc(t)}</b></td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td>${esc(p.opened)}</td><td class="n">${esc(num(p.shares))}</td><td class="n">${usd(p.last_price_usd)}</td><td class="n">${usd(p.cost_usd)}</td><td class="n">${usd(p.value_usd)}</td><td class="n ${cls(p.gain_pct)}">${pct(p.gain_pct)}</td><td class="n">${((p.value_usd||0)/total*100).toFixed(1)}%</td></tr>`).join("")}</tbody>
     <tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td><td class="n">${usd(cost)}</td><td class="n">${usd(val)}</td><td class="n ${cls(val/cost-1)}">${pct(val/cost-1)}</td><td class="n">${(val/total*100).toFixed(1)}%</td></tr></tfoot></table>`;
 }
 let filter="all";
 function log(){
-  const all=[...(S.ledger||[])].reverse();
-  const kinds=["all","proposed","executed","declined","expired","rejected","skipped"];
+  const all=[...S.ledger].reverse(),kinds=["all","proposed","executed","declined","expired","rejected","skipped"];
   $("filters").innerHTML=kinds.map(k=>{const n=k==="all"?all.length:all.filter(e=>e.status===k).length;return `<button type="button" data-k="${k}" aria-pressed="${k===filter}">${k[0].toUpperCase()+k.slice(1)} (${n})</button>`}).join("");
   $("filters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.k;log();}));
   const rows=all.filter(e=>filter==="all"||e.status===filter).slice(0,200);
-  $("rows").innerHTML=rows.length?rows.map(e=>`<tr><td class="nw">${esc(new Date(e.time).toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}))}</td><td class="nw"><b>${esc(e.ticker)}</b></td><td class="nw">${esc((S.markets[e.city]||{}).name||e.city)}</td><td>${esc(e.side)}</td><td class="n">${e.amount_usd?usd(e.amount_usd):"—"}</td><td><span class="pill st-${esc(e.status)}">${esc(e.status)}</span></td><td>${esc(e.reason)}</td></tr>`).join(""):`<tr><td colspan="7" class="note">Nothing here yet.</td></tr>`;
+  $("rows").innerHTML=rows.length?rows.map(e=>`<tr><td class="nw">${esc(new Date(e.time).toLocaleString([],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}))}</td><td class="nw"><b>${esc(e.ticker)}</b></td><td class="nw">${esc((S.markets[e.city]||{}).name||e.city)}</td><td>${esc(e.side)}</td><td class="n">${Number(e.amount_usd)?usd(e.amount_usd):"—"}</td><td><span class="pill st-${esc(e.status)}">${esc(e.status)}</span></td><td>${esc(e.reason)}</td></tr>`).join(""):`<tr><td colspan="7" class="note">Nothing here yet.</td></tr>`;
 }
 function limits(){
-  const L=S.limits||{};
-  const items=[["Paper account",usd(L.account_size_usd)],["Stocks held at once",L.max_positions],["Max single order",usd(L.max_order_usd)],
+  const L=S.limits,start=S.pf?S.pf.start_value:me.start_cash;
+  const items=[["Your starting paper money",usd(start)],["Stocks held at once",L.max_positions],["Max single order",usd(L.max_order_usd)],
     ["Max in one stock",(L.max_per_ticker_pct??"—")+"%"],["Needs your approval over",usd(L.approval_over_usd)],["Daily loss kill switch",(L.daily_loss_kill_switch_pct??"—")+"%"],
     ["Max trades per day",L.max_trades_per_day],["Fees + slippage per trade",(L.cost_per_trade_pct??"—")+"%"]];
   $("limits").innerHTML=items.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b??"—")}</dd></div>`).join("");
 }
-async function load(){
-  if(!S.auth)await initAuth();
-  const [markets,lim,pf,pend,ledger,checks]=await Promise.all(["config/markets.json","config/limits.json","data/portfolio.json","data/pending.json","data/ledger.json","data/checks.json"].map(get));
-  Object.assign(S,{markets:markets||{},limits:lim,pf,pending:pend||[],ledger:ledger||[],checks,sig:{}});
-  const sigs=await Promise.all(order.map(c=>get(`data/signals/${c}.json`)));
-  order.forEach((c,i)=>S.sig[c]=sigs[i]);
-  $("demo").hidden=!((pf&&pf.demo)||sigs.some(s=>s&&s.demo));
-  $("updated").textContent=!markets?"Couldn't load the desk's files. This page needs to be opened from your GitHub Pages site.":pf?`Account last updated ${ago(pf.updated_at)}. Paper money only.`:"Waiting for the first daily run. Paper money only.";
-  kpis();drawChart();board();pending();positions();log();limits();
+
+/* ---------- admin ---------- */
+async function members(){
+  const {data,error}=await sb.from("members").select("*").order("requested_at");
+  if(error){$("members").innerHTML=`<p class="msg bad">${esc(error.message)}</p>`;return;}
+  const waiting=data.filter(m=>m.status==="pending").length;
+  $("navadmin").textContent=waiting?`Admin (${waiting})`:"Admin";
+  $("members").innerHTML=`<table class="stack"><thead><tr><th>Email</th><th>Name</th><th>Asked</th><th>Status</th><th>Starting cash</th><th>Actions</th></tr></thead><tbody>${
+    data.map(m=>{const self=m.user_id===session.user.id;
+      const st=`<span class="pill ${m.status==="approved"?"s-ok":m.status==="pending"?"s-warn":"s-bad"}">${esc(m.status)}${m.role==="admin"?" · admin":""}</span>`;
+      const acts=self?`<span class="note">You</span>`:m.status==="pending"?`<button type="button" data-u="${esc(m.user_id)}" data-s="approved">Approve</button><button type="button" class="no" data-u="${esc(m.user_id)}" data-s="blocked">Block</button>`:
+        m.status==="approved"?`<button type="button" class="no" data-u="${esc(m.user_id)}" data-s="blocked">Block</button>`:`<button type="button" class="no" data-u="${esc(m.user_id)}" data-s="approved">Unblock</button>`;
+      return `<tr><td>${esc(m.email)}</td><td>${esc(m.name||"")}</td><td class="nw">${esc(new Date(m.requested_at).toLocaleDateString())}</td><td>${st}</td>
+        <td><div class="cash"><input type="number" min="1" step="1" value="${esc(Number(m.start_cash))}" aria-label="Starting cash for ${esc(m.email)}" data-cash="${esc(m.user_id)}"><button type="button" class="no" data-save="${esc(m.user_id)}">Save</button></div></td>
+        <td><div class="btns">${acts}</div></td></tr>`;}).join("")}</tbody></table><p class="msg" id="amsg" hidden></p>`;
+  const msg=(t,bad)=>{const m=$("amsg");m.hidden=false;m.className="msg "+(bad?"bad":"ok");m.textContent=t;};
+  const upd=async(uid,patch,ok)=>{const {error}=await sb.from("members").update(patch).eq("user_id",uid);if(error)msg("Couldn't save: "+error.message,true);else{await members();msg(ok);}};
+  $("members").querySelectorAll("button[data-s]").forEach(b=>b.addEventListener("click",()=>{const s=b.dataset.s;
+    upd(b.dataset.u,s==="approved"?{status:"approved",approved_at:new Date().toISOString()}:{status:s},s==="approved"?"Approved. Their desk starts at the next daily run.":"Blocked. They can no longer see their desk.");}));
+  $("members").querySelectorAll("button[data-save]").forEach(b=>b.addEventListener("click",()=>{const v=+$("members").querySelector(`input[data-cash="${CSS.escape(b.dataset.save)}"]`).value;
+    if(!(v>0))return msg("Enter an amount above 0.",true);upd(b.dataset.save,{start_cash:v},"Starting cash saved. It applies when their desk is created.");}));
 }
-load();
-setInterval(board,60000);
+
+/* ---------- start ---------- */
+$("signout").addEventListener("click",async()=>{await sb.auth.signOut();location.reload();});
+(async()=>{
+  const cfg=await get("config/site.json");S.cfg=cfg;
+  const key=cfg&&cfg.supabase_publishable_key;
+  if(!key||key.startsWith("PASTE")||!window.supabase){gate(`<p class="msg bad">Sign-in isn't set up yet (config/site.json).</p>`);return;}
+  sb=window.supabase.createClient(cfg.supabase_url,key);
+  const {data}=await sb.auth.getSession();session=data.session;cleanUrl();
+  let last=session&&session.user.id;
+  sb.auth.onAuthStateChange((_e,s)=>{const id=s&&s.user.id;session=s;if(id!==last){last=id;cleanUrl();whoAmI();}});
+  await whoAmI();
+  setInterval(()=>{if(!$("app").hidden)board();},60000);
+})();
 }
 </script>
 </body>
