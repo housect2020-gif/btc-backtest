@@ -22,9 +22,14 @@ Run:  python agents/portfolio.py                  (full daily run)
 
 import argparse
 import datetime as dt
+import os
 
+import notify
 from common import DATA, FAKE, limits, load, markets, today, utcnow
 from store import get_store
+
+_repo = os.environ.get("GITHUB_REPOSITORY", "owner/repo").split("/")
+SITE_URL = f"https://{_repo[0]}.github.io/{_repo[-1]}/"
 
 LEDGER_LOOKBACK_DAYS = 10   # enough for "trades today" and the decline cooldown
 
@@ -52,6 +57,11 @@ class Shared:
 class Desk:
     def __init__(self, member, sh, store, clicks):
         self.uid = member["user_id"]
+        self.email = member.get("email")
+        prefs = store.settings(self.uid) or {}
+        self.approval_over = float(prefs.get("approval_over_usd", sh.L["approval_over_usd"]))
+        self.email_alerts = prefs.get("email_alerts", True)
+        self.kill_switch = False
         self.sh, self.store, self.clicks = sh, store, clicks
         self.L, self.M, self.info = sh.L, sh.M, sh.info
         self.now = utcnow().isoformat()
@@ -237,6 +247,7 @@ class Desk:
         prev = [h for h in self.pf["history"] if h["date"] < self.day]
         day_change = value / prev[-1]["value"] - 1 if prev else 0.0
         kill_switch = day_change <= -self.L["daily_loss_kill_switch_pct"] / 100
+        self.kill_switch, self.day_change = kill_switch, day_change
 
         self.process_approvals(value, kill_switch)
 
@@ -245,12 +256,12 @@ class Desk:
             for o in self.decide(value, kill_switch):
                 o["id"] = self.new_id()
                 o["created"] = self.day
-                if o["amount_usd"] <= self.L["approval_over_usd"]:
-                    o["done_reason"] = f"${self.L['approval_over_usd']} or less, auto-approved: " + o["reason"]
+                if o["amount_usd"] <= self.approval_over:
+                    o["done_reason"] = f"${self.approval_over:,.0f} or less, auto-approved: " + o["reason"]
                     self.execute(o, value, kill_switch)
                 else:
                     self.log("proposed", o["ticker"], o["city"], o["side"], o["amount_usd"],
-                             f"over ${self.L['approval_over_usd']}, waiting for your approval: " + o["reason"], o["id"])
+                             f"over ${self.approval_over:,.0f}, waiting for your approval: " + o["reason"], o["id"])
                     o["status"] = "pending"
                     new_waiting.append(o)
 
@@ -266,7 +277,48 @@ class Desk:
         self.pf["updated_at"] = self.now
 
         self.save(new_waiting)
+        if self.email_alerts:
+            self.alert(value)
         return self.counts
+
+    # ------------------------------------------------------------ email
+    def alert(self, value):
+        new = [e for e in self.ledger[self.log_start:] if e["status"] != "declined"]
+        if not new or not self.email:
+            return
+        groups = [("proposed", f"Waiting for your approval (over ${self.approval_over:,.0f})"),
+                  ("executed", "Executed (paper)"), ("rejected", "Blocked by a risk limit"),
+                  ("expired", "Expired (no decision in time)"), ("skipped", "Skipped")]
+        n = {k: sum(1 for e in new if e["status"] == k) for k, _ in groups}
+        bits = [f"{n['proposed']} need{'s' if n['proposed'] == 1 else ''} your approval" if n["proposed"] else "",
+                f"{n['executed']} executed" if n["executed"] else "",
+                f"{n['rejected']} blocked" if n["rejected"] else "",
+                f"{n['expired']} expired" if n["expired"] else ""]
+        subject = "Paper desk: " + (", ".join(b for b in bits if b) or "update")
+        if self.kill_switch:
+            subject = "Paper desk: daily loss shutoff ON, " + subject[len("Paper desk: "):]
+        start = self.pf["start_value"]
+        lines = [f"Your paper desk, {self.day}", "",
+                 f"Account value: ${value:,.2f} ({(value / start - 1) * 100:+.1f}% since {self.pf['start_date']})"]
+        if self.kill_switch:
+            lines.append(f"The account fell {self.day_change * 100:.1f}% today, so no new buys were placed.")
+        for key, title in groups:
+            rows = [e for e in new if e["status"] == key]
+            if not rows:
+                continue
+            lines += ["", title + ":"]
+            for e in rows:
+                amt = f"${float(e['amount_usd']):,.2f}" if float(e["amount_usd"] or 0) else ""
+                market = self.M.get(e["city"], {}).get("name", e["city"])
+                lines.append(f"  #{e['id'] or '-'}  {e['side']} {e['ticker']} ({market}) {amt}".rstrip())
+                lines.append(f"      {e['reason']}")
+        if n["proposed"]:
+            lines += ["", f"Approve or decline here: {SITE_URL}"]
+        else:
+            lines += ["", f"Your desk: {SITE_URL}"]
+        lines += ["", "Paper trading only: no real money moves.",
+                  "Turn these emails off in Your settings on the desk website."]
+        notify.send(self.email, subject, "\n".join(lines))
 
     def save(self, new_waiting):
         self.store.save_account(self.uid, self.pf)

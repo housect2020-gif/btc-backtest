@@ -16,7 +16,7 @@ import urllib.request
 
 from common import CONFIG, load
 
-TABLES = ("members", "accounts", "orders", "ledger", "decisions")
+TABLES = ("members", "accounts", "orders", "ledger", "decisions", "settings")
 
 
 def now_iso():
@@ -48,12 +48,17 @@ class SupabaseStore:
 
     # members
     def approved_members(self):
-        return self._call("GET", "members", {"status": "eq.approved", "select": "user_id,role,start_cash",
+        return self._call("GET", "members", {"status": "eq.approved", "select": "user_id,email,role,start_cash",
                                              "order": "requested_at.asc"}) or []
 
     def admin_member(self):
         rows = self._call("GET", "members", {"role": "eq.admin", "status": "eq.approved",
                                              "select": "user_id,start_cash", "order": "requested_at.asc"}) or []
+        return rows[0] if rows else None
+
+    # personal settings (approval amount, email alerts); None if never saved
+    def settings(self, uid):
+        rows = self._call("GET", "settings", {"user_id": f"eq.{uid}", "select": "*"}) or []
         return rows[0] if rows else None
 
     # accounts
@@ -114,6 +119,9 @@ class FileStore:
 
     def admin_member(self):
         return next((m for m in self.db["members"] if m["role"] == "admin" and m["status"] == "approved"), None)
+
+    def settings(self, uid):
+        return next((x for x in self.db["settings"] if x["user_id"] == uid), None)
 
     def account(self, uid):
         return next((a["data"] for a in self.db["accounts"] if a["user_id"] == uid), None)
