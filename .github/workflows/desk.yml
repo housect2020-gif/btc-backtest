@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       APPROVAL_RUN: ${{ github.event_name == 'repository_dispatch' }}
     steps:
       - uses: actions/checkout@v4
