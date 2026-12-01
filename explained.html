@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Bitcoin Rule, Explained</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: patient teacher at a newspaper graphics desk; plain words, real numbers.
+IDEA: a price chart on a trading screen, with "hold" and "cash" zones painted on it.
+PICTURE: a large illustrated price line, its 50-day average, and shaded hold zones.
+COLOUR and TYPE: Bitcoin orange accent on white / near-black, steel panels; Inter Tight + Inter.
+LAYOUT: finding title, big picture, three checks, $100 calculator, daily process, glossary.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--ink:light-dark(#111315,#eef0f2);--mute:light-dark(#545b63,#a6aeb6);
+--panel:light-dark(#eef1f4,#1c2024);--line:light-dark(#d5dbe0,#2c3238);
+--btc:#f7931a;--btcd:light-dark(#b86200,#ffb04d);--hold:light-dark(rgba(247,147,26,.16),rgba(247,147,26,.18));
+--good:light-dark(#0b7a43,#4fd18b);--bad:light-dark(#c4261b,#ff6b5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;line-height:1.25}
+p{max-width:68ch;margin:0 0 1em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.lede{font-size:18px;color:var(--mute)}
+.fig{position:relative;min-height:340px;background:var(--panel);border-radius:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 4px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:22px;height:4px;border-radius:2px;display:inline-block}
+.note{font-size:13px;color:var(--mute)}
+.rule{font-size:clamp(19px,2.2vw,23px);font-weight:500;border-left:5px solid var(--btc);padding:4px 0 4px 18px;margin:22px 0;max-width:60ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.alt .card{background:var(--bg)}
+.pass{display:inline-block;font-weight:600;font-size:14px;color:var(--good);margin-bottom:8px}
+.big{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1;white-space:nowrap}
+.vs{color:var(--mute);font-size:15px;margin-top:6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+label{font-weight:600;display:block;margin-bottom:6px}
+input[type=number]{font:inherit;font-size:20px;width:100%;max-width:240px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--btc);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.seg button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bars{display:grid;gap:16px}
+.bar .t{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:6px}
+.bar .t b{white-space:nowrap;font-family:"Inter Tight",sans-serif;font-size:22px}
+.track{height:18px;background:var(--line);border-radius:9px;overflow:hidden}
+.fill{height:100%;border-radius:9px;transition:width .6s ease}
+.answer{background:var(--ink);color:var(--bg);border-radius:14px;padding:24px;margin-top:26px}
+.answer h3{color:var(--btc)}
+.answer p{color:inherit;opacity:.92}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 6px}
+.day{border-radius:8px;padding:8px 4px;text-align:center;font-size:13px;font-weight:600;white-space:nowrap}
+.up{background:rgba(79,209,139,.22)}.dn{background:rgba(255,107,94,.24)}.flat{background:rgba(160,170,180,.22)}
+.flow{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;counter-reset:s}
+.flow li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.flow li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-weight:700;font-family:"Inter Tight",sans-serif}
+.flow li.you{border:2px solid var(--btc)}
+.flow li.you::before{background:var(--btc);color:#111}
+.flow p{margin:0;color:var(--mute)}
+.demo{margin-top:22px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+input[type=range]{width:100%;max-width:420px;accent-color:var(--btc);min-height:44px}
+.verdict{font-weight:600;font-size:18px;margin-top:6px}
+dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:12px 24px;margin:0}
+dt{font-weight:600}dd{margin:0;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin-bottom:8px}
+@media(max-width:860px){.grid3,.calc,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:12px}.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<h1>Your Bitcoin rule beat simply holding Bitcoin, but it won't make money every day</h1>
+<p class="lede">This page explains the results of the test you ran on GitHub, in plain words. Nothing here uses real money.</p>
+<div class="fig" id="fig" role="img" aria-label="Illustration: a zig-zag price line with a smoother average line; shaded zones show when the rule holds Bitcoin"><svg id="hero"></svg></div>
+<div class="legend">
+<span><i class="sw" style="background:var(--ink)"></i>Bitcoin price</span>
+<span><i class="sw" style="background:var(--btc)"></i>50-day average (the smooth line)</span>
+<span><i class="sw" style="background:var(--hold);height:14px"></i>Rule holds Bitcoin</span>
+<span><i class="sw" style="background:transparent;border:1px dashed var(--mute);height:14px"></i>Rule holds cash</span>
+</div>
+<p class="note">Illustration of how the rule works, not real prices.</p>
+<p class="rule">The rule: if today's price is above its average of the last 50 days, own Bitcoin tomorrow. If it's below, sit in cash.</p>
+<p>The idea is that the 50-day average shows the general direction. Above it, Bitcoin is usually climbing, so the rule rides along. Below it, Bitcoin is often falling, so the rule steps aside and avoids the worst crashes.</p>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>Your test checked the rule three ways, and it passed all three</h2>
+<p>"Buy and hold" means buying Bitcoin once and never selling. It's the yardstick: if a rule can't beat it, there's no point in the extra work.</p>
+<div class="grid3">
+<div class="card"><span class="pass">✓ Passed</span><h3>1. Did it beat holding?</h3>
+<div class="big">+46%<span style="font-size:.5em"> a year</span></div>
+<div class="vs">vs +21% a year for holding, 2018 to 2026, after fees</div></div>
+<div class="card"><span class="pass">✓ Passed</span><h3>2. Did it work recently?</h3>
+<div class="big">+27%<span style="font-size:.5em"> a year</span></div>
+<div class="vs">vs +13% a year for holding, 2024 to 2026 only</div></div>
+<div class="card"><span class="pass">✓ Passed</span><h3>3. Was 50 days just lucky?</h3>
+<div class="big">46–48%</div>
+<div class="vs">a year at 40, 50 and 60 days, so the exact number doesn't matter much</div></div>
+</div>
+<p style="margin-top:22px">It also lost less in the bad times. Its worst drop was <b>58%</b>, against <b>77%</b> for holding. Most of its advantage comes from sitting in cash during the big crashes of 2018 and 2022.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>What would $100 have done?</h2>
+<div class="calc">
+<div>
+<label for="amt">Starting amount ($)</label>
+<input id="amt" type="number" min="1" step="1" value="100" inputmode="decimal">
+<div class="seg" role="group" aria-label="Time period">
+<button type="button" data-p="full" aria-pressed="true">2018 to 2026</button>
+<button type="button" data-p="recent" aria-pressed="false">2024 to 2026</button>
+</div>
+<p class="note">From your GitHub results, after fees. Past results, not a promise.</p>
+</div>
+<div class="bars" id="bars"></div>
+</div>
+
+<div class="answer">
+<h3>Would it make money every day? No.</h3>
+<p id="daily"></p>
+<p>Here's what a typical week can look like on $100 while the rule holds Bitcoin. These are made-up but realistic sizes:</p>
+<div class="days" id="week"></div>
+<p style="margin-top:12px">No honest rule makes money every day. This one wins over months, by catching a few big climbs and missing the big crashes. In between, there are many small losing trades when the price wiggles around its average.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<div class="two">
+<div>
+<h2>Your daily automated process, with you as the final say</h2>
+<p>You described several "agents" checking each other each day. They don't need to be AI. Each one can be a small piece of code with one job. Here's how a day would run:</p>
+</div>
+<ol class="flow">
+<li><div><h3>Fetch</h3><p>Download today's Bitcoin closing price.</p></div></li>
+<li><div><h3>Data checker</h3><p>Is the price fresh and sensible, not a glitch? If not, stop for the day.</p></div></li>
+<li><div><h3>Signal</h3><p>Compare the price to its 50-day average: hold Bitcoin, or hold cash?</p></div></li>
+<li><div><h3>Risk checker</h3><p>Is the trade within your limits? Has the account dropped too far? If anything looks wrong, stop.</p></div></li>
+<li class="you"><div><h3>You decide</h3><p>Any trade over $50 waits for your OK. You get a message and approve or decline.</p></div></li>
+<li><div><h3>Log it</h3><p>Record the trade and the account value in a paper-trading log.</p></div></li>
+</ol>
+</div>
+
+<div class="demo">
+<label for="tr">Try it: size of the trade the rule wants to make</label>
+<input id="tr" type="range" min="5" max="200" step="5" value="100">
+<div class="verdict" id="verdict"></div>
+<p class="note" id="vnote" style="margin:6px 0 0"></p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>Why to stay careful</h2>
+<ul class="plain">
+<li>We picked Bitcoin and this rule partly because they're known to have worked before. That hindsight makes the test look better than it is.</li>
+<li>A few long climbs did most of the work. If Bitcoin stops making long trends, the rule stops working.</li>
+<li>About 170 trades in 9 years means lots of small losses, and months in a row where it feels broken.</li>
+<li>Taxes on frequent trades, and worse prices on wild days, would cut into real-life results.</li>
+</ul>
+<p style="margin-top:14px"><b>The next step is paper trading.</b> The system runs every day with fake money for a few months, so you can see whether real life matches the test before any real money is involved.</p>
+</div>
+<div>
+<h2>Words you'll see</h2>
+<dl>
+<dt>Backtest</dt><dd>Replaying a rule on past prices to see how it would have done.</dd>
+<dt>Moving average</dt><dd>The average price of the last 50 days, updated each day. It smooths out the wiggles.</dd>
+<dt>Fees and slippage</dt><dd>The exchange's charge, plus getting a slightly worse price than expected. The test charged 0.15% per trade.</dd>
+<dt>Worst drop</dt><dd>The biggest fall from a high point before recovering. It shows how painful the bad times get.</dd>
+<dt>Paper trading</dt><dd>Running the system for real, but with pretend money.</dd>
+<dt>GitHub Actions</dt><dd>GitHub's computers, which ran your Python program for you when you clicked Run workflow.</dd>
+</dl>
+</div>
+</div>
+</section>
+
+<section class="band alt"><div class="wrap"><p class="note" style="margin:0">Educational research only, not financial advice. Results come from your GitHub test run on 1 December 2026 and don't predict future returns.</p></div></section>
+
+<script>
+{
+const R={full:{label:"2018 to 2026",rule:28.106,hold:5.3952,ddR:.577,ddH:.766,cagr:.462},
+recent:{label:"2024 to 2026",rule:2.030,hold:1.433,ddR:.277,ddH:.531,cagr:.274}};
+let period="full";
+const amt=document.getElementById("amt"),bars=document.getElementById("bars"),daily=document.getElementById("daily");
+const money=v=>"$"+v.toLocaleString("en-US",{maximumFractionDigits:v<10?2:0,minimumFractionDigits:v<10?2:0});
+function render(){
+  const a=Math.max(0,parseFloat(amt.value)||0),p=R[period];
+  const r=a*p.rule,h=a*p.hold,mx=Math.max(r,h,1);
+  const rows=[["50-day rule",r,"var(--btc)"],["Just holding Bitcoin",h,"var(--mute)"]];
+  bars.innerHTML=rows.map(([n,v,c])=>`<div class="bar"><div class="t"><span>${n}</span><b>${money(v)}</b></div><div class="track"><div class="fill" style="width:${(v/mx*100).toFixed(1)}%;background:${c}"></div></div></div>`).join("")+
+  `<p class="note" style="margin:0">Along the way, ${money(a)} would at some point have shrunk to about ${money(a*(1-p.ddR))} with the rule, and ${money(a*(1-p.ddH))} just holding, before recovering.</p>`;
+  const perDay=a*(Math.pow(1+R.recent.cagr,1/365)-1);
+  daily.textContent=`Even in the good recent years, the rule averaged about ${money(perDay)} a day on ${money(a)}. But that's an average, not a daily payment. On a normal day Bitcoin moves roughly 1 to 3%, so ${money(a)} could swing ${money(a*.01)} to ${money(a*.03)} up or down. On days the rule holds cash, nothing happens at all, and the rule only changes position about once or twice a month.`;
+  const wk=[1.8,-2.4,0.6,-1.1,0,0,3.2].map(x=>x*a/100);
+  const lab=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  document.getElementById("week").innerHTML=wk.map((v,i)=>{const cls=v>0?"up":v<0?"dn":"flat";const txt=v===0?"cash":(v>0?"+":"−")+money(Math.abs(v));return `<div class="day ${cls}">${lab[i]}<br>${txt}</div>`}).join("");
+}
+amt.addEventListener("input",render);
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
+  period=b.dataset.p;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render();}));
+render();
+
+const tr=document.getElementById("tr"),verdict=document.getElementById("verdict"),vnote=document.getElementById("vnote");
+function judge(){const v=+tr.value;
+  if(v>50){verdict.textContent=`$${v} trade: waits for your approval`;verdict.style.color="var(--btcd)";}
+  else{verdict.textContent=`$${v} trade: goes through automatically, then logged`;verdict.style.color="var(--good)";}
+  vnote.textContent="With a $100 account, this rule moves the whole $100 in or out each time, so you'd approve every trade, about once or twice a month.";}
+tr.addEventListener("input",judge);judge();
+
+const s=document.getElementById("hero");
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const N=260,price=[];let lv=100;
+for(let i=0;i<N;i++){const trend=Math.sin(i/34)*0.9+Math.sin(i/11)*0.25+0.12;lv*=1+(trend*0.9+(rnd()-.5)*3.2)/100;price.push(lv);}
+const ma=price.map((_,i)=>i<49?null:price.slice(i-49,i+1).reduce((x,y)=>x+y,0)/50);
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const pad={l:12,r:12,t:18,b:18},st=49;
+  const vis=price.slice(st),lo=Math.min(...vis)*.96,hi=Math.max(...vis)*1.03;
+  const x=i=>pad.l+(i-st)/(N-1-st)*(W-pad.l-pad.r),y=v=>pad.t+(1-(v-lo)/(hi-lo))*(H-pad.t-pad.b);
+  let zones="",start=null;
+  for(let i=st+1;i<N;i++){const on=price[i-1]>ma[i-1];
+    if(on&&start===null)start=i;
+    if((!on||i===N-1)&&start!==null){zones+=`<rect x="${x(start).toFixed(1)}" y="0" width="${(x(i)-x(start)).toFixed(1)}" height="${H}" fill="var(--hold)"/>`;start=null;}}
+  const path=a=>a.map((v,i)=>[i,v]).filter(([i,v])=>i>=st&&v!=null).map(([i,v],k)=>(k?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");
+  s.innerHTML=zones+`<path d="${path(price)}" fill="none" stroke="var(--ink)" stroke-width="${W<520?1.4:1.8}" stroke-linejoin="round"/>`+
+  `<path d="${path(ma)}" fill="none" stroke="var(--btc)" stroke-width="${W<520?3:4}" stroke-linecap="round"/>`;};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
