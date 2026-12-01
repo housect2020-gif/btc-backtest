@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Trading Desk</title>
+<title>Global Paper Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: a disciplined trading desk: terse, exact, every rule written down.
-IDEA: the desk's order-routing console; every order passes a row of checkpoints before it can reach a broker.
-PICTURE: the order ticket and its checkpoint chain, live, as the first thing on the page.
-COLOUR and TYPE: steel panels, black, white, alarm red for blocks; Inter Tight 600 + Inter.
-LAYOUT: one dominant console at left, thin agent strips beside it; bands below for limits, rollout, log, rules.
+VOICE: a disciplined trading desk: terse, exact, honest about what is paper.
+IDEA: the desk's wall of screens: one account readout, six city clocks, a blotter.
+PICTURE: the account value line against the S&P 500, large, under the key numbers.
+COLOUR and TYPE: steel panels, black, white, alarm red for blocks and waits; Inter Tight 600 + Inter.
+LAYOUT: readout band, city board in a 3x2 wall, approvals, positions, blotter, rules.
 */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0d0f11,#eef1f3);--mute:light-dark(#4e565e,#a3acb4);
@@ -22,253 +22,219 @@ LAYOUT: one dominant console at left, thin agent strips beside it; bands below f
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:72px}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .45em}
-h1{font-size:clamp(30px,4.2vw,46px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:18px;line-height:1.25}
-p{max-width:68ch;margin:0 0 1em}
-a{color:inherit}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.alt{background:var(--panel)}.dark{background:#0d0f11;color:#eef1f3}
-.note{font-size:13px;color:var(--mute)}
+h1{font-size:clamp(30px,4.2vw,46px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:18px;line-height:1.25}
+p{max-width:68ch;margin:0 0 1em}a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}.note{font-size:13px;color:var(--mute)}
 nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(5vw,16px)}
 nav b{font-family:"Inter Tight",sans-serif;font-size:18px;margin-right:auto;display:flex;align-items:center;gap:8px}
 nav b i{width:10px;height:10px;border-radius:50%;background:var(--red)}
 nav a{text-decoration:none;font-size:14px;padding:10px 2px;opacity:.85}nav a:hover{opacity:1;text-decoration:underline}
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch;margin-top:18px}
-.console{background:var(--steel);border-radius:16px;padding:22px;display:grid;gap:16px}
-.ticket{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.f label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
-input,select{font:inherit;font-size:16px;width:100%;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
-button.ghost{background:transparent;color:var(--ink)}
-.chain{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.chain li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
-.chain .dot{width:20px;height:20px;border-radius:50%;background:var(--line)}
-.chain li.pass .dot{background:var(--ok)}.chain li.fail .dot{background:var(--red)}.chain li.wait .dot{background:var(--wait)}.chain li.skip{opacity:.45}
-.chain .st{font-weight:600;font-size:13px;white-space:nowrap}
-.chain li.pass .st{color:var(--ok)}.chain li.fail .st{color:var(--redt)}.chain li.wait .st{color:var(--wait)}
-.chain small{display:block;color:var(--mute);font-size:13px}
-.verdict{border-radius:12px;padding:16px 18px;background:var(--ink);color:var(--bg)}
-.verdict .v{font-family:"Inter Tight",sans-serif;font-size:clamp(24px,3vw,32px);font-weight:700;line-height:1.1}
-.verdict.block .v{color:#ff6a5f}.verdict.wait .v{color:#ffc04d}.verdict.go .v{color:#4fd18b}
-.verdict .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.verdict .acts button{border-color:var(--bg);background:var(--bg);color:var(--ink)}
-.verdict .acts button.ghost{background:transparent;color:var(--bg)}
-.strips{display:grid;gap:8px;align-content:start}
-.strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;border-top:3px solid var(--ink);padding:10px 0 6px}
-.strip b{font-family:"Inter Tight",sans-serif;font-size:17px}
-.strip span{font-size:13px;color:var(--mute);grid-column:1/-1}
-.strip em{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--panel);white-space:nowrap;align-self:start}
-.strip.you{border-top-color:var(--red)}.strip.you em{background:var(--red);color:#fff}
-.mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.mode button[aria-pressed=false]{background:transparent;color:var(--ink)}
-.limits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.lim{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
-.lim p{font-size:13px;color:var(--mute);margin:6px 0 0}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;counter-reset:r}
-.rule{border-left:4px solid var(--red);padding:4px 0 4px 16px}
-.rule p{margin:0;color:var(--mute)}.rule p b{color:var(--ink)}
-.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:10px}
-.stage{padding:16px 16px 16px 0;border-top:6px solid var(--line);position:relative}
-.stage.done{border-top-color:var(--ok)}.stage.now{border-top-color:var(--red)}
-.stage .tag{font-size:12px;font-weight:700;text-transform:none;color:var(--mute)}
-.stage.done .tag{color:var(--ok)}.stage.now .tag{color:var(--redt)}
-.stage p{font-size:14px;color:var(--mute);margin:0}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.filters button[aria-pressed=false]{background:transparent;color:var(--ink)}
+.demo{background:var(--red);color:#fff;padding:10px max(5vw,16px);font-weight:600;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}
+.kpi{background:var(--bg);padding:14px 16px}
+.kpi span{display:block;font-size:13px;color:var(--mute)}
+.kpi b{font-family:"Inter Tight",sans-serif;font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
+.up{color:var(--ok)}.dn{color:var(--redt)}
+.fig{position:relative;min-height:300px;background:var(--panel);border-radius:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .empty[hidden]{display:none}.fig .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:8px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.city{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start}
+.city header{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.city header b{font-family:"Inter Tight",sans-serif;font-size:22px}
+.clock{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.s-ok{background:rgba(79,209,139,.25)}.s-warn{background:rgba(255,192,77,.32)}.s-bad{background:rgba(232,37,26,.22)}.s-off{background:rgba(160,170,180,.3)}
+.picks{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.picks li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:4px;font-size:15px}
+.picks li span{white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:600}
-td.n{text-align:right;white-space:nowrap}
-.pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
-.p-executed{background:rgba(79,209,139,.25)}.p-proposed{background:rgba(255,192,77,.3)}.p-skipped{background:rgba(160,170,180,.3)}.p-rejected{background:rgba(232,37,26,.22)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
-ul.plain{margin:0;padding-left:20px}ul.plain li{margin-bottom:10px}
-.dark .note,.dark p{color:#c9d0d6}
-.src a{display:block;padding:6px 0;text-decoration:none;border-bottom:1px solid #323940}.src a:hover{text-decoration:underline}
-pre,.scroll{overflow-x:auto}
-@media(max-width:960px){.hero,.two{grid-template-columns:minmax(0,1fr)}.limits{grid-template-columns:repeat(2,minmax(0,1fr))}.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.ticket{grid-template-columns:repeat(2,minmax(0,1fr))}.limits,.road{grid-template-columns:minmax(0,1fr)}nav a{font-size:13px}
+th{font-size:13px;color:var(--mute);font-weight:600}td.n{text-align:right;white-space:nowrap}
+.st-executed{background:rgba(79,209,139,.25)}.st-proposed{background:rgba(255,192,77,.32)}.st-skipped,.st-expired{background:rgba(160,170,180,.3)}.st-rejected,.st-declined{background:rgba(232,37,26,.2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button[aria-pressed=false]{background:transparent;color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.approve{border:2px solid var(--red);border-radius:14px;padding:18px;background:var(--bg)}
+code{background:var(--panel);padding:2px 6px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.flow div{border-top:4px solid var(--ink);padding-top:10px}.flow div.you{border-top-color:var(--red)}
+.flow p{font-size:14px;color:var(--mute);margin:0}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0 0}
+dl div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+dt{font-size:13px;color:var(--mute)}dd{margin:0;font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700}
+footer{background:#0d0f11;color:#c9d0d6}footer a{color:#eef1f3}
+@media(max-width:960px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.board,.flow{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="wrap"><b><i></i>Agent Trading Desk</b>
-<a href="#desk">Console</a><a href="#limits">Limits</a><a href="#rules">House rules</a><a href="#rollout">Rollout</a><a href="#log">Log</a><a href="#watch">Watchouts</a><a href="explained.html">Bitcoin test explained</a></div></nav>
+<nav><div class="wrap"><b><i></i>Global Paper Desk</b>
+<a href="#markets">Markets</a><a href="#approvals">Approvals</a><a href="#positions">Positions</a><a href="#log">Log</a><a href="#how">How it works</a><a href="console.html">Practice console</a><a href="explained.html">Bitcoin test</a></div></nav>
+<div class="demo" id="demo" hidden>Simulated test data, not real market prices.</div>
 
-<section class="band" id="desk"><div class="wrap">
-<h1>Agents propose. Hard limits decide. You approve anything over $50.</h1>
-<p class="note" style="margin:0">Paper-trading console. Type an order and watch it pass, or fail, each checkpoint. No real money and no broker connection.</p>
-<div class="hero">
-<div class="console">
-<div class="ticket">
-<div class="f"><label for="tk">Ticker</label><input id="tk" value="SPY" autocomplete="off"></div>
-<div class="f"><label for="sd">Side</label><select id="sd"><option>Buy</option><option>Sell</option></select></div>
-<div class="f"><label for="am">Amount ($)</label><input id="am" type="number" min="0" step="1" value="120" inputmode="decimal"></div>
-<div class="f"><label for="lt">Loss today (%)</label><input id="lt" type="number" step="0.1" value="0.4" inputmode="decimal"></div>
-</div>
-<ol class="chain" id="chain"></ol>
-<div class="verdict" id="verdict"></div>
-</div>
-<div class="strips">
-<div class="strip"><b>Data agent</b><em>checks prices</em><span>Pulls the close, rejects stale or impossible quotes, enforces the ticker allowlist.</span></div>
-<div class="strip"><b>Signal agent</b><em>proposes</em><span>Applies your written rule (e.g. 50-day average). It can only propose, never place.</span></div>
-<div class="strip"><b>Risk agent</b><em>enforces limits</em><span>Plain code, not AI: order size, position size, trades per day, daily-loss kill switch.</span></div>
-<div class="strip you"><b>You</b><em>final say</em><span>Every order over your threshold waits for your Approve or Decline.</span></div>
-<div class="strip"><b>Execution</b><em>paper now</em><span>Sends the order to the paper account. Live is locked until the rollout says so.</span></div>
-<div class="strip"><b>Auditor</b><em>logs everything</em><span>Records proposed, executed, skipped and rejected orders, and flags rejections for review.</span></div>
-</div>
-</div>
+<section class="band"><div class="wrap">
+<h1>Six city agents scan the world's markets each day. You approve every trade over $50.</h1>
+<p class="note" id="updated">Loading the desk…</p>
+<div class="kpis" id="kpis"></div>
+<div class="fig" id="fig"><svg id="chart" role="img" aria-label="Paper account value compared with the S&amp;P 500"></svg><div class="empty" id="chartEmpty" hidden></div></div>
+<div class="legend"><span><i style="background:var(--ink)"></i>Paper account</span><span><i style="background:var(--red)"></i>Same money in the S&amp;P 500 (SPY)</span></div>
 </div></section>
 
-<section class="band alt" id="limits"><div class="wrap">
-<h2>Hard limits, set before any agent runs</h2>
-<p>These sit in the execution layer, where an order is actually sent. An AI can misread a prompt; it can't talk its way past a number checked in code. Change them and the console above re-checks instantly.</p>
-<div class="limits">
-<div class="lim"><label for="L_acct">Account size ($)</label><input id="L_acct" type="number" min="0"><p>Separate account, only money you can afford to lose.</p></div>
-<div class="lim"><label for="L_max">Max single order ($)</label><input id="L_max" type="number" min="0"><p>Anything bigger is rejected, no exceptions.</p></div>
-<div class="lim"><label for="L_pos">Max per ticker (%)</label><input id="L_pos" type="number" min="0" max="100"><p>Concentration cap as a share of the account.</p></div>
-<div class="lim"><label for="L_loss">Daily loss kill switch (%)</label><input id="L_loss" type="number" min="0" step="0.1"><p>Hit it and all trading stops until tomorrow.</p></div>
-<div class="lim"><label for="L_appr">Approval over ($)</label><input id="L_appr" type="number" min="0"><p>Orders above this wait for you.</p></div>
-<div class="lim"><label for="L_tpd">Max trades per day</label><input id="L_tpd" type="number" min="0"><p>Stops a runaway agent from over-trading.</p></div>
-<div class="lim" style="grid-column:span 2"><label for="L_allow">Allowed tickers (comma separated)</label><input id="L_allow" autocomplete="off"><p>Anything not on the list is rejected by the Data agent.</p></div>
-</div>
-<div class="mode" style="margin-top:18px"><button type="button" class="ghost" id="reset">Reset to defaults</button><span class="note" id="saved"></span></div>
+<section class="band alt" id="markets"><div class="wrap">
+<h2>City agents</h2>
+<p>Each agent runs on its own shortly after its market closes. The checker agent then re-downloads and re-calculates their picks; only verified picks can be traded.</p>
+<div class="board" id="board"></div>
+<p class="note" style="margin-top:12px">Open/closed uses regular hours and ignores public holidays.</p>
 </div></section>
 
-<section class="band" id="rules"><div class="wrap">
-<h2>Five house rules, and how this desk applies each</h2>
-<div class="rules">
-<div class="rule"><h3>1. Regulated account only</h3><p>Orders route through an SEC-registered, FINRA-member broker or a supported platform. <b>Here:</b> paper account first; a regulated broker's agent or API account later.</p></div>
-<div class="rule"><h3>2. Isolate the capital</h3><p>A separate account holding only what you can lose. <b>Here:</b> the Account size limit above is the whole universe the agents can touch.</p></div>
-<div class="rule"><h3>3. Exact trigger-and-action rules</h3><p>Entries, exits, tickers, sizes and timing written down, not vague prompts. <b>Here:</b> "Above the 50-day average: hold. Below: cash. Check once a day at the close."</p></div>
-<div class="rule"><h3>4. Limits in the execution layer</h3><p>Max order, loss caps and concentration enforced where orders are sent, not inside a text prompt. <b>Here:</b> the Risk agent is plain code, and the AI never decides if its own order is within limits.</p></div>
-<div class="rule"><h3>5. Approvals on from day one</h3><p>Confirm early trades by hand; loosen only for small, proven actions after reviewing the log. <b>Here:</b> everything over $50 waits for you.</p></div>
-</div>
+<section class="band" id="approvals"><div class="wrap">
+<h2>Waiting for your approval</h2>
+<div id="pending"></div>
 </div></section>
 
-<section class="band alt" id="rollout"><div class="wrap">
-<h2>Rollout: you're at stage 2</h2>
-<div class="road">
-<div class="stage done"><span class="tag">Done</span><h3>1. Test</h3><p>Backtest passed: Bitcoin 50-day rule beat holding after fees, in 2024–2026 too, and at 40/60 days.</p></div>
-<div class="stage now"><span class="tag">Next</span><h3>2. Paper trade</h3><p>Run the full agent chain daily with fake money for about 3 months. Same rule, tested on stocks like SPY first.</p></div>
-<div class="stage"><span class="tag">Later</span><h3>3. Start small</h3><p>Small real positions. Watch how the agents handle gaps, news days and bad data.</p></div>
-<div class="stage"><span class="tag">Later</span><h3>4. Review and adjust</h3><p>Audit the log weekly. Loosen approvals only for small, repeated actions that have behaved.</p></div>
-</div>
+<section class="band alt" id="positions"><div class="wrap">
+<h2>Positions</h2>
+<div id="pos"></div>
 </div></section>
 
 <section class="band" id="log"><div class="wrap">
-<h2>Activity log: proposed, executed, skipped, rejected</h2>
-<p>Rejections matter most. They show where an agent tried to step outside its rules. Orders you send from the console are added here.</p>
+<h2>Activity log</h2>
+<p>Every order the desk considered: proposed, executed, declined, expired, rejected by a limit, or skipped.</p>
 <div class="filters" id="filters"></div>
-<table class="stack"><thead><tr><th>Time</th><th>Ticker</th><th>Side</th><th>Amount</th><th>Status</th><th>Reason</th></tr></thead><tbody id="rows"></tbody></table>
-<p class="note" style="margin-top:10px">Starting rows are sample entries to show the format.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Time (your clock)</th><th>Stock</th><th>Market</th><th>Side</th><th>Amount</th><th>Status</th><th>Reason</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div></section>
 
-<section class="band alt" id="watch"><div class="wrap two">
-<div>
-<h2>Watchouts</h2>
-<ul class="plain">
-<li><b>AI agents aren't rigid bots.</b> They can read the same situation differently from one run to the next. That's why limits live in code, not in the prompt.</li>
-<li><b>Markets still bite.</b> Slippage, fees, spreads and sudden reversals hit every order, however smart the agent.</li>
-<li><b>Prompt injection.</b> Text an agent reads (news, web pages) can try to override its instructions. A hard limit holds regardless.</li>
-<li><b>You own the outcome.</b> Brokers say plainly that you're responsible for what your agent trades, and losses can include the whole account.</li>
-</ul>
+<section class="band alt" id="how"><div class="wrap">
+<h2>How the agents check each other</h2>
+<div class="flow">
+<div><h3>1. City agents</h3><p>Six independent programs, one per market. Each downloads its prices, rejects bad data and ranks stocks by the written rule.</p></div>
+<div><h3>2. Checker</h3><p>Re-downloads every pick and re-calculates it. If the numbers don't match, or a price jumped 20% in a day, the pick is disputed and can't be traded.</p></div>
+<div><h3>3. Portfolio + risk</h3><p>Picks the strongest verified stocks worldwide and checks every order against the hard limits below, in code.</p></div>
+<div class="you"><h3>4. You</h3><p>Orders over the approval amount open a GitHub Issue. Reply <code>approve all</code>, <code>decline 7</code> and so on.</p></div>
 </div>
-<div>
-<h2>What brokers restrict</h2>
-<ul class="plain">
-<li><b>Robinhood:</b> agents can place stock, options and crypto orders, but not multi-leg options, and can't transfer, stake or lend crypto.</li>
-<li><b>Robinhood approvals:</b> on by default for built-in agents but off by default for external (MCP) agents. Turn them on yourself if you connect an outside agent.</li>
-<li><b>State rules:</b> agent crypto trading is unavailable in some states, including New York, and California and Connecticut require approvals on crypto trades.</li>
-<li><b>Public.com:</b> nothing runs until you approve the full workflow; you can cap capital, set per-asset stop-losses and limit how often the agent acts, and an Activity Feed logs what it does.</li>
-</ul>
-</div>
+<p style="margin-top:18px"><b>The rule:</b> a stock qualifies if its price is above its 50-day average and up over 3 months. The desk holds the strongest five worldwide, sells when one drops below its average or falls well out of the top list, and compares itself with the S&amp;P 500.</p>
+<h3 style="margin-top:22px">Hard limits (edit config/limits.json on GitHub to change)</h3>
+<dl id="limits"></dl>
 </div></section>
 
-<footer class="band dark"><div class="wrap two">
-<div><h2>Sources</h2><div class="src">
-<a href="https://robinhood.com/us/en/support/articles/trading-with-your-agent/">Robinhood: Trading with your agent</a>
-<a href="https://public.com/ai-agents/how-it-works">Public.com: How AI Agents work</a>
-<a href="https://eco.com/support/en/articles/18300298-agentic-trading-how-ai-agents-place-trades">Eco: How AI agents place trades</a>
-<a href="https://www.finra.org/investors/insights/questions-about-online-trading">FINRA: Questions about online trading</a>
-<a href="https://www.finder.com/stock-trading/what-is-agentic-trading">Finder: What is agentic trading</a>
-</div></div>
-<div><h2>Fine print</h2><p>Educational paper-trading console. It places no orders and connects to no broker. Not financial advice. Broker rules change; check your broker's current terms before going live.</p></div>
-</div></footer>
+<footer class="band"><div class="wrap"><p style="margin:0">Paper trading only: no real money and no broker connection. Educational, not financial advice. Data from a free source can be late or wrong, which is why the checker exists.</p></div></footer>
 
 <script>
 {
-const D={acct:1000,max:200,pos:25,loss:3,appr:50,tpd:5,allow:"SPY, QQQ, AAPL, MSFT, NVDA"};
-let L={...D};
-try{const s=JSON.parse(localStorage.getItem("deskLimits")||"null");if(s)L={...D,...s};}catch(e){}
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money=v=>"$"+(+v).toLocaleString("en-US",{maximumFractionDigits:2});
-const keys=["acct","max","pos","loss","appr","tpd","allow"];
-keys.forEach(k=>{$("L_"+k).value=L[k];$("L_"+k).addEventListener("input",()=>{L[k]=k==="allow"?$("L_"+k).value:parseFloat($("L_"+k).value)||0;save();check();});});
-function save(){try{localStorage.setItem("deskLimits",JSON.stringify(L));$("saved").textContent="Limits remembered in this browser.";}catch(e){$("saved").textContent="";}}
-$("reset").addEventListener("click",()=>{L={...D};keys.forEach(k=>$("L_"+k).value=L[k]);save();check();});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd=v=>v==null||isNaN(v)?"—":"$"+Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=v=>v==null||isNaN(v)?"—":(v>=0?"+":"")+(v*100).toFixed(1)+"%";
+const cls=v=>v>0?"up":v<0?"dn":"";
+const get=p=>fetch(p+"?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+const order=["tokyo","hong-kong","london","frankfurt","new-york","toronto"];
+const S={};
+const host=location.hostname.endsWith("github.io")?{o:location.hostname.split(".")[0],r:location.pathname.split("/")[1]}:null;
+const issueUrl=n=>host&&n?`https://github.com/${encodeURIComponent(host.o)}/${encodeURIComponent(host.r)}/issues/${encodeURIComponent(n)}`:null;
 
-let log=[
-{t:"Mon 15:58",tk:"SPY",sd:"Buy",am:180,st:"proposed",why:"Over $50: waiting for your approval"},
-{t:"Mon 15:59",tk:"SPY",sd:"Buy",am:180,st:"executed",why:"You approved; paper fill at the close"},
-{t:"Tue 15:58",tk:"QQQ",sd:"Buy",am:0,st:"skipped",why:"Price still below 50-day average: no signal"},
-{t:"Wed 15:58",tk:"TSLA",sd:"Buy",am:150,st:"rejected",why:"Ticker not on the allowed list"},
-{t:"Thu 15:58",tk:"NVDA",sd:"Buy",am:400,st:"rejected",why:"Above max single order"},
-{t:"Fri 15:58",tk:"AAPL",sd:"Sell",am:40,st:"executed",why:"Under $50: auto-approved; paper fill"}];
-let filter="all";let today=2;
+function ago(iso){if(!iso)return"never";const m=(Date.now()-new Date(iso))/60000;
+  if(m<1)return"just now";if(m<60)return Math.round(m)+" min ago";if(m<1440)return Math.round(m/60)+" h ago";return Math.round(m/1440)+" days ago";}
 
-function evaluate(){
-  const tk=$("tk").value.trim().toUpperCase(),sd=$("sd").value,am=parseFloat($("am").value)||0,lt=parseFloat($("lt").value)||0;
-  const allow=String(L.allow).split(",").map(s=>s.trim().toUpperCase()).filter(Boolean);
-  const steps=[];let blocked=null;
-  const add=(name,ok,detail,state)=>{steps.push({name,detail,state:blocked?"skip":(state||(ok?"pass":"fail"))});if(!ok&&!blocked&&state!=="wait")blocked=detail;};
-  add("Data agent: ticker allowed",tk&&allow.includes(tk),tk?(allow.includes(tk)?tk+" is on the list":tk+" is not on the allowed list"):"Enter a ticker");
-  add("Risk: daily loss kill switch",lt<L.loss,lt<L.loss?`Down ${lt}% today, switch at ${L.loss}%`:`Down ${lt}% today: kill switch hit, trading stopped`);
-  add("Risk: max single order",am>0&&am<=L.max,am<=0?"Enter an amount":am<=L.max?`${money(am)} within ${money(L.max)} cap`:`${money(am)} is over the ${money(L.max)} cap`);
-  const posCap=L.acct*L.pos/100;
-  add("Risk: max per ticker",sd==="Sell"||am<=posCap,sd==="Sell"?"Selling reduces exposure":am<=posCap?`${money(am)} within ${money(posCap)} (${L.pos}% of account)`:`${money(am)} is over ${money(posCap)} (${L.pos}% of account)`);
-  add("Risk: trades per day",today<L.tpd,`${today} of ${L.tpd} trades used today`);
-  const needs=am>L.appr;
-  steps.push({name:"You: approval",detail:needs?`Over ${money(L.appr)}: waits for you`:`At or under ${money(L.appr)}: auto-approved`,state:blocked?"skip":needs?"wait":"pass"});
-  steps.push({name:"Execution: paper account",detail:"Live trading locked until rollout stage 3",state:blocked||needs?"skip":"pass"});
-  return {tk,sd,am,steps,blocked,needs};
+function kpis(){
+  const pf=S.pf,L=S.limits||{};
+  if(!pf){$("kpis").innerHTML=`<div class="kpi" style="grid-column:1/-1"><span>Account</span><b>Not started yet</b></div>`;return;}
+  const h=pf.history||[],last=h[h.length-1]||{};
+  const since=pf.value/pf.start_value-1;
+  const bench=last.benchmark_value?last.benchmark_value/pf.start_value-1:null;
+  const k=[["Paper account",usd(pf.value),""],["Since "+esc(pf.start_date),pct(since),cls(since)],
+    ["S&P 500 same period",pct(bench),cls(bench)],["Cash",usd(pf.cash),""],["Waiting for you",String((S.pending||[]).length),(S.pending||[]).length?"dn":""]];
+  $("kpis").innerHTML=k.map(([a,b,c])=>`<div class="kpi"><span>${a}</span><b class="${c}">${esc(b)}</b></div>`).join("");
 }
-let cur;
-function check(){
-  cur=evaluate();
-  const lbl={pass:"Pass",fail:"Blocked",wait:"Waiting",skip:"Not reached"};
-  $("chain").innerHTML=cur.steps.map(s=>`<li class="${s.state}"><span class="dot"></span><div>${esc(s.name)}<small>${esc(s.detail)}</small></div><span class="st">${lbl[s.state]}</span></li>`).join("");
-  const v=$("verdict");
-  if(cur.blocked){v.className="verdict block";v.innerHTML=`<div class="v">Rejected</div><div>${esc(cur.blocked)}</div><div class="acts"><button type="button" id="go">Log rejection</button></div>`;}
-  else if(cur.needs){v.className="verdict wait";v.innerHTML=`<div class="v">Needs your approval</div><div>${esc(cur.sd)} ${esc(money(cur.am))} of ${esc(cur.tk)}</div><div class="acts"><button type="button" id="go">Approve</button><button type="button" class="ghost" id="no">Decline</button></div>`;}
-  else{v.className="verdict go";v.innerHTML=`<div class="v">Auto-executes (paper)</div><div>${esc(cur.sd)} ${esc(money(cur.am))} of ${esc(cur.tk)}</div><div class="acts"><button type="button" id="go">Send to paper account</button></div>`;}
-  $("go").addEventListener("click",()=>commit(cur.blocked?"rejected":"executed"));
-  if($("no"))$("no").addEventListener("click",()=>commit("declined"));
+
+const chart=$("chart");
+function drawChart(){
+  const h=(S.pf&&S.pf.history)||[];const W=chart.clientWidth,H=chart.clientHeight;
+  const emp=$("chartEmpty");
+  if(h.length<2){emp.hidden=false;emp.textContent=h.length?"The chart starts after the second daily run.":"No runs yet. The first city agent runs after Tokyo closes.";chart.innerHTML="";return;}
+  emp.hidden=true;if(!W||!H)return;
+  const vals=h.flatMap(d=>[d.value,d.benchmark_value]).filter(v=>v!=null);
+  const lo=Math.min(...vals)*0.995,hi=Math.max(...vals)*1.005,pl=58,pr=14,pt=16,pb=28;
+  const x=i=>pl+i/(h.length-1)*(W-pl-pr),y=v=>pt+(1-(v-lo)/(hi-lo||1))*(H-pt-pb);
+  const line=(k,col,w,dash)=>{const pts=h.map((d,i)=>d[k]==null?null:`${x(i).toFixed(1)},${y(d[k]).toFixed(1)}`).filter(Boolean);
+    return pts.length>1?`<polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="6 5"':""} stroke-linejoin="round"/>`:""};
+  let grid="";for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3,yy=y(v);
+    grid+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/>`+(W>420?`<text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--mute)">$${Math.round(v).toLocaleString()}</text>`:"");}
+  const first=h[0].date,lastd=h[h.length-1].date;
+  chart.innerHTML=grid+line("benchmark_value","var(--red)",2,true)+line("value","var(--ink)",3)+
+   `<text x="${pl}" y="${H-8}" font-size="12" fill="var(--mute)">${esc(first)}</text><text x="${W-pr}" y="${H-8}" font-size="12" text-anchor="end" fill="var(--mute)">${esc(lastd)}</text>`;
 }
-function commit(kind){
-  const d=new Date(),t=d.toLocaleDateString("en-US",{weekday:"short"})+" "+d.toTimeString().slice(0,5);
-  const why=kind==="rejected"?cur.blocked:kind==="declined"?"You declined the proposal":cur.needs?"You approved; paper fill":"Auto-approved; paper fill";
-  log.unshift({t,tk:cur.tk||"—",sd:cur.sd,am:cur.am,st:kind==="declined"?"skipped":kind,why});
-  if(kind==="executed")today++;
-  renderLog();check();
+new ResizeObserver(drawChart).observe(chart);
+
+function isOpen(m){
+  const p=new Intl.DateTimeFormat("en-GB",{timeZone:m.timezone,weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const g=t=>p.find(x=>x.type===t)?.value;const wd=g("weekday"),hm=g("hour")+":"+g("minute");
+  return {open:!["Sat","Sun"].includes(wd)&&hm>=m.open&&hm<m.close,time:hm};
 }
-const F=["all","proposed","executed","skipped","rejected"];
-function renderLog(){
-  $("filters").innerHTML=F.map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===filter}">${f[0].toUpperCase()+f.slice(1)} (${f==="all"?log.length:log.filter(r=>r.st===f).length})</button>`).join("");
-  $("filters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.f;renderLog();}));
-  const rows=log.filter(r=>filter==="all"||r.st===filter);
-  $("rows").innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(r.t)}</td><td><b>${esc(r.tk)}</b></td><td>${esc(r.sd)}</td><td class="n">${r.am?esc(money(r.am)):"—"}</td><td><span class="pill p-${esc(r.st)}">${esc(r.st)}</span></td><td>${esc(r.why)}</td></tr>`).join(""):`<tr><td colspan="6" class="note">Nothing here yet.</td></tr>`;
+function board(){
+  const M=S.markets||{};const C=(S.checks&&S.checks.cities)||{};
+  $("board").innerHTML=order.filter(c=>M[c]).map(c=>{
+    const m=M[c],sig=S.sig[c],chk=C[c],o=isOpen(m);
+    const st=chk?chk.status:"not checked yet";
+    const sc=st==="verified"?"s-ok":st==="partly verified"?"s-warn":st==="not checked yet"||st==="not run yet"?"s-off":"s-bad";
+    const ver=new Set(chk?chk.verified:[]);
+    const picks=sig?sig.stocks.filter(s=>s.rank).sort((a,b)=>a.rank-b.rank).slice(0,3):[];
+    const pk=picks.length?`<ul class="picks">${picks.map(s=>`<li><b>${esc(s.ticker)}</b><span class="${cls(s.momentum_3m)}">${pct(s.momentum_3m)} 3 mo${ver.has(s.ticker)?" ✓":""}</span></li>`).join("")}</ul>`:`<p class="note" style="margin:0">${sig?"No stock passes the rule today.":"Agent hasn't run yet."}</p>`;
+    return `<article class="city"><header><b>${esc(m.name)}</b><span class="clock">${esc(o.time)} <span class="pill ${o.open?"s-ok":"s-off"}">${o.open?"Open":"Closed"}</span></span></header>
+    <div class="note">${esc(m.exchange)} · ${esc(m.currency)} · agent ran ${esc(ago(sig&&sig.run_at))}</div>
+    <div><span class="pill ${sc}">Checker: ${esc(st)}</span>${sig&&sig.problems.length?` <span class="pill s-warn">${sig.problems.length} data problem${sig.problems.length>1?"s":""}</span>`:""}</div>
+    ${pk}</article>`;}).join("");
 }
-["tk","sd","am","lt"].forEach(id=>$(id).addEventListener("input",check));
-check();renderLog();
+function pending(){
+  const P=S.pending||[],L=S.limits||{};
+  if(!P.length){$("pending").innerHTML=`<p>Nothing is waiting. When the desk wants to place an order over ${usd(L.approval_over_usd)}, it appears here and in a GitHub Issue.</p>`;return;}
+  const issues=[...new Set(P.map(p=>p.issue).filter(Boolean))];
+  $("pending").innerHTML=`<div class="approve"><table class="stack"><thead><tr><th>ID</th><th>Side</th><th>Stock</th><th>Market</th><th>Amount</th><th>Why</th></tr></thead><tbody>${
+    P.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.side)}</td><td><b>${esc(p.ticker)}</b></td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td class="n">${usd(p.amount_usd)}</td><td>${esc(p.reason)}</td></tr>`).join("")}</tbody></table>
+    <p style="margin:14px 0 0">To decide, reply on the GitHub Issue${issues.length>1?"s":""} ${issues.map(n=>{const u=issueUrl(n);return u?`<a href="${esc(u)}">#${esc(n)}</a>`:"#"+esc(n)}).join(", ")} with <code>approve all</code>, <code>decline all</code>, or IDs like <code>approve ${esc(P[0].id)}</code>. Orders expire after ${esc(L.pending_expires_after_days)} days.</p></div>`;
+}
+function positions(){
+  const pos=Object.entries((S.pf&&S.pf.positions)||{});
+  if(!pos.length){$("pos").innerHTML="<p>No positions yet.</p>";return;}
+  $("pos").innerHTML=`<table class="stack"><thead><tr><th>Stock</th><th>Market</th><th>Since</th><th>Cost</th><th>Value</th><th>Gain</th></tr></thead><tbody>${
+    pos.map(([t,p])=>`<tr><td><b>${esc(t)}</b></td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td>${esc(p.opened)}</td><td class="n">${usd(p.cost_usd)}</td><td class="n">${usd(p.value_usd)}</td><td class="n ${cls(p.gain_pct)}">${pct(p.gain_pct)}</td></tr>`).join("")}</tbody></table>`;
+}
+let filter="all";
+function log(){
+  const all=[...(S.ledger||[])].reverse();
+  const kinds=["all","proposed","executed","declined","expired","rejected","skipped"];
+  $("filters").innerHTML=kinds.map(k=>{const n=k==="all"?all.length:all.filter(e=>e.status===k).length;return `<button type="button" data-k="${k}" aria-pressed="${k===filter}">${k[0].toUpperCase()+k.slice(1)} (${n})</button>`}).join("");
+  $("filters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.k;log();}));
+  const rows=all.filter(e=>filter==="all"||e.status===filter).slice(0,200);
+  $("rows").innerHTML=rows.length?rows.map(e=>`<tr><td>${esc(new Date(e.time).toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}))}</td><td><b>${esc(e.ticker)}</b></td><td>${esc((S.markets[e.city]||{}).name||e.city)}</td><td>${esc(e.side)}</td><td class="n">${e.amount_usd?usd(e.amount_usd):"—"}</td><td><span class="pill st-${esc(e.status)}">${esc(e.status)}</span></td><td>${esc(e.reason)}</td></tr>`).join(""):`<tr><td colspan="7" class="note">Nothing here yet.</td></tr>`;
+}
+function limits(){
+  const L=S.limits||{};
+  const items=[["Paper account",usd(L.account_size_usd)],["Stocks held at once",L.max_positions],["Max single order",usd(L.max_order_usd)],
+    ["Max in one stock",(L.max_per_ticker_pct??"—")+"%"],["Needs your approval over",usd(L.approval_over_usd)],["Daily loss kill switch",(L.daily_loss_kill_switch_pct??"—")+"%"],
+    ["Max trades per day",L.max_trades_per_day],["Fees + slippage per trade",(L.cost_per_trade_pct??"—")+"%"]];
+  $("limits").innerHTML=items.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b??"—")}</dd></div>`).join("");
+}
+async function load(){
+  const [markets,lim,pf,pend,ledger,checks]=await Promise.all(["config/markets.json","config/limits.json","data/portfolio.json","data/pending.json","data/ledger.json","data/checks.json"].map(get));
+  Object.assign(S,{markets:markets||{},limits:lim,pf,pending:pend||[],ledger:ledger||[],checks,sig:{}});
+  const sigs=await Promise.all(order.map(c=>get(`data/signals/${c}.json`)));
+  order.forEach((c,i)=>S.sig[c]=sigs[i]);
+  $("demo").hidden=!((pf&&pf.demo)||sigs.some(s=>s&&s.demo));
+  $("updated").textContent=!markets?"Couldn't load the desk's files. This page needs to be opened from your GitHub Pages site.":pf?`Account last updated ${ago(pf.updated_at)}. Paper money only.`:"Waiting for the first daily run. Paper money only.";
+  kpis();drawChart();board();pending();positions();log();limits();
+}
+load();
+setInterval(board,60000);
 }
 </script>
 </body>
