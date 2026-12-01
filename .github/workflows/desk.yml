@@ -1,5 +1,6 @@
 # Checker + portfolio agents. Runs once a day after the last markets close,
-# and again whenever you reply on an approval Issue.
+# and again whenever you approve or decline: from the website buttons
+# (Supabase sends "approval") or by replying on an approval Issue.
 name: Desk (checker + portfolio)
 
 on:
@@ -8,6 +9,8 @@ on:
   workflow_dispatch:
   issue_comment:
     types: [created]
+  repository_dispatch:
+    types: [approval]
 
 permissions:
   contents: write
@@ -24,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      APPROVAL_RUN: ${{ github.event_name == 'issue_comment' || github.event_name == 'repository_dispatch' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -36,15 +41,15 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Checker agent
-        if: github.event_name != 'issue_comment'
+        if: env.APPROVAL_RUN != 'true'
         run: python agents/checker.py
 
       - name: Portfolio agent (full daily run)
-        if: github.event_name != 'issue_comment'
+        if: env.APPROVAL_RUN != 'true'
         run: python agents/portfolio.py | tee desk_output.txt
 
-      - name: Portfolio agent (process your approval replies)
-        if: github.event_name == 'issue_comment'
+      - name: Portfolio agent (process your approvals)
+        if: env.APPROVAL_RUN == 'true'
         run: python agents/portfolio.py --approvals-only | tee desk_output.txt
 
       - name: Show results on the run page
