@@ -56,7 +56,9 @@ nav a{text-decoration:none;font-size:14px;padding:10px 2px;opacity:.85}nav a:hov
 .picks li span{white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:600}td.n{text-align:right;white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}td.nw{white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
 .st-executed{background:rgba(79,209,139,.25)}.st-proposed{background:rgba(255,192,77,.32)}.st-skipped,.st-expired{background:rgba(160,170,180,.3)}.st-rejected,.st-declined{background:rgba(232,37,26,.2)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
@@ -119,7 +121,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <h2>Activity log</h2>
 <p>Every order the desk considered: proposed, executed, declined, expired, rejected by a limit, or skipped.</p>
 <div class="filters" id="filters"></div>
-<div class="scroll"><table class="stack"><thead><tr><th>Time (your clock)</th><th>Stock</th><th>Market</th><th>Side</th><th>Amount</th><th>Status</th><th>Reason</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Stock</th><th>Market</th><th>Side</th><th class="n">Amount</th><th>Status</th><th>Reason</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div></section>
 
 <section class="band alt" id="how"><div class="wrap">
@@ -230,7 +232,7 @@ function pending(){
     const issues=[...new Set(P.map(p=>p.issue).filter(Boolean))];
     const open=P.filter(p=>!sent.has(p.id));
     html+=`<div class="approve">${can&&open.length?`<div class="btns" style="margin-bottom:12px"><button type="button" data-all="approve">Approve all (${open.length})</button><button type="button" class="no" data-all="decline">Decline all</button></div>`:""}
-    <table class="stack"><thead><tr><th>ID</th><th>Side</th><th>Stock</th><th>Market</th><th>Amount</th><th>Why</th>${can?"<th>Your call</th>":""}</tr></thead><tbody>${
+    <table class="stack"><thead><tr><th>ID</th><th>Side</th><th>Stock</th><th>Market</th><th class="n">Amount</th><th>Why</th>${can?"<th>Your call</th>":""}</tr></thead><tbody>${
     P.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.side)}</td><td><b>${esc(p.ticker)}</b></td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td class="n">${usd(p.amount_usd)}</td><td>${esc(p.reason)}</td>${can?`<td>${sent.has(p.id)?`<span class="pill ${sent.get(p.id)==="approve"?"s-ok":"s-bad"}">${sent.get(p.id)==="approve"?"Approve sent":"Decline sent"}</span>`:`<div class="btns"><button type="button" data-id="${esc(p.id)}" data-d="approve">Approve</button><button type="button" class="no" data-id="${esc(p.id)}" data-d="decline">Decline</button></div>`}</td>`:""}</tr>`).join("")}</tbody></table>
     <p class="msg" id="dmsg" hidden></p>
     <p class="note" style="margin:12px 0 0">${can?"Or r":"R"}eply on the GitHub Issue${issues.length>1?"s":""} ${issues.map(n=>{const u=issueUrl(n);return u?`<a href="${esc(u)}">#${esc(n)}</a>`:"#"+esc(n)}).join(", ")} with <code>approve all</code>, <code>decline all</code>, or IDs like <code>approve ${esc(P[0].id)}</code>. Orders expire after ${esc(L.pending_expires_after_days)} days.</p></div>`;
@@ -261,10 +263,14 @@ async function decide(list){
   poll=setInterval(async()=>{n++;await load();if(n>=12||!(S.pending||[]).some(p=>sent.has(p.id))){clearInterval(poll);}},20000);
 }
 function positions(){
-  const pos=Object.entries((S.pf&&S.pf.positions)||{});
+  const pf=S.pf||{},pos=Object.entries(pf.positions||{});
   if(!pos.length){$("pos").innerHTML="<p>No positions yet.</p>";return;}
-  $("pos").innerHTML=`<table class="stack"><thead><tr><th>Stock</th><th>Market</th><th>Since</th><th>Cost</th><th>Value</th><th>Gain</th></tr></thead><tbody>${
-    pos.map(([t,p])=>`<tr><td><b>${esc(t)}</b></td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td>${esc(p.opened)}</td><td class="n">${usd(p.cost_usd)}</td><td class="n">${usd(p.value_usd)}</td><td class="n ${cls(p.gain_pct)}">${pct(p.gain_pct)}</td></tr>`).join("")}</tbody></table>`;
+  const total=pf.value||1,cost=pos.reduce((a,[,p])=>a+(p.cost_usd||0),0),val=pos.reduce((a,[,p])=>a+(p.value_usd||0),0);
+  const num=v=>Number(v).toLocaleString("en-US",{maximumFractionDigits:v<1?4:2});
+  $("pos").innerHTML=`<p class="note">Gain starts slightly negative because each purchase paid ${esc(S.limits&&S.limits.cost_per_trade_pct)}% in fees and slippage. Prices are converted to US dollars.</p>
+  <table class="stack"><thead><tr><th>Stock</th><th>Market</th><th>Bought</th><th class="n">Shares</th><th class="n">Price</th><th class="n">Cost</th><th class="n">Value</th><th class="n">Gain</th><th class="n">Share of account</th></tr></thead><tbody>${
+    pos.map(([t,p])=>`<tr><td><b>${esc(t)}</b></td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td>${esc(p.opened)}</td><td class="n">${esc(num(p.shares))}</td><td class="n">${usd(p.last_price_usd)}</td><td class="n">${usd(p.cost_usd)}</td><td class="n">${usd(p.value_usd)}</td><td class="n ${cls(p.gain_pct)}">${pct(p.gain_pct)}</td><td class="n">${((p.value_usd||0)/total*100).toFixed(1)}%</td></tr>`).join("")}</tbody>
+    <tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td><td class="n">${usd(cost)}</td><td class="n">${usd(val)}</td><td class="n ${cls(val/cost-1)}">${pct(val/cost-1)}</td><td class="n">${(val/total*100).toFixed(1)}%</td></tr></tfoot></table>`;
 }
 let filter="all";
 function log(){
@@ -273,7 +279,7 @@ function log(){
   $("filters").innerHTML=kinds.map(k=>{const n=k==="all"?all.length:all.filter(e=>e.status===k).length;return `<button type="button" data-k="${k}" aria-pressed="${k===filter}">${k[0].toUpperCase()+k.slice(1)} (${n})</button>`}).join("");
   $("filters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.k;log();}));
   const rows=all.filter(e=>filter==="all"||e.status===filter).slice(0,200);
-  $("rows").innerHTML=rows.length?rows.map(e=>`<tr><td>${esc(new Date(e.time).toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}))}</td><td><b>${esc(e.ticker)}</b></td><td>${esc((S.markets[e.city]||{}).name||e.city)}</td><td>${esc(e.side)}</td><td class="n">${e.amount_usd?usd(e.amount_usd):"—"}</td><td><span class="pill st-${esc(e.status)}">${esc(e.status)}</span></td><td>${esc(e.reason)}</td></tr>`).join(""):`<tr><td colspan="7" class="note">Nothing here yet.</td></tr>`;
+  $("rows").innerHTML=rows.length?rows.map(e=>`<tr><td class="nw">${esc(new Date(e.time).toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}))}</td><td class="nw"><b>${esc(e.ticker)}</b></td><td class="nw">${esc((S.markets[e.city]||{}).name||e.city)}</td><td>${esc(e.side)}</td><td class="n">${e.amount_usd?usd(e.amount_usd):"—"}</td><td><span class="pill st-${esc(e.status)}">${esc(e.status)}</span></td><td>${esc(e.reason)}</td></tr>`).join(""):`<tr><td colspan="7" class="note">Nothing here yet.</td></tr>`;
 }
 function limits(){
   const L=S.limits||{};
