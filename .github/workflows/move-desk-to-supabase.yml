@@ -1,0 +1,37 @@
+# Run ONCE, by hand, after the v2 Supabase setup and after the admin has signed in.
+# Moves the original desk (public files in data/) into the admin's private
+# desk in Supabase, then deletes those public files from the repo.
+name: Move my desk to Supabase (one time)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Move the desk into Supabase
+        run: python agents/migrate.py
+
+      - name: Delete the public copies
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch data/portfolio.json data/pending.json data/ledger.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Desk moved to Supabase: remove public account files"
+          git pull --rebase && git push
