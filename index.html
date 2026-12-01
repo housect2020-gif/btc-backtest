@@ -93,6 +93,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 button.google{justify-self:start;font-size:17px;padding:10px 22px;min-height:48px}
 nav .navbtn{min-height:36px;padding:4px 12px;border-color:var(--bg);background:transparent;color:var(--bg);font-size:14px}
 #navlinks{display:flex;flex-wrap:wrap;gap:4px 18px}
+.prefs{background:var(--panel);border-radius:14px;padding:18px}
+.prefs h3{margin:0 0 10px}
+.prefrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.prefrow input[type=number]{font:inherit;font-size:16px;width:130px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.prefrow input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--red)}
 .cash{display:flex;gap:6px;align-items:center}
 .cash input{font:inherit;font-size:16px;width:110px;min-height:40px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .cash input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -131,6 +137,19 @@ nav .navbtn{min-height:36px;padding:4px 12px;border-color:var(--bg);background:t
 <section class="band" id="approvals"><div class="wrap">
 <h2>Waiting for your approval</h2>
 <div id="pending"></div>
+</div></section>
+
+<section class="band" id="settings" style="padding-top:0"><div class="wrap">
+<div class="prefs">
+<h3>Your settings</h3>
+<form id="prefs" class="prefrow">
+<label for="appr">Ask me before trades over ($)</label>
+<input id="appr" type="number" min="0" max="100000" step="1" inputmode="decimal" required>
+<label class="chk"><input id="mail" type="checkbox"> Email me when trades need approval or happen</label>
+<button type="submit">Save settings</button>
+</form>
+<p class="note" id="prefnote" style="margin:8px 0 0">Applies to new orders from the next desk run. Orders already waiting stay waiting.</p>
+</div>
 </div></section>
 
 <section class="band alt" id="positions"><div class="wrap">
@@ -215,18 +234,20 @@ async function load(){
   const uid=session.user.id;
   const pub=Promise.all(["config/markets.json","config/limits.json","data/checks.json"].map(get));
   const sigs=Promise.all(order.map(c=>get(`data/signals/${c}.json`)));
-  const [acc,ord,led]=await Promise.all([
+  const [acc,ord,led,pref]=await Promise.all([
     sb.from("accounts").select("data").eq("user_id",uid).maybeSingle(),
     sb.from("orders").select("*").eq("user_id",uid).eq("status","pending").order("order_id"),
-    sb.from("ledger").select("*").eq("user_id",uid).order("time",{ascending:false}).limit(300)]);
+    sb.from("ledger").select("*").eq("user_id",uid).order("time",{ascending:false}).limit(300),
+    sb.from("settings").select("*").eq("user_id",uid).maybeSingle()]);
   const [markets,lim,checks]=await pub;const sg=await sigs;
   Object.assign(S,{markets:markets||{},limits:lim||{},checks,pf:acc.data?acc.data.data:null,
     pending:(ord.data||[]).map(o=>({...o,id:o.order_id})),ledger:(led.data||[]).slice().reverse()});
   order.forEach((c,i)=>S.sig[c]=sg[i]);
+  S.prefs={approval_over_usd:Number(pref.data?pref.data.approval_over_usd:(S.limits.approval_over_usd??100)),email_alerts:pref.data?pref.data.email_alerts:true};
   const err=acc.error||ord.error||led.error;
   $("demo").hidden=!((S.pf&&S.pf.demo)||sg.some(s=>s&&s.demo));
   $("updated").textContent=err?"Couldn't load your desk: "+err.message:S.pf?`Signed in as ${me.email}. Your desk was last updated ${ago(S.pf.updated_at)}. Paper money only.`:`Signed in as ${me.email}. Your desk starts at the next daily run (weekdays around 5–6 PM New York time) with ${usd(me.start_cash)} of paper money.`;
-  kpis();drawChart();board();pending();positions();log();limits();
+  kpis();drawChart();board();pending();prefs();positions();log();limits();
   if(me.role==="admin")await members();
 }
 
@@ -279,7 +300,7 @@ function board(){
 /* ---------- approvals ---------- */
 function pending(){
   const P=S.pending,L=S.limits;
-  if(!P.length){$("pending").innerHTML=`<p>Nothing is waiting. When your desk wants to place an order over ${usd(L.approval_over_usd)}, it appears here.</p>`;return;}
+  if(!P.length){$("pending").innerHTML=`<p>Nothing is waiting. When your desk wants to place an order over ${usd(S.prefs.approval_over_usd)}, it appears here.</p>`;return;}
   const open=P.filter(p=>!sent.has(p.id));
   $("pending").innerHTML=`<div class="approve">${open.length?`<div class="btns" style="margin-bottom:12px"><button type="button" data-all="approve">Approve all (${open.length})</button><button type="button" class="no" data-all="decline">Decline all</button></div>`:""}
   <table class="stack"><thead><tr><th>ID</th><th>Side</th><th>Stock</th><th>Market</th><th class="n">Amount</th><th>Why</th><th>Your call</th></tr></thead><tbody>${
@@ -303,6 +324,22 @@ async function decide(list){
   poll=setInterval(async()=>{n++;await load();if(n>=12||!S.pending.some(p=>sent.has(p.id)))clearInterval(poll);},20000);
 }
 
+/* ---------- your settings ---------- */
+function prefs(){
+  $("appr").value=S.prefs.approval_over_usd;$("mail").checked=!!S.prefs.email_alerts;
+}
+$("prefs").addEventListener("submit",async e=>{
+  e.preventDefault();const v=Number($("appr").value),b=$("prefs").querySelector("button"),note=$("prefnote");
+  if(!(v>=0&&v<=100000)){note.className="msg bad";note.textContent="Enter an amount between 0 and 100,000.";return;}
+  b.disabled=true;
+  const {error}=await sb.from("settings").upsert({user_id:session.user.id,approval_over_usd:v,email_alerts:$("mail").checked,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+  b.disabled=false;
+  if(error){note.className="msg bad";note.textContent="Couldn't save: "+error.message;return;}
+  S.prefs={approval_over_usd:v,email_alerts:$("mail").checked};limits();pending();
+  const mo=S.limits.max_order_usd;
+  note.className="msg ok";note.textContent=`Saved. New orders over ${usd(v)} will wait for you`+(mo&&v>=mo?` (that's at or above the ${usd(mo)} max order, so every order will run automatically)`:"")+". Orders already waiting stay waiting.";
+});
+
 /* ---------- positions + log + limits ---------- */
 function positions(){
   const pf=S.pf||{},pos=Object.entries(pf.positions||{});
@@ -325,7 +362,7 @@ function log(){
 function limits(){
   const L=S.limits,start=S.pf?S.pf.start_value:me.start_cash;
   const items=[["Your starting paper money",usd(start)],["Stocks held at once",L.max_positions],["Max single order",usd(L.max_order_usd)],
-    ["Max in one stock",(L.max_per_ticker_pct??"—")+"%"],["Needs your approval over",usd(L.approval_over_usd)],["Daily loss kill switch",(L.daily_loss_kill_switch_pct??"—")+"%"],
+    ["Max in one stock",(L.max_per_ticker_pct??"—")+"%"],["Needs your approval over",usd(S.prefs.approval_over_usd)],["Daily loss kill switch",(L.daily_loss_kill_switch_pct??"—")+"%"],
     ["Max trades per day",L.max_trades_per_day],["Fees + slippage per trade",(L.cost_per_trade_pct??"—")+"%"]];
   $("limits").innerHTML=items.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b??"—")}</dd></div>`).join("");
 }
