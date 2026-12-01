@@ -1,0 +1,128 @@
+{
+  "city": "new-york",
+  "name": "New York",
+  "currency": "USD",
+  "fx_to_usd": 1.0,
+  "run_at": "2026-12-01T17:21:10+00:00",
+  "as_of": "2026-12-01",
+  "demo": false,
+  "rule": "Above 50-day average and up over 3 months, ranked by 3-month change",
+  "top": [
+    "V",
+    "AAPL",
+    "AMZN"
+  ],
+  "candidates": 3,
+  "stocks": [
+    {
+      "ticker": "AAPL",
+      "date": "2026-12-01",
+      "close": 350.45,
+      "ma50": 343.8711,
+      "above_ma": true,
+      "momentum_3m": 0.0787,
+      "day_change": -0.01,
+      "flag": "",
+      "rank": 2
+    },
+    {
+      "ticker": "MSFT",
+      "date": "2026-12-01",
+      "close": 472.3432,
+      "ma50": 517.887,
+      "above_ma": false,
+      "momentum_3m": -0.0554,
+      "day_change": -0.0305,
+      "flag": ""
+    },
+    {
+      "ticker": "NVDA",
+      "date": "2026-12-01",
+      "close": 157.455,
+      "ma50": 199.4845,
+      "above_ma": false,
+      "momentum_3m": -0.2751,
+      "day_change": 0.0322,
+      "flag": ""
+    },
+    {
+      "ticker": "AMZN",
+      "date": "2026-12-01",
+      "close": 255.89,
+      "ma50": 255.2238,
+      "above_ma": true,
+      "momentum_3m": 0.0038,
+      "day_change": -0.011,
+      "flag": "",
+      "rank": 3
+    },
+    {
+      "ticker": "GOOGL",
+      "date": "2026-12-01",
+      "close": 298.74,
+      "ma50": 314.5812,
+      "above_ma": false,
+      "momentum_3m": -0.1077,
+      "day_change": 0.0121,
+      "flag": ""
+    },
+    {
+      "ticker": "META",
+      "date": "2026-12-01",
+      "close": 648.66,
+      "ma50": 668.8524,
+      "above_ma": false,
+      "momentum_3m": 0.1221,
+      "day_change": 0.024,
+      "flag": ""
+    },
+    {
+      "ticker": "JPM",
+      "date": "2026-12-01",
+      "close": 324.525,
+      "ma50": 333.3714,
+      "above_ma": false,
+      "momentum_3m": -0.0812,
+      "day_change": 0.0069,
+      "flag": ""
+    },
+    {
+      "ticker": "V",
+      "date": "2026-12-01",
+      "close": 424.41,
+      "ma50": 400.1967,
+      "above_ma": true,
+      "momentum_3m": 0.1409,
+      "day_change": -0.0101,
+      "flag": "",
+      "rank": 1
+    },
+    {
+      "ticker": "XOM",
+      "date": "2026-12-01",
+      "close": 162.815,
+      "ma50": 167.9993,
+      "above_ma": false,
+      "momentum_3m": -0.0043,
+      "day_change": 0.0081,
+      "flag": ""
+    },
+    {
+      "ticker": "JNJ",
+      "date": "2026-12-01",
+      "close": 268.905,
+      "ma50": 266.7409,
+      "above_ma": true,
+      "momentum_3m": -0.0035,
+      "day_change": -0.0076,
+      "flag": ""
+    }
+  ],
+  "problems": [],
+  "benchmark": {
+    "ticker": "SPY",
+    "close": 737.37,
+    "above_ma": false,
+    "momentum_3m": -0.0296
+  }
+}

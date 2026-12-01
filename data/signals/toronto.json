@@ -1,0 +1,128 @@
+{
+  "city": "toronto",
+  "name": "Toronto",
+  "currency": "CAD",
+  "fx_to_usd": 0.700874,
+  "run_at": "2026-12-01T17:21:11+00:00",
+  "as_of": "2026-12-01",
+  "demo": false,
+  "rule": "Above 50-day average and up over 3 months, ranked by 3-month change",
+  "top": [
+    "CP.TO",
+    "CNR.TO",
+    "BN.TO"
+  ],
+  "candidates": 3,
+  "stocks": [
+    {
+      "ticker": "RY.TO",
+      "date": "2026-12-01",
+      "close": 266.45,
+      "ma50": 279.0417,
+      "above_ma": false,
+      "momentum_3m": -0.0529,
+      "day_change": -0.0085,
+      "flag": ""
+    },
+    {
+      "ticker": "TD.TO",
+      "date": "2026-12-01",
+      "close": 165.46,
+      "ma50": 170.1404,
+      "above_ma": false,
+      "momentum_3m": 0.0023,
+      "day_change": -0.0014,
+      "flag": ""
+    },
+    {
+      "ticker": "SHOP.TO",
+      "date": "2026-12-01",
+      "close": 200.33,
+      "ma50": 216.7232,
+      "above_ma": false,
+      "momentum_3m": 0.0293,
+      "day_change": 0.022,
+      "flag": ""
+    },
+    {
+      "ticker": "ENB.TO",
+      "date": "2026-12-01",
+      "close": 68.86,
+      "ma50": 66.402,
+      "above_ma": true,
+      "momentum_3m": -0.0098,
+      "day_change": 0.0131,
+      "flag": ""
+    },
+    {
+      "ticker": "CNR.TO",
+      "date": "2026-12-01",
+      "close": 183.01,
+      "ma50": 174.5376,
+      "above_ma": true,
+      "momentum_3m": 0.0988,
+      "day_change": 0.0098,
+      "flag": "",
+      "rank": 2
+    },
+    {
+      "ticker": "BN.TO",
+      "date": "2026-12-01",
+      "close": 60.5,
+      "ma50": 55.0208,
+      "above_ma": true,
+      "momentum_3m": 0.0978,
+      "day_change": 0.0122,
+      "flag": "",
+      "rank": 3
+    },
+    {
+      "ticker": "CP.TO",
+      "date": "2026-12-01",
+      "close": 135.54,
+      "ma50": 127.1609,
+      "above_ma": true,
+      "momentum_3m": 0.0989,
+      "day_change": 0.0157,
+      "flag": "",
+      "rank": 1
+    },
+    {
+      "ticker": "BMO.TO",
+      "date": "2026-12-01",
+      "close": 224.16,
+      "ma50": 236.4974,
+      "above_ma": false,
+      "momentum_3m": -0.0361,
+      "day_change": -0.0129,
+      "flag": ""
+    },
+    {
+      "ticker": "SU.TO",
+      "date": "2026-12-01",
+      "close": 95.75,
+      "ma50": 100.2498,
+      "above_ma": false,
+      "momentum_3m": 0.0039,
+      "day_change": 0.016,
+      "flag": ""
+    },
+    {
+      "ticker": "ATD.TO",
+      "date": "2026-12-01",
+      "close": 83.81,
+      "ma50": 81.5212,
+      "above_ma": true,
+      "momentum_3m": -0.0029,
+      "day_change": -0.0053,
+      "flag": ""
+    }
+  ],
+  "problems": [],
+  "benchmark": {
+    "ticker": "XIU.TO",
+    "close": 52.45,
+    "above_ma": false,
+    "momentum_3m": -0.007
+  }
+}

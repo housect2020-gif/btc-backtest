@@ -1,0 +1,131 @@
+{
+  "city": "london",
+  "name": "London",
+  "currency": "GBP",
+  "fx_to_usd": 1.301372,
+  "run_at": "2026-12-01T17:21:08+00:00",
+  "as_of": "2026-12-01",
+  "demo": false,
+  "rule": "Above 50-day average and up over 3 months, ranked by 3-month change",
+  "top": [
+    "LSEG.L",
+    "AZN.L",
+    "DGE.L"
+  ],
+  "candidates": 6,
+  "stocks": [
+    {
+      "ticker": "SHEL.L",
+      "date": "2026-12-01",
+      "close": 37.38,
+      "ma50": 37.4732,
+      "above_ma": false,
+      "momentum_3m": 0.0894,
+      "day_change": 0.0126,
+      "flag": ""
+    },
+    {
+      "ticker": "AZN.L",
+      "date": "2026-12-01",
+      "close": 141.06,
+      "ma50": 130.6868,
+      "above_ma": true,
+      "momentum_3m": 0.1614,
+      "day_change": 0.0182,
+      "flag": "",
+      "rank": 2
+    },
+    {
+      "ticker": "HSBA.L",
+      "date": "2026-12-01",
+      "close": 12.794,
+      "ma50": 13.6133,
+      "above_ma": false,
+      "momentum_3m": -0.1817,
+      "day_change": 0.0159,
+      "flag": ""
+    },
+    {
+      "ticker": "ULVR.L",
+      "date": "2026-12-01",
+      "close": 49.755,
+      "ma50": 48.3457,
+      "above_ma": true,
+      "momentum_3m": 0.0513,
+      "day_change": -0.0002,
+      "flag": "",
+      "rank": 5
+    },
+    {
+      "ticker": "BP.L",
+      "date": "2026-12-01",
+      "close": 5.702,
+      "ma50": 5.7859,
+      "above_ma": false,
+      "momentum_3m": 0.0567,
+      "day_change": 0.0139,
+      "flag": ""
+    },
+    {
+      "ticker": "RIO.L",
+      "date": "2026-12-01",
+      "close": 59.63,
+      "ma50": 64.5246,
+      "above_ma": false,
+      "momentum_3m": -0.2165,
+      "day_change": 0.0117,
+      "flag": ""
+    },
+    {
+      "ticker": "GSK.L",
+      "date": "2026-12-01",
+      "close": 19.195,
+      "ma50": 18.5872,
+      "above_ma": true,
+      "momentum_3m": 0.0285,
+      "day_change": -0.0136,
+      "flag": "",
+      "rank": 6
+    },
+    {
+      "ticker": "REL.L",
+      "date": "2026-12-01",
+      "close": 30.71,
+      "ma50": 28.6542,
+      "above_ma": true,
+      "momentum_3m": 0.148,
+      "day_change": 0.001,
+      "flag": "",
+      "rank": 4
+    },
+    {
+      "ticker": "DGE.L",
+      "date": "2026-12-01",
+      "close": 19.26,
+      "ma50": 17.7564,
+      "above_ma": true,
+      "momentum_3m": 0.1559,
+      "day_change": 0.0044,
+      "flag": "",
+      "rank": 3
+    },
+    {
+      "ticker": "LSEG.L",
+      "date": "2026-12-01",
+      "close": 105.4,
+      "ma50": 91.6222,
+      "above_ma": true,
+      "momentum_3m": 0.1845,
+      "day_change": 0.0009,
+      "flag": "",
+      "rank": 1
+    }
+  ],
+  "problems": [],
+  "benchmark": {
+    "ticker": "ISF.L",
+    "close": 10.542,
+    "above_ma": true,
+    "momentum_3m": -0.0074
+  }
+}

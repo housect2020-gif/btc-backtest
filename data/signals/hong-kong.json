@@ -1,0 +1,124 @@
+{
+  "city": "hong-kong",
+  "name": "Hong Kong",
+  "currency": "HKD",
+  "fx_to_usd": 0.127587,
+  "run_at": "2026-12-01T17:21:07+00:00",
+  "as_of": "2026-11-30",
+  "demo": false,
+  "rule": "Above 50-day average and up over 3 months, ranked by 3-month change",
+  "top": [
+    "0939.HK"
+  ],
+  "candidates": 1,
+  "stocks": [
+    {
+      "ticker": "0700.HK",
+      "date": "2026-11-30",
+      "close": 359.2,
+      "ma50": 400.616,
+      "above_ma": false,
+      "momentum_3m": -0.2071,
+      "day_change": 0.0205,
+      "flag": ""
+    },
+    {
+      "ticker": "9988.HK",
+      "date": "2026-11-30",
+      "close": 89.0,
+      "ma50": 99.754,
+      "above_ma": false,
+      "momentum_3m": -0.2207,
+      "day_change": 0.0079,
+      "flag": ""
+    },
+    {
+      "ticker": "0005.HK",
+      "date": "2026-11-30",
+      "close": 130.5,
+      "ma50": 143.2826,
+      "above_ma": false,
+      "momentum_3m": -0.1888,
+      "day_change": 0.0046,
+      "flag": ""
+    },
+    {
+      "ticker": "1299.HK",
+      "date": "2026-11-30",
+      "close": 74.35,
+      "ma50": 74.221,
+      "above_ma": true,
+      "momentum_3m": -0.0181,
+      "day_change": -0.0093,
+      "flag": ""
+    },
+    {
+      "ticker": "0939.HK",
+      "date": "2026-11-30",
+      "close": 10.17,
+      "ma50": 10.0431,
+      "above_ma": true,
+      "momentum_3m": 0.0705,
+      "day_change": 0.0039,
+      "flag": "",
+      "rank": 1
+    },
+    {
+      "ticker": "3690.HK",
+      "date": "2026-11-30",
+      "close": 69.05,
+      "ma50": 71.69,
+      "above_ma": false,
+      "momentum_3m": -0.1248,
+      "day_change": 0.0177,
+      "flag": ""
+    },
+    {
+      "ticker": "0941.HK",
+      "date": "2026-11-30",
+      "close": 77.45,
+      "ma50": 79.49,
+      "above_ma": false,
+      "momentum_3m": -0.0227,
+      "day_change": -0.0039,
+      "flag": ""
+    },
+    {
+      "ticker": "1810.HK",
+      "date": "2026-11-30",
+      "close": 26.72,
+      "ma50": 27.0328,
+      "above_ma": false,
+      "momentum_3m": -0.0326,
+      "day_change": -0.0388,
+      "flag": ""
+    },
+    {
+      "ticker": "0388.HK",
+      "date": "2026-11-30",
+      "close": 371.0,
+      "ma50": 376.044,
+      "above_ma": false,
+      "momentum_3m": -0.112,
+      "day_change": 0.0209,
+      "flag": ""
+    },
+    {
+      "ticker": "2318.HK",
+      "date": "2026-11-30",
+      "close": 53.95,
+      "ma50": 51.3102,
+      "above_ma": true,
+      "momentum_3m": -0.0265,
+      "day_change": 0.0445,
+      "flag": ""
+    }
+  ],
+  "problems": [],
+  "benchmark": {
+    "ticker": "2800.HK",
+    "close": 23.0,
+    "above_ma": false,
+    "momentum_3m": -0.0963
+  }
+}
