@@ -10,6 +10,8 @@
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
+const VERSION = "2026-12-01 v5 (members, pause, ping)";
+
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -48,9 +50,24 @@ Deno.serve(async (req) => {
   const ghToken = Deno.env.get("GH_TOKEN") ?? "";
   const ghRepo = Deno.env.get("GH_REPO") ?? "";
   if (!url || !key || !ghToken || !ghRepo) {
+    let isPing = false;
+    try { isPing = !!(await req.clone().json())?.ping; } catch { /* not JSON */ }
+    if (isPing) return json({ ok: false, version: VERSION, secrets: { GH_TOKEN: !!ghToken, GH_REPO: !!ghRepo, secret_key: !!key } });
     const missing = [!url && "SUPABASE_URL", !key && "secret key", !ghToken && "GH_TOKEN", !ghRepo && "GH_REPO"]
       .filter(Boolean).join(", ");
     return json({ error: `The function is missing: ${missing}` }, 500);
+  }
+
+  // Read the request body once (it may be a health ping from check.html).
+  let body: { ping?: boolean; decisions?: { order_id?: unknown; decision?: unknown }[] };
+  try {
+    body = await req.json();
+  } catch {
+    return json({ error: "Bad request" }, 400);
+  }
+  if (body?.ping) {
+    // Health check: says which version is deployed and whether secrets exist. Never their values.
+    return json({ ok: true, version: VERSION, secrets: { GH_TOKEN: !!ghToken, GH_REPO: !!ghRepo, secret_key: !!key } });
   }
 
   // Who is calling? The website sends the signed-in user's token.
@@ -65,13 +82,15 @@ Deno.serve(async (req) => {
     return json({ error: "Your account isn't approved yet." }, 403);
   }
 
+  // Paused desks can't trade: the member's own pause, the shutoff, or the admin's stop-all.
+  const [{ data: prefs }, { data: control }] = await Promise.all([
+    admin.from("settings").select("paused").eq("user_id", uid).maybeSingle(),
+    admin.from("control").select("all_paused").eq("id", 1).maybeSingle(),
+  ]);
+  if (control?.all_paused) return json({ error: "All desks are stopped by the admin right now." }, 423);
+  if (prefs?.paused) return json({ error: "Your desk is paused. Resume it in Your settings first." }, 423);
+
   // Keep only well-formed clicks.
-  let body: { decisions?: { order_id?: unknown; decision?: unknown }[] };
-  try {
-    body = await req.json();
-  } catch {
-    return json({ error: "Bad request" }, 400);
-  }
   const wanted = (Array.isArray(body?.decisions) ? body.decisions : [])
     .filter((d) =>
       Number.isInteger(d?.order_id) && (d.order_id as number) > 0 &&
