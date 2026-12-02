@@ -1,4 +1,4 @@
-# Schedules re-registered 2026-12-02.
+# Also started by the Supabase backup clock (event "daily"), because GitHub's own schedule may not fire.
 # Checker + portfolio agents. Runs once a day after the last markets close,
 # and again whenever a member clicks Approve / Decline on the website
 # (Supabase sends an "approval" event).
@@ -12,7 +12,7 @@ on:
     - cron: "17 22 * * 1-5"   # after New York and Toronto agents
   workflow_dispatch:
   repository_dispatch:
-    types: [approval]
+    types: [approval, daily]   # approval = Approve/Decline click; daily = Supabase backup clock
 
 permissions:
   contents: write
@@ -28,7 +28,7 @@ jobs:
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
       GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-      APPROVAL_RUN: ${{ github.event_name == 'repository_dispatch' }}
+      APPROVAL_RUN: ${{ github.event_name == 'repository_dispatch' && github.event.action == 'approval' }}
     steps:
       - uses: actions/checkout@v4
 

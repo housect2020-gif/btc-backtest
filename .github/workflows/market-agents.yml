@@ -1,4 +1,4 @@
-# Schedules re-registered 2026-12-02.
+# Also started by the Supabase backup clock (event "catch_up"), because GitHub's own schedule may not fire.
 # City market agents. Each city runs on its own, about 20-50 minutes after
 # its stock market closes (times below are UTC, Monday to Friday).
 # They only analyse and report; they never trade.
@@ -13,7 +13,7 @@ on:
     - cron: "23 21 * * 1-5"   # New York   (closes 21:00 UTC in winter)
     - cron: "37 21 * * 1-5"   # Toronto    (closes 21:00 UTC in winter)
   repository_dispatch:
-    types: [catch_up]        # "Run missing agents now" button on the System check page
+    types: [catch_up]        # backup clock, or "Run missing agents now" on System check
   workflow_dispatch:
     inputs:
       city:
