@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-02T19:17:12+00:00",
+  "run_at": "2026-12-02T23:21:39+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -64,6 +64,7 @@
       "status": "verified",
       "notes": [],
       "verified": [
+        "ENB.TO",
         "CNR.TO",
         "BN.TO",
         "CP.TO",
@@ -90,6 +91,7 @@
     "AAPL": "new-york",
     "AMZN": "new-york",
     "V": "new-york",
+    "ENB.TO": "toronto",
     "CNR.TO": "toronto",
     "BN.TO": "toronto",
     "CP.TO": "toronto",
