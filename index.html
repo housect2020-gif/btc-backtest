@@ -99,6 +99,8 @@ nav .navbtn{min-height:36px;padding:4px 12px;border-color:var(--bg);background:t
 button.stop{background:var(--red);border-color:var(--red);color:#fff}
 button.go{background:var(--ok);border-color:var(--ok);color:#fff}
 .adminbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 16px;padding:14px;border:2px solid var(--red);border-radius:12px}
+.dlbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 6px;padding:12px 14px;background:var(--panel);border-radius:12px}
+.dlbar span:first-child{font-weight:600}
 .prefs{background:var(--panel);border-radius:14px;padding:18px}
 .prefs h3{margin:0 0 10px}
 .prefrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
@@ -176,6 +178,7 @@ button.go{background:var(--ok);border-color:var(--ok);color:#fff}
 <section class="band" id="log"><div class="wrap">
 <h2>Activity log</h2>
 <p>Every order the desk considered for you: proposed, executed, declined, expired, rejected by a limit, or skipped.</p>
+<div class="dlbar"><span>Download your desk:</span><button type="button" class="no" data-dl="xlsx">Excel (.xlsx)</button><button type="button" class="no" data-dl="csv">CSV (trade log)</button><button type="button" class="no" data-dl="pdf">PDF report</button><span class="note" id="dlnote">Excel has 4 tabs: summary, positions, trades and daily history.</span></div>
 <div class="filters" id="filters"></div>
 <div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Stock</th><th>Market</th><th>Side</th><th class="n">Amount</th><th>Status</th><th>Reason</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div></section>
@@ -410,6 +413,144 @@ function limits(){
     ["Max trades per day",L.max_trades_per_day],["Fees + slippage per trade",(L.cost_per_trade_pct??"—")+"%"]];
   $("limits").innerHTML=items.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b??"—")}</dd></div>`).join("");
 }
+
+/* ---------- downloads: CSV, Excel (.xlsx) and PDF, built in the browser ---------- */
+const DL=(()=>{
+  const enc=new TextEncoder();
+  const ascii=s=>String(s??"").replace(/[—–]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,"...").replace(/✓/g,"ok").replace(/[·•]/g,"-").replace(/[^\x20-\x7E]/g,"?");
+
+  /* tables: {name, cols:[{h, k, num?}], rows:[{...}]} */
+  function csv(t){
+    const q=v=>{let s=String(v??"");if(typeof v!=="number"&&/^[=+\-@\t]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+    return "﻿"+[t.cols.map(c=>q(c.h)).join(","),...t.rows.map(r=>t.cols.map(c=>q(r[c.k])).join(","))].join("\r\n")+"\r\n";
+  }
+
+  /* --- minimal ZIP (stored, no compression) --- */
+  const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+  function zip(files){
+    const parts=[],central=[];let off=0;
+    const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+    for(const [name,text] of files){
+      const nb=enc.encode(name),data=enc.encode(text),crc=crc32(data);
+      const head=[...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0)];
+      parts.push(new Uint8Array(head),nb,data);
+      central.push([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)],nb);
+      off+=head.length+nb.length+data.length;
+    }
+    let cdSize=0;const cd=[];
+    for(let i=0;i<central.length;i+=2){const a=new Uint8Array(central[i]);cd.push(a,central[i+1]);cdSize+=a.length+central[i+1].length;}
+    const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdSize),...u32(off),...u16(0)]);
+    return new Blob([...parts,...cd,end],{type:"application/zip"});
+  }
+
+  /* --- Excel workbook, one sheet per table --- */
+  const x=s=>String(s??"").replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const colName=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;};
+  function sheet(t){
+    const widths=t.cols.map(c=>Math.min(60,Math.max(c.h.length,...t.rows.map(r=>String(r[c.k]??"").length))+2));
+    const cell=(v,ref,style,num)=>v==null||v===""?"":num&&isFinite(v)?`<c r="${ref}"${style}><v>${Number(v)}</v></c>`:`<c r="${ref}" t="inlineStr"${style}><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+    const rows=[`<row r="1">${t.cols.map((c,i)=>cell(c.h,colName(i)+1,' s="1"',false)).join("")}</row>`,
+      ...t.rows.map((r,j)=>`<row r="${j+2}">${t.cols.map((c,i)=>cell(r[c.k],colName(i)+(j+2),c.num?' s="2"':"",c.num)).join("")}</row>`)];
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rows.join("")}</sheetData></worksheet>`;
+  }
+  function xlsx(tables){
+    const names=tables.map(t=>x(t.name.replace(/[\\\/?*\[\]:]/g," ").slice(0,31)));
+    const files=[
+      ["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${tables.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
+      ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n,i)=>`<sheet name="${n}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`],
+      ["xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${tables.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${tables.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/styles.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00##"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+      ...tables.map((t,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheet(t)])];
+    return zip(files);
+  }
+
+  /* --- PDF report: letter landscape, plain text tables --- */
+  function pdf(title,subtitle,tables){
+    const W=792,H=612,M=36,LH=10,FS=8,CW=FS*0.6,MAXC=Math.floor((W-2*M)/CW);
+    const pages=[];let cur=[],y=H-M;
+    const esc=s=>ascii(s).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+    const newPage=()=>{pages.push(cur);cur=[];y=H-M;};
+    const line=(t,font="F1",size=FS,gap=LH)=>{if(y-gap<M){newPage();}y-=gap;cur.push(`BT /${font} ${size} Tf ${M} ${y} Td (${esc(t)}) Tj ET`);};
+    line(title,"F2",16,18);line(subtitle,"F1",9,14);
+    for(const t of tables){
+      if(y-60<M)newPage();
+      y-=8;line(t.name,"F2",11,14);
+      const w=t.cols.map(c=>Math.min(c.max||40,Math.max(c.h.length,...t.rows.map(r=>ascii(fmt(r[c.k],c)).length))));
+      let total=w.reduce((a,b)=>a+b+2,0);
+      if(total>MAXC){const last=t.cols.length-1;w[last]=Math.max(10,w[last]-(total-MAXC));}
+      const row=vals=>vals.map((v,i)=>{let s=ascii(v);if(s.length>w[i])s=s.slice(0,w[i]-1)+"~";return t.cols[i].num?s.padStart(w[i]):s.padEnd(w[i]);}).join("  ");
+      const head=()=>{line(row(t.cols.map(c=>c.h)),"F3");line("-".repeat(Math.min(MAXC,w.reduce((a,b)=>a+b+2,0))));};
+      head();
+      if(!t.rows.length)line("(none)");
+      for(const r of t.rows){if(y-LH<M){newPage();head();}line(row(t.cols.map(c=>fmt(r[c.k],c))));}
+    }
+    pages.push(cur);
+    const objs=[];const add=s=>{objs.push(s);return objs.length;};
+    const cat=add(""),pgs=add(""),f1=add("<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>"),
+      f2=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"),
+      f3=add("<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>");
+    const kids=[];
+    pages.forEach((ops,i)=>{
+      ops.push(`BT /F1 7 Tf ${W-M-60} ${M-14} Td (Page ${i+1} of ${pages.length}) Tj ET`);
+      const stream=ops.join("\n");
+      const c=add(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+      kids.push(add(`<< /Type /Page /Parent ${pgs} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R /F3 ${f3} 0 R >> >> /Contents ${c} 0 R >>`));
+    });
+    objs[cat-1]=`<< /Type /Catalog /Pages ${pgs} 0 R >>`;
+    objs[pgs-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+" 0 R").join(" ")}] /Count ${kids.length} >>`;
+    let out="%PDF-1.4\n";const offs=[];
+    objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`;});
+    const xref=out.length;
+    out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("");
+    out+=`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+    return new Blob([out],{type:"application/pdf"});
+  }
+  function fmt(v,c){if(v==null||v==="")return"";if(c.num&&isFinite(v))return Number(v).toLocaleString("en-US",{minimumFractionDigits:c.dp??2,maximumFractionDigits:c.dp??2});return String(v);}
+
+  function save(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
+  return {csv,xlsx,pdf,save,fmt};
+})();
+
+async function allLedger(){
+  let out=[],from=0;
+  for(;;){const {data,error}=await sb.from("ledger").select("*").eq("user_id",session.user.id).order("time",{ascending:true}).range(from,from+999);
+    if(error)throw error;out=out.concat(data||[]);if(!data||data.length<1000)break;from+=1000;}
+  return out;
+}
+function exportTables(ledger){
+  const pf=S.pf||{},h=pf.history||[],last=h[h.length-1]||{},L=S.limits,st={...L,...((L.styles||{})[S.prefs.style]||{})};
+  const mk=c=>(S.markets[c]||{}).name||c||"";
+  const local=t=>{const d=new Date(t);return isNaN(d)?String(t||""):d.toLocaleString("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).replace(",","");};
+  const p2=v=>v==null||!isFinite(v)?"":(v>=0?"+":"")+(v*100).toFixed(2)+"%";
+  return [
+    {name:"Summary",cols:[{h:"Item",k:"a"},{h:"Value",k:"b",max:100}],rows:[
+      {a:"Member",b:me.email},{a:"Exported",b:local(new Date())},{a:"Trading style",b:st.label||S.prefs.style},
+      {a:"Started",b:pf.start_date||"not started yet"},{a:"Starting paper money (USD)",b:pf.start_value!=null?usd(pf.start_value):usd(me.start_cash)},
+      {a:"Account value (USD)",b:pf.value!=null?usd(pf.value):""},{a:"Change since start",b:pf.value?p2(pf.value/pf.start_value-1):""},
+      {a:"S&P 500, same money",b:last.benchmark_value&&pf.start_value?p2(last.benchmark_value/pf.start_value-1):""},
+      {a:"Cash (USD)",b:pf.cash!=null?usd(pf.cash):""},{a:"Stocks held",b:String(Object.keys(pf.positions||{}).length)},
+      {a:"Note",b:"Paper trading only: no real money. Prices converted to US dollars."}]},
+    {name:"Positions",cols:[{h:"Stock",k:"t"},{h:"Market",k:"m"},{h:"Bought",k:"o"},{h:"Shares",k:"s",num:1,dp:4},{h:"Price USD",k:"p",num:1},{h:"Cost USD",k:"c",num:1},{h:"Value USD",k:"v",num:1},{h:"Gain %",k:"g",num:1},{h:"Share of account %",k:"w",num:1,dp:1}],
+      rows:Object.entries(pf.positions||{}).map(([t,p])=>({t,m:mk(p.city),o:p.opened,s:p.shares,p:p.last_price_usd,c:p.cost_usd,v:p.value_usd,g:p.gain_pct!=null?+(p.gain_pct*100).toFixed(2):null,w:pf.value?+((p.value_usd||0)/pf.value*100).toFixed(1):null}))},
+    {name:"Trades",cols:[{h:"Time",k:"time"},{h:"Order",k:"id"},{h:"Stock",k:"t"},{h:"Market",k:"m"},{h:"Side",k:"side"},{h:"Amount USD",k:"amt",num:1},{h:"Status",k:"st"},{h:"Reason",k:"r",max:200}],
+      rows:ledger.map(e=>({time:local(e.time),id:e.order_id??"",t:e.ticker,m:mk(e.city),side:e.side,amt:Number(e.amount_usd)||null,st:e.status,r:e.reason}))},
+    {name:"Daily history",cols:[{h:"Date",k:"d"},{h:"Account USD",k:"v",num:1},{h:"S&P 500 same money USD",k:"b",num:1}],
+      rows:h.map(d=>({d:d.date,v:d.value,b:d.benchmark_value}))}];
+}
+document.querySelectorAll("button[data-dl]").forEach(b=>b.addEventListener("click",async()=>{
+  const kind=b.dataset.dl,note=$("dlnote"),btns=document.querySelectorAll("button[data-dl]");
+  btns.forEach(x=>x.disabled=true);note.className="note";note.textContent="Preparing your file…";
+  try{
+    const t=exportTables(await allLedger()),day=new Date().toLocaleDateString("en-CA");
+    if(kind==="csv")DL.save(new Blob([DL.csv(t[2])],{type:"text/csv;charset=utf-8"}),`paper-desk-trades-${day}.csv`);
+    else if(kind==="xlsx")DL.save(DL.xlsx(t),`paper-desk-${day}.xlsx`);
+    else DL.save(DL.pdf("Global Paper Desk report",`${me.email} - ${day} - paper money only`,t),`paper-desk-report-${day}.pdf`);
+    note.className="msg ok";note.textContent="Downloaded. Check your Downloads folder.";
+  }catch(e){note.className="msg bad";note.textContent="Couldn't make the file: "+(e.message||e);}
+  btns.forEach(x=>x.disabled=false);
+}));
 
 /* ---------- admin ---------- */
 async function members(){
