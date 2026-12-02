@@ -3,6 +3,8 @@
 // 1. Checks the caller is signed in AND an approved member.
 // 2. Keeps only clicks on that member's OWN orders that are still waiting.
 // 3. Saves them in "decisions" and tells GitHub to run the desk right away.
+// Also: {action: "run_agents"} from the admin re-runs any city agent that
+// missed its time (System check page button).
 //
 // Secrets to set in Supabase (Edge Functions > Secrets):
 //   GH_TOKEN  fine-grained GitHub token (this repo only, Contents: read & write)
@@ -10,7 +12,7 @@
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-const VERSION = "2026-12-01 v5 (members, pause, ping)";
+const VERSION = "2026-12-02 v6 (members, pause, ping, run agents)";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -59,7 +61,7 @@ Deno.serve(async (req) => {
   }
 
   // Read the request body once (it may be a health ping from check.html).
-  let body: { ping?: boolean; decisions?: { order_id?: unknown; decision?: unknown }[] };
+  let body: { ping?: boolean; action?: string; decisions?: { order_id?: unknown; decision?: unknown }[] };
   try {
     body = await req.json();
   } catch {
@@ -77,9 +79,25 @@ Deno.serve(async (req) => {
   if (authError || !who?.user) return json({ error: "Please sign in again." }, 401);
   const uid = who.user.id;
 
-  const { data: member } = await admin.from("members").select("status").eq("user_id", uid).maybeSingle();
+  const { data: member } = await admin.from("members").select("status, role").eq("user_id", uid).maybeSingle();
   if (member?.status !== "approved") {
     return json({ error: "Your account isn't approved yet." }, 403);
+  }
+
+  // Admin only: ask GitHub to re-run any city agent that missed its time (no trading).
+  if ((body as { action?: string })?.action === "run_agents") {
+    if (member?.role !== "admin") return json({ error: "Only the admin can start the agents." }, 403);
+    const run = await fetch(`https://api.github.com/repos/${ghRepo}/dispatches`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${ghToken}`,
+        Accept: "application/vnd.github+json",
+        "User-Agent": "paper-desk",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ event_type: "catch_up" }),
+    });
+    return json({ started: run.status === 204, github_status: run.status });
   }
 
   // Paused desks can't trade: the member's own pause, the shutoff, or the admin's stop-all.
