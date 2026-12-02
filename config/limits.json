@@ -1,11 +1,38 @@
 {
-  "account_size_usd": 1000,
-  "max_positions": 5,
-  "max_order_usd": 250,
-  "max_per_ticker_pct": 25,
+  "account_size_usd": 10000,
+  "default_style": "balanced",
+  "styles": {
+    "focused": {
+      "label": "Focused",
+      "max_positions": 5,
+      "max_per_market": 2,
+      "max_per_ticker_pct": 25,
+      "suggested_cash": 5000
+    },
+    "balanced": {
+      "label": "Balanced",
+      "max_positions": 10,
+      "max_per_market": 3,
+      "max_per_ticker_pct": 15,
+      "suggested_cash": 10000
+    },
+    "broad": {
+      "label": "Broad",
+      "max_positions": 30,
+      "max_per_market": 5,
+      "max_per_ticker_pct": 6,
+      "suggested_cash": 30000
+    }
+  },
+  "max_positions": 10,
+  "max_per_market": 3,
+  "max_per_ticker_pct": 15,
+  "max_order_usd": 1500,
   "approval_over_usd": 100,
+  "auto_approve_sells": true,
   "daily_loss_kill_switch_pct": 3,
-  "max_trades_per_day": 10,
+  "max_drawdown_pause_pct": 15,
+  "max_trades_per_day": 40,
   "min_order_usd": 5,
   "cost_per_trade_pct": 0.15,
   "pending_expires_after_days": 3,
