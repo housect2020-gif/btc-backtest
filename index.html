@@ -93,11 +93,18 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 button.google{justify-self:start;font-size:17px;padding:10px 22px;min-height:48px}
 nav .navbtn{min-height:36px;padding:4px 12px;border-color:var(--bg);background:transparent;color:var(--bg);font-size:14px}
 #navlinks{display:flex;flex-wrap:wrap;gap:4px 18px}
+.paused{background:var(--red);color:#fff;border-radius:12px;padding:14px 18px;margin:0 0 18px;font-weight:600;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.paused button{background:#fff;color:#111;border-color:#fff}
+.stoprow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+button.stop{background:var(--red);border-color:var(--red);color:#fff}
+button.go{background:var(--ok);border-color:var(--ok);color:#fff}
+.adminbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 16px;padding:14px;border:2px solid var(--red);border-radius:12px}
 .prefs{background:var(--panel);border-radius:14px;padding:18px}
 .prefs h3{margin:0 0 10px}
 .prefrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .prefrow input[type=number]{font:inherit;font-size:16px;width:130px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.prefrow input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.prefrow select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);max-width:100%}
+.prefrow select:focus-visible,.prefrow input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .chk{display:flex;gap:8px;align-items:center;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--red)}
 .cash{display:flex;gap:6px;align-items:center}
 .cash input{font:inherit;font-size:16px;width:110px;min-height:40px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -120,7 +127,8 @@ nav .navbtn{min-height:36px;padding:4px 12px;border-color:var(--bg);background:t
 
 <div id="app" hidden>
 <section class="band"><div class="wrap">
-<h1>Your desk: six city agents scan the world's markets each day. You approve every trade over $50.</h1>
+<div class="paused" id="pausebar" hidden></div>
+<h1>Your desk: six city agents scan the world's markets each day. You approve the bigger buys.</h1>
 <p class="note" id="updated"></p>
 <div class="kpis" id="kpis"></div>
 <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Your paper account value compared with the S&amp;P 500"></svg><div class="empty" id="chartEmpty" hidden></div></div>
@@ -146,9 +154,17 @@ nav .navbtn{min-height:36px;padding:4px 12px;border-color:var(--bg);background:t
 <label for="appr">Ask me before trades over ($)</label>
 <input id="appr" type="number" min="0" max="100000" step="1" inputmode="decimal" required>
 <label class="chk"><input id="mail" type="checkbox"> Email me when trades need approval or happen</label>
+<label class="chk"><input id="asell" type="checkbox"> Sell automatically (sells don't wait for me)</label>
+<label for="style">Trading style</label>
+<select id="style">
+<option value="focused">Focused: 5 stocks, max 2 per market</option>
+<option value="balanced">Balanced: 10 stocks, max 3 per market</option>
+<option value="broad">Broad: 30 stocks, max 5 per market</option>
+</select>
 <button type="submit">Save settings</button>
 </form>
-<p class="note" id="prefnote" style="margin:8px 0 0">Applies to new orders from the next desk run. Orders already waiting stay waiting.</p>
+<p class="note" id="prefnote" style="margin:8px 0 0">Applies to new orders from the next desk run. Orders already waiting stay waiting. A smaller style never forces sales; the desk just stops buying until it fits. Tip: pick a style and keep it for about 3 months so the results mean something.</p>
+<div class="stoprow"><button type="button" class="stop" id="pausebtn">Pause my desk</button><span class="note" id="pausenote">Emergency stop: freezes all trading on your desk until you resume it.</span></div>
 </div>
 </div></section>
 
@@ -172,7 +188,7 @@ nav .navbtn{min-height:36px;padding:4px 12px;border-color:var(--bg);background:t
 <div><h3>3. Portfolio + risk</h3><p>Runs each member's private account: picks the strongest verified stocks worldwide and checks every order against the hard limits below.</p></div>
 <div class="you"><h3>4. You</h3><p>Orders over the approval amount wait here for your Approve or Decline. Nobody else can see or decide on your desk.</p></div>
 </div>
-<p style="margin-top:18px"><b>The rule:</b> a stock qualifies if its price is above its 50-day average and up over 3 months. Each desk holds the strongest five worldwide, sells when one drops below its average or falls well out of the top list, and compares itself with the S&amp;P 500.</p>
+<p style="margin-top:18px"><b>The rule:</b> a stock qualifies if its price is above its 50-day average and up over 3 months. Each desk holds the strongest stocks worldwide (5, 10 or 30 depending on its trading style, with a limit per market), sells when one drops below its average or near the bottom of its market's list, and compares itself with the S&amp;P 500.</p>
 <h3 style="margin-top:22px">Hard limits</h3>
 <dl id="limits"></dl>
 </div></section>
@@ -234,20 +250,25 @@ async function load(){
   const uid=session.user.id;
   const pub=Promise.all(["config/markets.json","config/limits.json","data/checks.json"].map(get));
   const sigs=Promise.all(order.map(c=>get(`data/signals/${c}.json`)));
-  const [acc,ord,led,pref]=await Promise.all([
+  const [acc,ord,led,pref,ctl]=await Promise.all([
     sb.from("accounts").select("data").eq("user_id",uid).maybeSingle(),
     sb.from("orders").select("*").eq("user_id",uid).eq("status","pending").order("order_id"),
     sb.from("ledger").select("*").eq("user_id",uid).order("time",{ascending:false}).limit(300),
-    sb.from("settings").select("*").eq("user_id",uid).maybeSingle()]);
+    sb.from("settings").select("*").eq("user_id",uid).maybeSingle(),
+    sb.from("control").select("all_paused").eq("id",1).maybeSingle()]);
   const [markets,lim,checks]=await pub;const sg=await sigs;
   Object.assign(S,{markets:markets||{},limits:lim||{},checks,pf:acc.data?acc.data.data:null,
     pending:(ord.data||[]).map(o=>({...o,id:o.order_id})),ledger:(led.data||[]).slice().reverse()});
   order.forEach((c,i)=>S.sig[c]=sg[i]);
-  S.prefs={approval_over_usd:Number(pref.data?pref.data.approval_over_usd:(S.limits.approval_over_usd??100)),email_alerts:pref.data?pref.data.email_alerts:true};
+  const pd=pref.data||{};
+  S.prefs={approval_over_usd:Number(pd.approval_over_usd??(S.limits.approval_over_usd??100)),email_alerts:pd.email_alerts??true,
+    auto_sells:pd.auto_sells??(S.limits.auto_approve_sells??true),paused:!!pd.paused,paused_reason:pd.paused_reason||"",
+    style:(S.limits.styles||{})[pd.style]?pd.style:(S.limits.default_style||"balanced")};
+  S.allPaused=!!(ctl.data&&ctl.data.all_paused);
   const err=acc.error||ord.error||led.error;
   $("demo").hidden=!((S.pf&&S.pf.demo)||sg.some(s=>s&&s.demo));
   $("updated").textContent=err?"Couldn't load your desk: "+err.message:S.pf?`Signed in as ${me.email}. Your desk was last updated ${ago(S.pf.updated_at)}. Paper money only.`:`Signed in as ${me.email}. Your desk starts at the next daily run (weekdays around 5–6 PM New York time) with ${usd(me.start_cash)} of paper money.`;
-  kpis();drawChart();board();pending();prefs();positions();log();limits();
+  kpis();drawChart();board();pausebar();pending();prefs();positions();log();limits();
   if(me.role==="admin")await members();
 }
 
@@ -301,7 +322,8 @@ function board(){
 function pending(){
   const P=S.pending,L=S.limits;
   if(!P.length){$("pending").innerHTML=`<p>Nothing is waiting. When your desk wants to place an order over ${usd(S.prefs.approval_over_usd)}, it appears here.</p>`;return;}
-  const open=P.filter(p=>!sent.has(p.id));
+  const open=P.filter(p=>!sent.has(p.id)),frozen=S.prefs.paused||S.allPaused;
+  if(frozen){$("pending").innerHTML=`<p class="msg bad">${P.length} order${P.length>1?"s are":" is"} waiting, but your desk is paused, so nothing can be approved until it's resumed.</p>`;return;}
   $("pending").innerHTML=`<div class="approve">${open.length?`<div class="btns" style="margin-bottom:12px"><button type="button" data-all="approve">Approve all (${open.length})</button><button type="button" class="no" data-all="decline">Decline all</button></div>`:""}
   <table class="stack"><thead><tr><th>ID</th><th>Side</th><th>Stock</th><th>Market</th><th class="n">Amount</th><th>Why</th><th>Your call</th></tr></thead><tbody>${
   P.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.side)}</td><td><b>${esc(p.ticker)}</b></td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td class="n">${usd(p.amount_usd)}</td><td>${esc(p.reason)}</td><td>${sent.has(p.id)?`<span class="pill ${sent.get(p.id)==="approve"?"s-ok":"s-bad"}">${sent.get(p.id)==="approve"?"Approve sent":"Decline sent"}</span>`:`<div class="btns"><button type="button" data-id="${esc(p.id)}" data-d="approve">Approve</button><button type="button" class="no" data-id="${esc(p.id)}" data-d="decline">Decline</button></div>`}</td></tr>`).join("")}</tbody></table>
@@ -326,18 +348,40 @@ async function decide(list){
 
 /* ---------- your settings ---------- */
 function prefs(){
-  $("appr").value=S.prefs.approval_over_usd;$("mail").checked=!!S.prefs.email_alerts;
+  $("appr").value=S.prefs.approval_over_usd;$("mail").checked=!!S.prefs.email_alerts;$("asell").checked=!!S.prefs.auto_sells;$("style").value=S.prefs.style;
+  const b=$("pausebtn");b.textContent=S.prefs.paused?"Resume my desk":"Pause my desk";b.className=S.prefs.paused?"go":"stop";
+  $("pausenote").textContent=S.prefs.paused?"Your desk is paused. Resuming lets it trade again from the next run.":"Emergency stop: freezes all trading on your desk until you resume it.";
 }
+function pausebar(){
+  const bar=$("pausebar");
+  if(S.allPaused){bar.hidden=false;bar.innerHTML=`<span>All desks are stopped by the admin. No trades will happen until they're resumed.</span>`;return;}
+  if(S.prefs.paused){bar.hidden=false;bar.innerHTML=`<span>Your desk is paused: ${esc(S.prefs.paused_reason||"paused by you")}</span><button type="button" id="resumetop">Resume my desk</button>`;
+    $("resumetop").addEventListener("click",()=>setPause(false));return;}
+  bar.hidden=true;bar.innerHTML="";
+}
+async function savePrefs(patch){
+  return sb.from("settings").upsert({user_id:session.user.id,approval_over_usd:S.prefs.approval_over_usd,email_alerts:S.prefs.email_alerts,
+    auto_sells:S.prefs.auto_sells,style:S.prefs.style,paused:S.prefs.paused,paused_reason:S.prefs.paused_reason||null,...patch,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+}
+async function setPause(on){
+  const b=$("pausebtn");b.disabled=true;
+  const patch=on?{paused:true,paused_reason:"paused by you on "+new Date().toLocaleDateString()}:{paused:false,paused_reason:null};
+  const {error}=await savePrefs(patch);b.disabled=false;
+  if(error){$("pausenote").textContent="Couldn't change it: "+error.message;return;}
+  Object.assign(S.prefs,patch);prefs();pausebar();pending();
+}
+$("pausebtn").addEventListener("click",()=>setPause(!S.prefs.paused));
 $("prefs").addEventListener("submit",async e=>{
   e.preventDefault();const v=Number($("appr").value),b=$("prefs").querySelector("button"),note=$("prefnote");
   if(!(v>=0&&v<=100000)){note.className="msg bad";note.textContent="Enter an amount between 0 and 100,000.";return;}
   b.disabled=true;
-  const {error}=await sb.from("settings").upsert({user_id:session.user.id,approval_over_usd:v,email_alerts:$("mail").checked,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+  const patch={approval_over_usd:v,email_alerts:$("mail").checked,auto_sells:$("asell").checked,style:$("style").value};
+  const {error}=await savePrefs(patch);
   b.disabled=false;
   if(error){note.className="msg bad";note.textContent="Couldn't save: "+error.message;return;}
-  S.prefs={approval_over_usd:v,email_alerts:$("mail").checked};limits();pending();
+  Object.assign(S.prefs,patch);limits();pending();
   const mo=S.limits.max_order_usd;
-  note.className="msg ok";note.textContent=`Saved. New orders over ${usd(v)} will wait for you`+(mo&&v>=mo?` (that's at or above the ${usd(mo)} max order, so every order will run automatically)`:"")+". Orders already waiting stay waiting.";
+  note.className="msg ok";note.textContent=`Saved. New buys over ${usd(v)} will wait for you`+(mo&&v>=mo?` (that's at or above the ${usd(mo)} max order, so every buy will run automatically)`:"")+(patch.auto_sells?"; sells run automatically":"; sells over that amount wait too")+". Orders already waiting stay waiting.";
 });
 
 /* ---------- positions + log + limits ---------- */
@@ -360,9 +404,9 @@ function log(){
   $("rows").innerHTML=rows.length?rows.map(e=>`<tr><td class="nw">${esc(new Date(e.time).toLocaleString([],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}))}</td><td class="nw"><b>${esc(e.ticker)}</b></td><td class="nw">${esc((S.markets[e.city]||{}).name||e.city)}</td><td>${esc(e.side)}</td><td class="n">${Number(e.amount_usd)?usd(e.amount_usd):"—"}</td><td><span class="pill st-${esc(e.status)}">${esc(e.status)}</span></td><td>${esc(e.reason)}</td></tr>`).join(""):`<tr><td colspan="7" class="note">Nothing here yet.</td></tr>`;
 }
 function limits(){
-  const L=S.limits,start=S.pf?S.pf.start_value:me.start_cash;
-  const items=[["Your starting paper money",usd(start)],["Stocks held at once",L.max_positions],["Max single order",usd(L.max_order_usd)],
-    ["Max in one stock",(L.max_per_ticker_pct??"—")+"%"],["Needs your approval over",usd(S.prefs.approval_over_usd)],["Daily loss kill switch",(L.daily_loss_kill_switch_pct??"—")+"%"],
+  const L=S.limits,start=S.pf?S.pf.start_value:me.start_cash,st={...L,...((L.styles||{})[S.prefs.style]||{})};
+  const items=[["Your starting paper money",usd(start)],["Trading style",st.label||S.prefs.style],["Stocks held at once",st.max_positions],["Max stocks per market",st.max_per_market??"—"],["Max single order",usd(L.max_order_usd)],
+    ["Max in one stock",(st.max_per_ticker_pct??"—")+"%"],["Needs your approval over",usd(S.prefs.approval_over_usd)],["Daily loss: no new buys",(L.daily_loss_kill_switch_pct??"—")+"%"],["Total-loss shutoff (pauses desk)",(L.max_drawdown_pause_pct??"—")+"% below high"],["Sells",S.prefs.auto_sells?"automatic":"need approval"],
     ["Max trades per day",L.max_trades_per_day],["Fees + slippage per trade",(L.cost_per_trade_pct??"—")+"%"]];
   $("limits").innerHTML=items.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b??"—")}</dd></div>`).join("");
 }
@@ -372,19 +416,28 @@ async function members(){
   const {data,error}=await sb.from("members").select("*").order("requested_at");
   if(error){$("members").innerHTML=`<p class="msg bad">${esc(error.message)}</p>`;return;}
   const waiting=data.filter(m=>m.status==="pending").length;
+  const ctl=await sb.from("control").select("all_paused").eq("id",1).maybeSingle();S.allPaused=!!(ctl.data&&ctl.data.all_paused);
   $("navadmin").textContent=waiting?`Admin (${waiting})`:"Admin";
-  $("members").innerHTML=`<table class="stack"><thead><tr><th>Email</th><th>Name</th><th>Asked</th><th>Status</th><th>Starting cash</th><th>Actions</th></tr></thead><tbody>${
+  $("members").innerHTML=`<div class="adminbar"><button type="button" id="stopall" class="${S.allPaused?"go":"stop"}">${S.allPaused?"Resume all desks":"Stop all desks"}</button><span>${S.allPaused?"All desks are stopped. Nobody's desk will trade until you resume.":"Emergency stop for everyone: freezes trading on every desk."}</span></div>
+  <table class="stack"><thead><tr><th>Email</th><th>Name</th><th>Asked</th><th>Status</th><th>Starting cash</th><th>Actions</th></tr></thead><tbody>${
     data.map(m=>{const self=m.user_id===session.user.id;
       const st=`<span class="pill ${m.status==="approved"?"s-ok":m.status==="pending"?"s-warn":"s-bad"}">${esc(m.status)}${m.role==="admin"?" · admin":""}</span>`;
       const acts=self?`<span class="note">You</span>`:m.status==="pending"?`<button type="button" data-u="${esc(m.user_id)}" data-s="approved">Approve</button><button type="button" class="no" data-u="${esc(m.user_id)}" data-s="blocked">Block</button>`:
         m.status==="approved"?`<button type="button" class="no" data-u="${esc(m.user_id)}" data-s="blocked">Block</button>`:`<button type="button" class="no" data-u="${esc(m.user_id)}" data-s="approved">Unblock</button>`;
       return `<tr><td>${esc(m.email)}</td><td>${esc(m.name||"")}</td><td class="nw">${esc(new Date(m.requested_at).toLocaleDateString())}</td><td>${st}</td>
         <td><div class="cash"><input type="number" min="1" step="1" value="${esc(Number(m.start_cash))}" aria-label="Starting cash for ${esc(m.email)}" data-cash="${esc(m.user_id)}"><button type="button" class="no" data-save="${esc(m.user_id)}">Save</button></div></td>
-        <td><div class="btns">${acts}</div></td></tr>`;}).join("")}</tbody></table><p class="msg" id="amsg" hidden></p>`;
+        <td><div class="btns">${acts}${m.status==="approved"?(m.reset_requested?`<span class="pill s-warn">Reset at next run</span>`:`<button type="button" class="no" data-reset="${esc(m.user_id)}">Reset desk</button>`):""}</div></td></tr>`;}).join("")}</tbody></table>
+  <p class="note">Suggested starting cash: Focused $5,000 · Balanced $10,000 · Broad $30,000 (about $1,000 per stock). Reset desk wipes that desk's positions, orders and log at the next daily run (or when you run the Desk workflow on GitHub) and restarts it with its starting cash.</p><p class="msg" id="amsg" hidden></p>`;
   const msg=(t,bad)=>{const m=$("amsg");m.hidden=false;m.className="msg "+(bad?"bad":"ok");m.textContent=t;};
   const upd=async(uid,patch,ok)=>{const {error}=await sb.from("members").update(patch).eq("user_id",uid);if(error)msg("Couldn't save: "+error.message,true);else{await members();msg(ok);}};
   $("members").querySelectorAll("button[data-s]").forEach(b=>b.addEventListener("click",()=>{const s=b.dataset.s;
     upd(b.dataset.u,s==="approved"?{status:"approved",approved_at:new Date().toISOString()}:{status:s},s==="approved"?"Approved. Their desk starts at the next daily run.":"Blocked. They can no longer see their desk.");}));
+  $("stopall").addEventListener("click",async()=>{const on=!S.allPaused;
+    const {error}=await sb.from("control").update({all_paused:on,updated_at:new Date().toISOString()}).eq("id",1);
+    if(error)return msg("Couldn't change it: "+error.message,true);S.allPaused=on;pausebar();pending();await members();msg(on?"All desks stopped.":"All desks resumed. They trade again from the next run.");});
+  $("members").querySelectorAll("button[data-reset]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Click again to confirm";b.classList.add("stop");b.classList.remove("no");return;}
+    upd(b.dataset.reset,{reset_requested:true},"Reset requested. It happens at the next daily run, with the starting cash shown.");}));
   $("members").querySelectorAll("button[data-save]").forEach(b=>b.addEventListener("click",()=>{const v=+$("members").querySelector(`input[data-cash="${CSS.escape(b.dataset.save)}"]`).value;
     if(!(v>0))return msg("Enter an amount above 0.",true);upd(b.dataset.save,{start_cash:v},"Starting cash saved. It applies when their desk is created.");}));
 }
