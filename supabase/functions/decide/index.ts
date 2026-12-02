@@ -4,7 +4,10 @@
 // 2. Keeps only clicks on that member's OWN orders that are still waiting.
 // 3. Saves them in "decisions" and tells GitHub to run the desk right away.
 // Also: {action: "run_agents"} from the admin re-runs any city agent that
-// missed its time (System check page button).
+// missed its time, and {action: "test_email"} sends a test alert email
+// (both System check page buttons, admin only).
+// Also: {action: "tick"} from the Supabase backup clock (pg_cron), checked with
+// the CRON_SECRET secret, starts the city agents or the daily desk run.
 //
 // Secrets to set in Supabase (Edge Functions > Secrets):
 //   GH_TOKEN  fine-grained GitHub token (this repo only, Contents: read & write)
@@ -12,7 +15,7 @@
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-const VERSION = "2026-12-02 v6 (members, pause, ping, run agents)";
+const VERSION = "2026-12-02 v8 (members, pause, ping, run agents, backup clock, test email)";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -34,6 +37,21 @@ function secretKey(): string {
     } catch { /* not JSON */ }
   }
   return Deno.env.get("SERVICE_KEY") ?? "";
+}
+
+// Ask GitHub to start a workflow (repository_dispatch). Returns GitHub's status (204 = started).
+async function dispatch(repo: string, token: string, eventType: string): Promise<number> {
+  const r = await fetch(`https://api.github.com/repos/${repo}/dispatches`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "User-Agent": "paper-desk",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ event_type: eventType }),
+  });
+  return r.status;
 }
 
 function json(body: unknown, status = 200) {
@@ -61,7 +79,7 @@ Deno.serve(async (req) => {
   }
 
   // Read the request body once (it may be a health ping from check.html).
-  let body: { ping?: boolean; action?: string; decisions?: { order_id?: unknown; decision?: unknown }[] };
+  let body: { ping?: boolean; action?: string; event?: string; decisions?: { order_id?: unknown; decision?: unknown }[] };
   try {
     body = await req.json();
   } catch {
@@ -69,7 +87,17 @@ Deno.serve(async (req) => {
   }
   if (body?.ping) {
     // Health check: says which version is deployed and whether secrets exist. Never their values.
-    return json({ ok: true, version: VERSION, secrets: { GH_TOKEN: !!ghToken, GH_REPO: !!ghRepo, secret_key: !!key } });
+    return json({ ok: true, version: VERSION,
+      secrets: { GH_TOKEN: !!ghToken, GH_REPO: !!ghRepo, secret_key: !!key, CRON_SECRET: !!Deno.env.get("CRON_SECRET") } });
+  }
+
+  // Backup clock: Supabase's scheduler calls this at each scheduled time.
+  if (body?.action === "tick") {
+    const cron = Deno.env.get("CRON_SECRET") ?? "";
+    if (!cron || req.headers.get("x-cron-secret") !== cron) return json({ error: "Not allowed" }, 403);
+    const evt = body.event === "daily" ? "daily" : "catch_up";
+    const status = await dispatch(ghRepo, ghToken, evt);
+    return json({ started: status === 204, event: evt, github_status: status });
   }
 
   // Who is calling? The website sends the signed-in user's token.
@@ -84,20 +112,13 @@ Deno.serve(async (req) => {
     return json({ error: "Your account isn't approved yet." }, 403);
   }
 
-  // Admin only: ask GitHub to re-run any city agent that missed its time (no trading).
-  if ((body as { action?: string })?.action === "run_agents") {
-    if (member?.role !== "admin") return json({ error: "Only the admin can start the agents." }, 403);
-    const run = await fetch(`https://api.github.com/repos/${ghRepo}/dispatches`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${ghToken}`,
-        Accept: "application/vnd.github+json",
-        "User-Agent": "paper-desk",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ event_type: "catch_up" }),
-    });
-    return json({ started: run.status === 204, github_status: run.status });
+  // Admin only: re-run missed city agents, or send a test email. Neither trades.
+  const adminActions: Record<string, string> = { run_agents: "catch_up", test_email: "test_email" };
+  const act = (body as { action?: string })?.action ?? "";
+  if (act in adminActions) {
+    if (member?.role !== "admin") return json({ error: "Only the admin can do that." }, 403);
+    const status = await dispatch(ghRepo, ghToken, adminActions[act]);
+    return json({ started: status === 204, github_status: status });
   }
 
   // Paused desks can't trade: the member's own pause, the shutoff, or the admin's stop-all.
