@@ -1,28 +1,18 @@
 {
-  "run_at": "2026-12-02T00:09:01+00:00",
+  "run_at": "2026-12-02T00:36:30+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
       "name": "Tokyo",
-      "status": "partly verified",
+      "status": "verified",
       "notes": [],
       "verified": [
-        "7203.T"
+        "7203.T",
+        "6758.T",
+        "6501.T",
+        "4063.T"
       ],
-      "disputed": [
-        {
-          "ticker": "6758.T",
-          "reason": "price differs (4329.00 vs 4462.00)"
-        },
-        {
-          "ticker": "6501.T",
-          "reason": "price differs (5372.00 vs 5510.00)"
-        },
-        {
-          "ticker": "7974.T",
-          "reason": "price differs (8719.00 vs 8986.00)"
-        }
-      ]
+      "disputed": []
     },
     "hong-kong": {
       "name": "Hong Kong",
@@ -35,27 +25,17 @@
     },
     "london": {
       "name": "London",
-      "status": "partly verified",
+      "status": "verified",
       "notes": [],
       "verified": [
         "AZN.L",
         "ULVR.L",
-        "GSK.L"
+        "GSK.L",
+        "REL.L",
+        "DGE.L",
+        "LSEG.L"
       ],
-      "disputed": [
-        {
-          "ticker": "REL.L",
-          "reason": "3-month change differs"
-        },
-        {
-          "ticker": "DGE.L",
-          "reason": "3-month change differs"
-        },
-        {
-          "ticker": "LSEG.L",
-          "reason": "3-month change differs"
-        }
-      ]
+      "disputed": []
     },
     "frankfurt": {
       "name": "Frankfurt",
@@ -69,18 +49,14 @@
     },
     "new-york": {
       "name": "New York",
-      "status": "partly verified",
+      "status": "verified",
       "notes": [],
       "verified": [
         "AAPL",
+        "AMZN",
         "V"
       ],
-      "disputed": [
-        {
-          "ticker": "AMZN",
-          "reason": "price differs (262.48 vs 255.89)"
-        }
-      ]
+      "disputed": []
     },
     "toronto": {
       "name": "Toronto",
@@ -89,23 +65,32 @@
       "verified": [
         "CNR.TO",
         "BN.TO",
-        "CP.TO"
+        "CP.TO",
+        "ATD.TO"
       ],
       "disputed": []
     }
   },
   "verified": {
     "7203.T": "tokyo",
+    "6758.T": "tokyo",
+    "6501.T": "tokyo",
+    "4063.T": "tokyo",
     "0939.HK": "hong-kong",
     "AZN.L": "london",
     "ULVR.L": "london",
     "GSK.L": "london",
+    "REL.L": "london",
+    "DGE.L": "london",
+    "LSEG.L": "london",
     "ALV.DE": "frankfurt",
     "MUV2.DE": "frankfurt",
     "AAPL": "new-york",
+    "AMZN": "new-york",
     "V": "new-york",
     "CNR.TO": "toronto",
     "BN.TO": "toronto",
-    "CP.TO": "toronto"
+    "CP.TO": "toronto",
+    "ATD.TO": "toronto"
   }
 }
