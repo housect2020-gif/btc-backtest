@@ -1,0 +1,35 @@
+# Sends one test email to GMAIL_ADDRESS, to check that alert emails work.
+# Started by the "Send test email" button on the System check page, or by hand.
+name: Send test email
+
+on:
+  repository_dispatch:
+    types: [test_email]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-email:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Send the test email
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python agents/test_email.py 2>&1 | tee result.txt; exit ${PIPESTATUS[0]}
+        shell: bash
+
+      - name: Show the result on the run page
+        if: always()
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat result.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
