@@ -67,6 +67,10 @@ def main():
             t = x["ticker"]
             s = fresh.get(t)
             reason = None
+            if s is not None:
+                # Check the agent's math on the same day it used, so a newer
+                # closing price arriving later doesn't count as a mismatch.
+                s = s[s.index.date <= dt.date.fromisoformat(x["date"])]
             if s is None or len(s) < 64:
                 reason = "could not re-download"
             else:
