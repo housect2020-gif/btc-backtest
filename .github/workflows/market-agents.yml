@@ -1,3 +1,4 @@
+# Schedules re-registered 2026-12-02.
 # City market agents. Each city runs on its own, about 20-50 minutes after
 # its stock market closes (times below are UTC, Monday to Friday).
 # They only analyse and report; they never trade.
@@ -11,6 +12,8 @@ on:
     - cron: "7 17 * * 1-5"    # Frankfurt  (closes 16:30 UTC in winter)
     - cron: "23 21 * * 1-5"   # New York   (closes 21:00 UTC in winter)
     - cron: "37 21 * * 1-5"   # Toronto    (closes 21:00 UTC in winter)
+  repository_dispatch:
+    types: [catch_up]        # "Run missing agents now" button on the System check page
   workflow_dispatch:
     inputs:
       city:
@@ -55,6 +58,9 @@ jobs:
             "37 21 * * 1-5") CITIES="toronto" ;;
             *) CITIES="${CHOICE:-all}" ;;
           esac
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            CITIES="none"
+          fi
           if [ "$CITIES" = "all" ]; then
             CITIES="tokyo hong-kong london frankfurt new-york toronto"
           fi
@@ -65,12 +71,20 @@ jobs:
           CITIES: ${{ steps.pick.outputs.cities }}
         run: |
           FAILED=""
+          [ "$CITIES" = "none" ] && exit 0
           for c in $CITIES; do
             echo "::group::$c"
             python agents/market_agent.py --city "$c" || FAILED="$FAILED $c"
             echo "::endgroup::"
           done
           if [ -n "$FAILED" ]; then echo "::warning::No usable data for:$FAILED"; fi
+
+      - name: Catch up any city that missed its time
+        run: python agents/catchup.py
+
+      - name: Checker (after a "Run missing agents now" request)
+        if: github.event_name == 'repository_dispatch'
+        run: python agents/checker.py
 
       - name: Save reports to the repo
         env:

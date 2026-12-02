@@ -1,3 +1,4 @@
+# Schedules re-registered 2026-12-02.
 # Checker + portfolio agents. Runs once a day after the last markets close,
 # and again whenever a member clicks Approve / Decline on the website
 # (Supabase sends an "approval" event).
@@ -39,6 +40,10 @@ jobs:
       - name: Install libraries
         run: pip install -r requirements.txt
 
+      - name: Catch up any city agent that missed its time
+        if: env.APPROVAL_RUN != 'true'
+        run: python agents/catchup.py
+
       - name: Checker agent
         if: env.APPROVAL_RUN != 'true'
         run: python agents/checker.py
@@ -58,13 +63,13 @@ jobs:
           cat desk_output.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Save the checker's report to the repo
+      - name: Save the reports to the repo
         run: |
           git config user.name "desk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/checks.json 2>/dev/null || true
+          git add data/checks.json data/signals 2>/dev/null || true
           git diff --cached --quiet && exit 0
-          git commit -m "Checker report"
+          git commit -m "Checker report (and any catch-up city reports)"
           for i in 1 2 3 4 5; do
             git pull --rebase && git push && exit 0
             sleep $((i * 5))
