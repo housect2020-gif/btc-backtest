@@ -41,6 +41,8 @@ button:disabled{opacity:.5;cursor:wait}button:focus-visible,a:focus-visible{outl
 .fix{margin-top:6px;font-size:14px;background:var(--panel);border-left:4px solid var(--warn);padding:8px 10px;border-radius:0 8px 8px 0}
 .row.bad .fix{border-left-color:var(--bad)}
 .note{font-size:13px;color:var(--mute)}
+.act{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px;padding:14px 16px;border:2px solid var(--ink);border-radius:14px}
+.act.hot{border-color:var(--bad)}.act p{margin:0;flex:1 1 280px}.act .msg{flex-basis:100%;font-weight:600}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
 @media(max-width:600px){.sum{grid-template-columns:auto minmax(0,1fr)}.sum button{grid-column:1/-1}.lamp{width:48px;height:48px}}
 </style>
 </head>
@@ -50,6 +52,7 @@ button:disabled{opacity:.5;cursor:wait}button:focus-visible,a:focus-visible{outl
 <h1>Is every part of the desk working?</h1>
 <p class="note" style="margin:0 0 18px">Green = fine. Yellow = worth a look. Red = needs fixing. Sign in on the desk page first to include your own account and database checks.</p>
 <div class="sum"><div class="lamp" id="lamp"></div><div><b id="headline">Running checks…</b><div class="counts" id="counts"></div></div><button type="button" id="again">Run checks again</button></div>
+<div id="actions"></div>
 <div id="groups"></div>
 <p class="note" style="margin-top:28px">This page only reads. It never changes anything, and it shows nobody else's data.</p>
 </main>
@@ -72,7 +75,7 @@ function freshness(runAt,sched){const last=lastRun(sched);if(!runAt)return["bad"
   if(Date.now()-last<3*3600000)return["warn",`due at ${local(last)}; GitHub sometimes runs late. Last ran ${ago(runAt)}`];
   return["bad",`missed its run at ${local(last)}; last ran ${ago(runAt)}`];}
 
-let G=[];const group=n=>{const g={name:n,rows:[]};G.push(g);return g;};
+let G=[],missed=0;const group=n=>{const g={name:n,rows:[]};G.push(g);return g;};
 const add=(g,status,name,detail,fix)=>g.rows.push({status,name,detail,fix});
 
 function render(){
@@ -85,7 +88,7 @@ function render(){
 }
 
 async function run(){
-  $("again").disabled=true;G=[];render();
+  $("again").disabled=true;G=[];missed=0;$("actions").innerHTML="";render();
   const host=location.hostname.endsWith("github.io");
   const owner=host?location.hostname.split(".")[0]:"housect2020-gif",repo=host?location.pathname.split("/")[1]:"btc-backtest";
 
@@ -119,12 +122,12 @@ async function run(){
   const reps=await Promise.all(cities.map(c=>get(`data/signals/${c}.json`)));
   cities.forEach((c,i)=>{const r=reps[i],name=(markets&&markets[c]?markets[c].name:c)+" agent";
     if(!r)return add(g3,"bad",name,"no report yet","Run the City market agents workflow from the Actions tab.");
-    let [s,d]=freshness(r.run_at,SCHED[c]);
+    let [s,d]=freshness(r.run_at,SCHED[c]);if(s!=="ok")missed++;
     if(r.demo){s="bad";d="report contains simulated test data";}
     const probs=r.problems?r.problems.length:0;
     if(s==="ok"&&probs)s="warn";
     add(g3,s,name,`${d}; ${r.stocks.length} stocks read, ${r.candidates} pass the rule${probs?`, ${probs} with data problems (${r.problems.map(p=>p.ticker).join(", ")})`:""}`,
-      probs&&s==="warn"?"A few stocks had no data from the free source today. Usually temporary; if it repeats for days, a stock symbol may have changed.":"Check the City agents workflow in the Actions tab.");});
+      probs&&s==="warn"?"A few stocks had no data from the free source today. Usually temporary; if it repeats for days, a stock symbol may have changed.":"It catches up automatically before tonight's desk run. To refresh now, use Run missing agents now (admin, above).");});
   const checks=await get("data/checks.json");
   if(!checks)add(g3,"bad","Checker agent","no report yet","Run the Desk workflow from the Actions tab.");
   else{const [s,d]=freshness(checks.run_at,SCHED.desk);const cs=Object.values(checks.cities||{});const bad=cs.filter(x=>x.status!=="verified");
@@ -143,8 +146,8 @@ async function run(){
     }catch(e){add(g4,"bad","Supabase project","couldn't reach it","Check your internet connection, then supabase.com.");}
     try{const r=await fetch(site.supabase_url+"/functions/v1/"+(site.decide_function||"decide"),{method:"POST",headers:{"Content-Type":"application/json",apikey:site.supabase_publishable_key,Authorization:"Bearer "+site.supabase_publishable_key},body:JSON.stringify({ping:true})});
       const b=await r.json().catch(()=>null);
-      if(b&&b.version){const miss=Object.entries(b.secrets||{}).filter(([,v])=>!v).map(([k])=>k);
-        add(g4,miss.length?"bad":"ok","Approve button (decide function)",`deployed: ${b.version}${miss.length?"; missing: "+miss.join(", "):"; secrets set"}`,"Supabase > Edge Functions > Secrets: add "+miss.join(", ")+".");}
+      if(b&&b.version){const miss=Object.entries(b.secrets||{}).filter(([,v])=>!v).map(([k])=>k),old=!/v6|v[7-9]/.test(b.version);
+        add(g4,miss.length?"bad":old?"warn":"ok","Approve button (decide function)",`deployed: ${b.version}${miss.length?"; missing: "+miss.join(", "):"; secrets set"}${old?"; an update with the Run missing agents button is available":""}`,miss.length?"Supabase > Edge Functions > Secrets: add "+miss.join(", ")+".":"Supabase > Edge Functions > decide > Code: paste the newest decide-function.ts and Deploy.");}
       else if(b&&/sign in/i.test(b.error||""))add(g4,"warn","Approve button (decide function)","deployed, but it's an older version without the pause check","Supabase > Edge Functions > decide > Code: paste the newest decide-function.ts and Deploy.");
       else add(g4,"bad","Approve button (decide function)",r.status===401?"blocked: JWT verification is on":"not found or not working (status "+r.status+")",r.status===401?"Supabase > Edge Functions > decide > Details: turn off Enforce JWT verification.":"Supabase > Edge Functions: create a function named decide with decide-function.ts.");
     }catch(e){add(g4,"bad","Approve button (decide function)","couldn't reach it","Supabase > Edge Functions: check the decide function exists.");}
@@ -175,10 +178,25 @@ async function run(){
     add(g5,s,"Your paper account (also proves the desk can write to Supabase)",`${d}; value $${Number(pf.value).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}, ${Object.keys(pf.positions||{}).length} stocks`,"If it's stale, the Desk workflow may be failing or the SUPABASE_SECRET_KEY secret on GitHub may be wrong.");}
   const ord=await sb.from("orders").select("order_id",{count:"exact",head:true}).eq("user_id",uid).eq("status","pending");
   add(g5,"info","Orders waiting for you",String(ord.count??0));
+  if(me.role==="admin")runBox(sb,site);
   if(me.role==="admin"){const m=await sb.from("members").select("status");const w=(m.data||[]).filter(x=>x.status==="pending").length;
     add(g5,w?"warn":"ok","People waiting for approval",w?w+" waiting in the Admin section":"none","Desk page > Admin: approve or block them.");}
   add(g5,"info","Email alerts","a browser can't see the Gmail secrets; the proof is alert emails arriving after a run with activity","If none ever arrive, check GMAIL_ADDRESS and GMAIL_APP_PASSWORD under GitHub > Settings > Secrets and variables > Actions.");
   render();$("again").disabled=false;
+}
+function runBox(sb,site){
+  const box=$("actions");
+  box.innerHTML=`<div class="act${missed?" hot":""}"><button type="button" id="runagents">Run missing agents now</button><p>${missed?`${missed} city agent${missed>1?"s are":" is"} behind schedule.`:"All city agents are on schedule."} This re-runs any agent that missed its time, then the checker. It never trades. Admin only.</p><span class="msg" id="runmsg" hidden></span></div>`;
+  $("runagents").addEventListener("click",async()=>{
+    const b=$("runagents"),m=$("runmsg");b.disabled=true;m.hidden=false;m.className="msg";m.textContent="Starting…";
+    let res;try{res=await sb.functions.invoke(site.decide_function||"decide",{body:{action:"run_agents"}});}catch(e){res={error:e};}
+    if(res.error){let t=res.error.message||"unknown error";try{const j=await res.error.context.json();if(j&&j.error)t=j.error;}catch(e){}
+      m.className="msg bad";m.textContent="Couldn't start: "+t+(/not found|404|v5/.test(t)?" (update the decide function first)":"");b.disabled=false;return;}
+    const d=res.data||{};
+    m.className="msg "+(d.started?"ok":"bad");
+    m.textContent=d.started?"Started on GitHub. Give it about 3 minutes, then press Run checks again.":`GitHub didn't accept it (status ${d.github_status}). Check the GH_TOKEN secret in Supabase.`;
+    setTimeout(()=>{b.disabled=false;},60000);
+  });
 }
 $("again").addEventListener("click",run);
 run();

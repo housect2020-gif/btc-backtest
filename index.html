@@ -99,6 +99,11 @@ nav .navbtn{min-height:36px;padding:4px 12px;border-color:var(--bg);background:t
 button.stop{background:var(--red);border-color:var(--red);color:#fff}
 button.go{background:var(--ok);border-color:var(--ok);color:#fff}
 .adminbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 16px;padding:14px;border:2px solid var(--red);border-radius:12px}
+.nextbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin:-6px 0 18px;padding:14px 18px;border:2px solid var(--ink);border-radius:14px}
+.nextbar .cd{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,36px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nextbar .what{font-weight:600}.nextbar .sub{grid-column:1/-1;color:var(--mute);font-size:14px}
+.next{font-size:13px;color:var(--mute)}.next b{color:var(--ink);font-weight:600}
+@media(max-width:600px){.nextbar{grid-template-columns:minmax(0,1fr)}}
 .dlbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 6px;padding:12px 14px;background:var(--panel);border-radius:12px}
 .dlbar span:first-child{font-weight:600}
 .prefs{background:var(--panel);border-radius:14px;padding:18px}
@@ -133,6 +138,7 @@ button.go{background:var(--ok);border-color:var(--ok);color:#fff}
 <h1>Your desk: six city agents scan the world's markets each day. You approve the bigger buys.</h1>
 <p class="note" id="updated"></p>
 <div class="kpis" id="kpis"></div>
+<div class="nextbar" id="nextbar" aria-live="polite"></div>
 <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Your paper account value compared with the S&amp;P 500"></svg><div class="empty" id="chartEmpty" hidden></div></div>
 <div class="legend"><span><i style="background:var(--ink)"></i>Your paper account</span><span><i style="background:var(--red)"></i>Same money in the S&amp;P 500 (SPY)</span></div>
 </div></section>
@@ -271,7 +277,7 @@ async function load(){
   const err=acc.error||ord.error||led.error;
   $("demo").hidden=!((S.pf&&S.pf.demo)||sg.some(s=>s&&s.demo));
   $("updated").textContent=err?"Couldn't load your desk: "+err.message:S.pf?`Signed in as ${me.email}. Your desk was last updated ${ago(S.pf.updated_at)}. Paper money only.`:`Signed in as ${me.email}. Your desk starts at the next daily run (weekdays around 5–6 PM New York time) with ${usd(me.start_cash)} of paper money.`;
-  kpis();drawChart();board();pausebar();pending();prefs();positions();log();limits();
+  kpis();nextbar();drawChart();board();pausebar();pending();prefs();positions();log();limits();
   if(me.role==="admin")await members();
 }
 
@@ -302,6 +308,24 @@ function drawChart(){
 }
 new ResizeObserver(drawChart).observe(chart);
 
+/* ---------- schedule + countdown ---------- */
+// Times (UTC, Monday-Friday) match the GitHub workflows; GitHub can start them up to an hour late.
+const SCHED={tokyo:[7,13],"hong-kong":[8,43],london:[16,53],frankfurt:[17,7],"new-york":[21,23],toronto:[21,37],desk:[22,17]};
+function nextRun([h,m],from=new Date()){
+  for(let i=0;i<8;i++){const t=new Date(Date.UTC(from.getUTCFullYear(),from.getUTCMonth(),from.getUTCDate()+i,h,m));const wd=t.getUTCDay();if(wd>0&&wd<6&&t>from)return t;}
+  return null;}
+function countdown(t){if(!t)return"";const mins=Math.max(0,Math.round((t-Date.now())/60000)),h=Math.floor(mins/60),m=mins%60;
+  return mins<1?"any moment":h?`in ${h} h ${String(m).padStart(2,"0")} min`:`in ${m} min`;}
+function when(t){if(!t)return"—";const d=new Date(),same=t.toDateString()===d.toDateString(),tm=new Date(d);tm.setDate(d.getDate()+1);
+  const day=same?"Today":t.toDateString()===tm.toDateString()?"Tomorrow":t.toLocaleDateString([],{weekday:"long"});
+  return day+" "+t.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});}
+function nextbar(){
+  const t=nextRun(SCHED.desk),late=S.pf&&S.pf.updated_at&&(Date.now()-new Date(S.pf.updated_at))>26*3600000&&new Date().getUTCDay()%6!==0;
+  $("nextbar").innerHTML=`<div class="cd">${esc(countdown(t).replace(/^in /,""))}</div>
+  <div><div class="what">until your desk's next update: ${esc(when(t))}</div></div>
+  <div class="sub">Prices, values and trades on this page change once a day at that run (weekdays only; GitHub can start it up to an hour late). Check back after it${S.pending&&S.pending.length?", or approve your waiting orders any time":""}.${late?" Your desk hasn't updated for over a day, so open System check.":""}</div>`;
+}
+
 /* ---------- markets ---------- */
 function isOpen(m){
   const p=new Intl.DateTimeFormat("en-GB",{timeZone:m.timezone,weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
@@ -318,6 +342,7 @@ function board(){
     const pk=picks.length?`<ul class="picks">${picks.map(s=>`<li><b>${esc(s.ticker)}</b><span class="${cls(s.momentum_3m)}">${pct(s.momentum_3m)} 3 mo${ver.has(s.ticker)?" ✓":""}</span></li>`).join("")}</ul>`:`<p class="note" style="margin:0">${sig?"No stock passes the rule today.":"Agent hasn't run yet."}</p>`;
     return `<article class="city"><header><b>${esc(m.name)}</b><span class="clock">${esc(o.time)} <span class="pill ${o.open?"s-ok":"s-off"}">${o.open?"Open":"Closed"}</span></span></header>
     <div class="note">${esc(m.exchange)} · ${esc(m.currency)} · agent ran ${esc(ago(sig&&sig.run_at))}</div>
+    <div class="next">Next agent run: <b>${esc(when(nextRun(SCHED[c])))}</b> (${esc(countdown(nextRun(SCHED[c])))})</div>
     <div><span class="pill ${sc}">Checker: ${esc(st)}</span>${sig&&sig.problems.length?` <span class="pill s-warn">${sig.problems.length} data problem${sig.problems.length>1?"s":""}</span>`:""}</div>${pk}</article>`;}).join("");
 }
 
@@ -594,7 +619,7 @@ $("signout").addEventListener("click",async()=>{await sb.auth.signOut();location
   let last=session&&session.user.id;
   sb.auth.onAuthStateChange((_e,s)=>{const id=s&&s.user.id;session=s;if(id!==last){last=id;cleanUrl();whoAmI();}});
   await whoAmI();
-  setInterval(()=>{if(!$("app").hidden)board();},60000);
+  setInterval(()=>{if(!$("app").hidden){board();nextbar();}},30000);
 })();
 }
 </script>
