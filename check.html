@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Check · Paper Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a control room's morning checklist: short, exact, every red light says what to do.
+IDEA: the desk's status board, one lamp per moving part.
+PICTURE: a big overall lamp with counts, then grouped rows of lamps.
+COLOUR and TYPE: steel, black, white; green/amber/red lamps; Inter Tight 600 + Inter.
+LAYOUT: summary band, then six groups of check rows.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#0d0f11,#eef1f3);--mute:light-dark(#4e565e,#a3acb4);
+--panel:light-dark(#eef1f3,#1d2125);--line:light-dark(#c3cbd2,#323940);--ok:light-dark(#0b7a43,#4fd18b);--warn:light-dark(#9a6400,#ffc04d);--bad:light-dark(#c4261b,#ff6a5f);--red:#e8251a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:20px;margin-top:28px}
+a{color:inherit}
+nav{background:var(--ink);color:var(--bg)}nav .w{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px max(5vw,16px)}
+nav b{font-family:"Inter Tight",sans-serif;font-size:18px;margin-right:auto;display:flex;gap:8px;align-items:center}nav b i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+nav a{text-decoration:none;font-size:14px;padding:8px 2px}
+main{max-width:980px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.sum{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 22px;align-items:center;background:var(--panel);border-radius:16px;padding:20px}
+.lamp{width:64px;height:64px;border-radius:50%;background:var(--line);box-shadow:inset 0 -6px 12px rgba(0,0,0,.18)}
+.lamp.ok{background:var(--ok)}.lamp.warn{background:var(--warn)}.lamp.bad{background:var(--bad)}
+.sum b{font-family:"Inter Tight",sans-serif;font-size:24px;display:block}
+.counts{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:14px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:5px;background:var(--line)}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}.dot.info{background:transparent;border:2px solid var(--mute)}
+.row b{font-weight:600}.det{color:var(--mute);font-size:15px}
+.fix{margin-top:6px;font-size:14px;background:var(--panel);border-left:4px solid var(--warn);padding:8px 10px;border-radius:0 8px 8px 0}
+.row.bad .fix{border-left-color:var(--bad)}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.sum{grid-template-columns:auto minmax(0,1fr)}.sum button{grid-column:1/-1}.lamp{width:48px;height:48px}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b><i></i>Paper Desk · System check</b><a href="./">Back to the desk</a></div></nav>
+<main>
+<h1>Is every part of the desk working?</h1>
+<p class="note" style="margin:0 0 18px">Green = fine. Yellow = worth a look. Red = needs fixing. Sign in on the desk page first to include your own account and database checks.</p>
+<div class="sum"><div class="lamp" id="lamp"></div><div><b id="headline">Running checks…</b><div class="counts" id="counts"></div></div><button type="button" id="again">Run checks again</button></div>
+<div id="groups"></div>
+<p class="note" style="margin-top:28px">This page only reads. It never changes anything, and it shows nobody else's data.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=p=>fetch(p+"?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+const ago=iso=>{if(!iso)return"never";const m=(Date.now()-new Date(iso))/60000;if(m<1)return"just now";if(m<60)return Math.round(m)+" min ago";if(m<2880)return Math.round(m/60)+" h ago";return Math.round(m/1440)+" days ago";};
+const local=iso=>iso?new Date(iso).toLocaleString([],{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
+
+// Scheduled times (UTC, Monday-Friday), matching the GitHub workflows.
+const SCHED={tokyo:[7,13],"hong-kong":[8,43],london:[16,53],frankfurt:[17,7],"new-york":[21,23],toronto:[21,37],desk:[22,17]};
+function lastRun([h,m]){const d=new Date();for(let i=0;i<8;i++){const t=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-i,h,m));const wd=t.getUTCDay();if(wd>0&&wd<6&&t<=d)return t;}return null;}
+// ok if it ran after its last scheduled time; warn if that time was under 3 hours ago (GitHub can be late)
+function freshness(runAt,sched){const last=lastRun(sched);if(!runAt)return["bad","has never run"];const r=new Date(runAt);
+  if(!last||r>=new Date(last-30*60000))return["ok","last ran "+ago(runAt)];
+  if(Date.now()-last<3*3600000)return["warn",`due at ${local(last)}; GitHub sometimes runs late. Last ran ${ago(runAt)}`];
+  return["bad",`missed its run at ${local(last)}; last ran ${ago(runAt)}`];}
+
+let G=[];const group=n=>{const g={name:n,rows:[]};G.push(g);return g;};
+const add=(g,status,name,detail,fix)=>g.rows.push({status,name,detail,fix});
+
+function render(){
+  const all=G.flatMap(g=>g.rows),n=s=>all.filter(r=>r.status===s).length;
+  const worst=n("bad")?"bad":n("warn")?"warn":"ok";
+  $("lamp").className="lamp "+worst;
+  $("headline").textContent=worst==="ok"?"All systems working":worst==="warn"?"Working, with things worth a look":"Something needs fixing";
+  $("counts").innerHTML=`<span>${n("ok")} fine</span><span>${n("warn")} to look at</span><span>${n("bad")} to fix</span><span>${n("info")} for information</span><span>checked ${esc(new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}))}</span>`;
+  $("groups").innerHTML=G.map(g=>`<h2>${esc(g.name)}</h2>`+g.rows.map(r=>`<div class="row ${r.status}"><span class="dot ${r.status}"></span><div><b>${esc(r.name)}</b><div class="det">${esc(r.detail)}</div>${r.fix&&r.status!=="ok"?`<div class="fix">${esc(r.fix)}</div>`:""}</div></div>`).join("")).join("");
+}
+
+async function run(){
+  $("again").disabled=true;G=[];render();
+  const host=location.hostname.endsWith("github.io");
+  const owner=host?location.hostname.split(".")[0]:"housect2020-gif",repo=host?location.pathname.split("/")[1]:"btc-backtest";
+
+  // 1. Website and settings files
+  const g1=group("Website and settings files");
+  const [markets,limits,site]=await Promise.all(["config/markets.json","config/limits.json","config/site.json"].map(get));
+  add(g1,markets&&Object.keys(markets).length===6?"ok":"bad","Market list (config/markets.json)",markets?`${Object.keys(markets).length} markets: ${Object.values(markets).map(m=>m.name).join(", ")}`:"couldn't load","Upload config/markets.json to the config folder.");
+  add(g1,limits&&limits.styles?"ok":limits?"warn":"bad","Risk limits (config/limits.json)",limits?(limits.styles?`styles ${Object.values(limits.styles).map(s=>s.label).join(" / ")}; approval default $${limits.approval_over_usd}; shutoff ${limits.max_drawdown_pause_pct}%`:"loaded, but it's an older version without trading styles"):"couldn't load","Upload the newest config/limits.json (from controls-update.zip).");
+  const keyOk=site&&site.supabase_url&&site.supabase_publishable_key&&!site.supabase_publishable_key.startsWith("PASTE");
+  add(g1,keyOk?"ok":"bad","Sign-in settings (config/site.json)",keyOk?"Supabase address and public key are filled in":"missing or still has the placeholder key","Edit config/site.json on GitHub and paste your Supabase publishable key.");
+  render();
+
+  // 2. GitHub automation
+  const g2=group("Automation on GitHub");
+  const gh=p=>fetch(`https://api.github.com/repos/${owner}/${repo}${p}`,{headers:{Accept:"application/vnd.github+json"}}).then(async r=>({ok:r.ok,status:r.status,data:await r.json().catch(()=>null)})).catch(()=>({ok:false,status:0}));
+  for(const [file,label] of [["market-agents.yml","City agents workflow"],["desk.yml","Desk workflow (checker + portfolio)"]]){
+    const [wf,runs]=await Promise.all([gh(`/actions/workflows/${file}`),gh(`/actions/workflows/${file}/runs?per_page=1`)]);
+    if(!wf.ok){add(g2,wf.status===403?"warn":"bad",label,wf.status===403?"GitHub's hourly limit for status checks was reached; try again later":"not found on GitHub",wf.status===403?"":"Upload "+file+" into .github/workflows.");continue;}
+    const st=wf.data.state,last=runs.ok&&runs.data.workflow_runs&&runs.data.workflow_runs[0];
+    if(st!=="active"){add(g2,"bad",label,"turned off ("+st.replace(/_/g," ")+")","Open the Actions tab, click this workflow, then Enable workflow.");continue;}
+    if(!last){add(g2,"warn",label,"switched on, but hasn't run yet","Run it once from the Actions tab (Run workflow).");continue;}
+    const c=last.status!=="completed"?"running now":last.conclusion;
+    add(g2,c==="success"||c==="running now"?"ok":"bad",label,`switched on; last run ${ago(last.created_at)} (${last.event.replace("_"," ")}): ${c}`,"Open the Actions tab, click the red run and look at the step with the red X. Send a screenshot if unsure.");
+  }
+  add(g2,"ok","Website hosting (GitHub Pages)","this page loaded, so the site is online");
+  render();
+
+  // 3. Market agents
+  const g3=group("City agents and checker");
+  const cities=["tokyo","hong-kong","london","frankfurt","new-york","toronto"];
+  const reps=await Promise.all(cities.map(c=>get(`data/signals/${c}.json`)));
+  cities.forEach((c,i)=>{const r=reps[i],name=(markets&&markets[c]?markets[c].name:c)+" agent";
+    if(!r)return add(g3,"bad",name,"no report yet","Run the City market agents workflow from the Actions tab.");
+    let [s,d]=freshness(r.run_at,SCHED[c]);
+    if(r.demo){s="bad";d="report contains simulated test data";}
+    const probs=r.problems?r.problems.length:0;
+    if(s==="ok"&&probs)s="warn";
+    add(g3,s,name,`${d}; ${r.stocks.length} stocks read, ${r.candidates} pass the rule${probs?`, ${probs} with data problems (${r.problems.map(p=>p.ticker).join(", ")})`:""}`,
+      probs&&s==="warn"?"A few stocks had no data from the free source today. Usually temporary; if it repeats for days, a stock symbol may have changed.":"Check the City agents workflow in the Actions tab.");});
+  const checks=await get("data/checks.json");
+  if(!checks)add(g3,"bad","Checker agent","no report yet","Run the Desk workflow from the Actions tab.");
+  else{const [s,d]=freshness(checks.run_at,SCHED.desk);const cs=Object.values(checks.cities||{});const bad=cs.filter(x=>x.status!=="verified");
+    add(g3,bad.length&&s==="ok"?"warn":s,"Checker agent",`${d}; ${Object.keys(checks.verified||{}).length} picks verified${bad.length?"; not fully verified: "+bad.map(x=>x.name+" ("+x.status+")").join(", "):""}`,"A city that isn't verified can't be traded that day. If it repeats, look at that city agent's report.");}
+  render();
+
+  // 4. Supabase
+  const g4=group("Supabase (sign-in, database, Approve button)");
+  let sb=null,session=null;
+  if(keyOk){
+    try{const r=await fetch(site.supabase_url+"/auth/v1/settings",{headers:{apikey:site.supabase_publishable_key}});const a=r.ok?await r.json():null;
+      if(!a)add(g4,"bad","Supabase project","couldn't reach it (it may be paused)","Open supabase.com; if the paper-desk project says Paused, click Restore.");
+      else{add(g4,"ok","Supabase project","online");
+        add(g4,a.external&&a.external.google?"ok":"bad","Google sign-in",a.external&&a.external.google?"turned on":"turned off","Supabase > Authentication > Sign In / Providers > Google: turn on and paste the Client ID and secret.");
+        add(g4,a.disable_signup?"bad":"ok","New people can request access",a.disable_signup?"sign-ups are off, so new people can't even ask to join":"on; newcomers wait for your approval","Supabase > Authentication > Sign In / Providers: turn on Allow new users to sign up.");}
+    }catch(e){add(g4,"bad","Supabase project","couldn't reach it","Check your internet connection, then supabase.com.");}
+    try{const r=await fetch(site.supabase_url+"/functions/v1/"+(site.decide_function||"decide"),{method:"POST",headers:{"Content-Type":"application/json",apikey:site.supabase_publishable_key,Authorization:"Bearer "+site.supabase_publishable_key},body:JSON.stringify({ping:true})});
+      const b=await r.json().catch(()=>null);
+      if(b&&b.version){const miss=Object.entries(b.secrets||{}).filter(([,v])=>!v).map(([k])=>k);
+        add(g4,miss.length?"bad":"ok","Approve button (decide function)",`deployed: ${b.version}${miss.length?"; missing: "+miss.join(", "):"; secrets set"}`,"Supabase > Edge Functions > Secrets: add "+miss.join(", ")+".");}
+      else if(b&&/sign in/i.test(b.error||""))add(g4,"warn","Approve button (decide function)","deployed, but it's an older version without the pause check","Supabase > Edge Functions > decide > Code: paste the newest decide-function.ts and Deploy.");
+      else add(g4,"bad","Approve button (decide function)",r.status===401?"blocked: JWT verification is on":"not found or not working (status "+r.status+")",r.status===401?"Supabase > Edge Functions > decide > Details: turn off Enforce JWT verification.":"Supabase > Edge Functions: create a function named decide with decide-function.ts.");
+    }catch(e){add(g4,"bad","Approve button (decide function)","couldn't reach it","Supabase > Edge Functions: check the decide function exists.");}
+    if(window.supabase){sb=window.supabase.createClient(site.supabase_url,site.supabase_publishable_key);session=(await sb.auth.getSession()).data.session;}
+  }else add(g4,"bad","Supabase","skipped: the sign-in settings file isn't ready","Fix config/site.json first.");
+  render();
+
+  // 5. Your account
+  const g5=group("Your account and database");
+  if(!session){add(g5,"info","Signed in?","not signed in on this browser, so these checks are skipped","Open the desk page, sign in, then come back.");render();$("again").disabled=false;return;}
+  const uid=session.user.id;
+  const {data:me,error:me_e}=await sb.from("members").select("*").eq("user_id",uid).maybeSingle();
+  if(me_e){add(g5,"bad","Members table",me_e.message,"Run setup_v2.sql in the Supabase SQL Editor.");render();$("again").disabled=false;return;}
+  add(g5,me&&me.status==="approved"?"ok":"warn","Your access",me?`${me.email}: ${me.status}${me.role==="admin"?", admin":""}`:"no member record yet","Ask the admin to approve you.");
+  if(!me||me.status!=="approved"){render();$("again").disabled=false;return;}
+  const s3=await sb.from("settings").select("approval_over_usd,email_alerts").eq("user_id",uid).maybeSingle();
+  add(g5,s3.error?"bad":"ok","Database update v3 (settings)",s3.error?s3.error.message:"installed","Run setup_v3_settings.sql in the Supabase SQL Editor.");
+  const s4=await sb.from("settings").select("style,paused,paused_reason,auto_sells").eq("user_id",uid).maybeSingle();
+  const c4=await sb.from("control").select("all_paused").eq("id",1).maybeSingle();
+  add(g5,s4.error||c4.error?"bad":"ok","Database update v4 (styles, pause, stop-all)",s4.error||c4.error?(s4.error||c4.error).message:"installed","Run setup_v4_controls.sql in the Supabase SQL Editor.");
+  const pr=s4.data||{};
+  add(g5,c4.data&&c4.data.all_paused?"warn":"ok","Stop-all switch",c4.data&&c4.data.all_paused?"ALL desks are stopped by the admin":"off: desks can trade","Admin section on the desk page: Resume all desks.");
+  add(g5,pr.paused?"warn":"ok","Your desk",pr.paused?"paused: "+(pr.paused_reason||"by you"):`trading; style ${pr.style||"balanced (default)"}, sells ${pr.auto_sells===false?"need approval":"automatic"}, approval over $${s3.data?s3.data.approval_over_usd:(limits?limits.approval_over_usd:100)}`,"Your settings on the desk page: Resume my desk (after reviewing why it paused).");
+  const acc=await sb.from("accounts").select("data,updated_at").eq("user_id",uid).maybeSingle();
+  if(acc.error)add(g5,"bad","Your paper account",acc.error.message,"Run setup_v2.sql in the Supabase SQL Editor.");
+  else if(!acc.data)add(g5,"info","Your paper account","not created yet: it starts at the next daily run after approval or a reset","Wait for tonight's run, or run the Desk workflow from the Actions tab.");
+  else{const [s,d]=freshness(acc.data.updated_at,SCHED.desk);const pf=acc.data.data;
+    add(g5,s,"Your paper account (also proves the desk can write to Supabase)",`${d}; value $${Number(pf.value).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}, ${Object.keys(pf.positions||{}).length} stocks`,"If it's stale, the Desk workflow may be failing or the SUPABASE_SECRET_KEY secret on GitHub may be wrong.");}
+  const ord=await sb.from("orders").select("order_id",{count:"exact",head:true}).eq("user_id",uid).eq("status","pending");
+  add(g5,"info","Orders waiting for you",String(ord.count??0));
+  if(me.role==="admin"){const m=await sb.from("members").select("status");const w=(m.data||[]).filter(x=>x.status==="pending").length;
+    add(g5,w?"warn":"ok","People waiting for approval",w?w+" waiting in the Admin section":"none","Desk page > Admin: approve or block them.");}
+  add(g5,"info","Email alerts","a browser can't see the Gmail secrets; the proof is alert emails arriving after a run with activity","If none ever arrive, check GMAIL_ADDRESS and GMAIL_APP_PASSWORD under GitHub > Settings > Secrets and variables > Actions.");
+  render();$("again").disabled=false;
+}
+$("again").addEventListener("click",run);
+run();
+}
+</script>
+</body>
+</html>
