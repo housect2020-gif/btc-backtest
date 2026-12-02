@@ -16,7 +16,7 @@ import urllib.request
 
 from common import CONFIG, load
 
-TABLES = ("members", "accounts", "orders", "ledger", "decisions", "settings")
+TABLES = ("members", "accounts", "orders", "ledger", "decisions", "settings", "control")
 
 
 def now_iso():
@@ -48,7 +48,7 @@ class SupabaseStore:
 
     # members
     def approved_members(self):
-        return self._call("GET", "members", {"status": "eq.approved", "select": "user_id,email,role,start_cash",
+        return self._call("GET", "members", {"status": "eq.approved", "select": "user_id,email,role,start_cash,reset_requested",
                                              "order": "requested_at.asc"}) or []
 
     def admin_member(self):
@@ -60,6 +60,21 @@ class SupabaseStore:
     def settings(self, uid):
         rows = self._call("GET", "settings", {"user_id": f"eq.{uid}", "select": "*"}) or []
         return rows[0] if rows else None
+
+    def pause(self, uid, reason):
+        self._call("POST", "settings", {"on_conflict": "user_id"},
+                   [{"user_id": uid, "paused": True, "paused_reason": reason, "updated_at": now_iso()}],
+                   prefer="resolution=merge-duplicates,return=minimal")
+
+    def all_paused(self):
+        rows = self._call("GET", "control", {"id": "eq.1", "select": "all_paused"}) or []
+        return bool(rows and rows[0]["all_paused"])
+
+    def reset_member(self, uid):
+        """Wipe a member's desk so the next run starts it fresh with their starting cash."""
+        for table in ("orders", "ledger", "accounts"):
+            self._call("DELETE", table, {"user_id": f"eq.{uid}"}, prefer="return=minimal")
+        self._call("PATCH", "members", {"user_id": f"eq.{uid}"}, {"reset_requested": False}, prefer="return=minimal")
 
     # accounts
     def account(self, uid):
@@ -122,6 +137,25 @@ class FileStore:
 
     def settings(self, uid):
         return next((x for x in self.db["settings"] if x["user_id"] == uid), None)
+
+    def pause(self, uid, reason):
+        row = self.settings(uid)
+        if not row:
+            row = {"user_id": uid}
+            self.db["settings"].append(row)
+        row.update({"paused": True, "paused_reason": reason})
+        self._save()
+
+    def all_paused(self):
+        return bool(self.db["control"] and self.db["control"][0].get("all_paused"))
+
+    def reset_member(self, uid):
+        for t in ("orders", "ledger", "accounts"):
+            self.db[t] = [r for r in self.db[t] if r["user_id"] != uid]
+        for m in self.db["members"]:
+            if m["user_id"] == uid:
+                m["reset_requested"] = False
+        self._save()
 
     def account(self, uid):
         return next((a["data"] for a in self.db["accounts"] if a["user_id"] == uid), None)

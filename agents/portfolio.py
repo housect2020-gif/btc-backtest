@@ -23,6 +23,7 @@ Run:  python agents/portfolio.py                  (full daily run)
 import argparse
 import datetime as dt
 import os
+from collections import Counter
 
 import notify
 from common import DATA, FAKE, limits, load, markets, today, utcnow
@@ -55,15 +56,25 @@ class Shared:
 
 
 class Desk:
-    def __init__(self, member, sh, store, clicks):
+    def __init__(self, member, sh, store, clicks, global_pause=False):
         self.uid = member["user_id"]
         self.email = member.get("email")
         prefs = store.settings(self.uid) or {}
+        # Trading style (Focused / Balanced / Broad) sets how many stocks this desk holds.
+        styles = sh.L.get("styles", {})
+        self.style = prefs.get("style") if prefs.get("style") in styles else sh.L.get("default_style")
+        style_limits = {k: v for k, v in styles.get(self.style, {}).items()
+                        if k in ("max_positions", "max_per_market", "max_per_ticker_pct")}
         self.approval_over = float(prefs.get("approval_over_usd", sh.L["approval_over_usd"]))
         self.email_alerts = prefs.get("email_alerts", True)
+        self.auto_sells = prefs.get("auto_sells", sh.L.get("auto_approve_sells", True))
+        self.paused = bool(prefs.get("paused")) or global_pause
+        self.pause_note = ("All desks are stopped by the admin." if global_pause
+                           else prefs.get("paused_reason") or "Paused by you.")
         self.kill_switch = False
+        self.newly_paused = None
         self.sh, self.store, self.clicks = sh, store, clicks
-        self.L, self.M, self.info = sh.L, sh.M, sh.info
+        self.L, self.M, self.info = {**sh.L, **style_limits}, sh.M, sh.info
         self.now = utcnow().isoformat()
         self.day = str(today())
         start = float(member.get("start_cash") or self.L["account_size_usd"])
@@ -208,7 +219,9 @@ class Desk:
                 reason = "fell below its 50-day average"
             elif x["momentum_3m"] <= 0:
                 reason = "3-month change turned negative"
-            elif t in verified and global_rank.get(t, 999) > 2 * L["max_positions"]:
+            elif L.get("max_per_market") and x.get("rank") and x["rank"] > L["max_per_market"] + 3:
+                reason = "dropped near the bottom of its market's list"
+            elif not L.get("max_per_market") and t in verified and global_rank.get(t, 999) > 2 * L["max_positions"]:
                 reason = "dropped well out of the global top list"
             if reason:
                 orders.append({"ticker": t, "city": pos["city"], "side": "Sell",
@@ -220,6 +233,9 @@ class Desk:
         reserved = sum(float(o["amount_usd"]) for o in self.pending if o["side"] == "Buy")
         cash = self.pf["cash"] + sum(o["amount_usd"] for o in orders) - reserved
         slot_size = value / L["max_positions"]
+        per_market = L.get("max_per_market")
+        in_market = Counter(self.pf["positions"][t]["city"] for t in held)
+        in_market.update(o["city"] for o in self.pending if o["side"] == "Buy")
         if kill_switch and slots > 0:
             self.log("skipped", "—", "—", "Buy", 0, "daily loss kill switch is on: no new buys today")
             slots = 0
@@ -228,6 +244,8 @@ class Desk:
                 break
             t = x["ticker"]
             if t in self.pf["positions"] or (t, "Buy") in waiting or t in cooling:
+                continue
+            if per_market and in_market[x["city"]] >= per_market:
                 continue
             amount = min(slot_size, L["max_order_usd"], value * L["max_per_ticker_pct"] / 100,
                          cash / (1 + L["cost_per_trade_pct"] / 100))
@@ -239,6 +257,7 @@ class Desk:
                            "reason": f"#{global_rank[t]} worldwide: {x['momentum_3m'] * 100:+.1f}% over 3 months, above 50-day average"})
             cash -= amount * (1 + L["cost_per_trade_pct"] / 100)
             slots -= 1
+            in_market[x["city"]] += 1
         return orders
 
     # ------------------------------------------------------------ run
@@ -249,14 +268,29 @@ class Desk:
         kill_switch = day_change <= -self.L["daily_loss_kill_switch_pct"] / 100
         self.kill_switch, self.day_change = kill_switch, day_change
 
-        self.process_approvals(value, kill_switch)
+        # Total-loss shutoff: too far below the account's best value -> pause this desk.
+        peak = max([h["value"] for h in self.pf["history"]] + [value])
+        limit = self.L.get("max_drawdown_pause_pct")
+        if not self.paused and limit and value <= peak * (1 - limit / 100):
+            drop = (1 - value / peak) * 100
+            self.newly_paused = (f"Total-loss shutoff: the account is {drop:.1f}% below its high of "
+                                 f"${peak:,.2f}. Your desk is paused until you resume it on the website.")
+            self.store.pause(self.uid, self.newly_paused)
+            self.paused, self.pause_note = True, self.newly_paused
+            self.log("skipped", "—", "—", "—", 0, self.newly_paused)
+
+        if not self.paused:
+            self.process_approvals(value, kill_switch)
 
         new_waiting = []
-        if not approvals_only:
+        if not approvals_only and not self.paused:
             for o in self.decide(value, kill_switch):
                 o["id"] = self.new_id()
                 o["created"] = self.day
-                if o["amount_usd"] <= self.approval_over:
+                if o["side"] == "Sell" and self.auto_sells:
+                    o["done_reason"] = "automatic sell: " + o["reason"]
+                    self.execute(o, value, kill_switch)
+                elif o["amount_usd"] <= self.approval_over:
                     o["done_reason"] = f"${self.approval_over:,.0f} or less, auto-approved: " + o["reason"]
                     self.execute(o, value, kill_switch)
                 else:
@@ -297,13 +331,17 @@ class Desk:
         subject = "Paper desk: " + (", ".join(b for b in bits if b) or "update")
         if self.kill_switch:
             subject = "Paper desk: daily loss shutoff ON, " + subject[len("Paper desk: "):]
+        if self.newly_paused:
+            subject = "Paper desk: PAUSED by the total-loss shutoff"
         start = self.pf["start_value"]
         lines = [f"Your paper desk, {self.day}", "",
                  f"Account value: ${value:,.2f} ({(value / start - 1) * 100:+.1f}% since {self.pf['start_date']})"]
-        if self.kill_switch:
+        if self.newly_paused:
+            lines += ["", self.newly_paused]
+        elif self.kill_switch:
             lines.append(f"The account fell {self.day_change * 100:.1f}% today, so no new buys were placed.")
         for key, title in groups:
-            rows = [e for e in new if e["status"] == key]
+            rows = [e for e in new if e["status"] == key and e["reason"] != self.newly_paused]
             if not rows:
                 continue
             lines += ["", title + ":"]
@@ -353,6 +391,7 @@ def main():
     clicks_rows = store.unprocessed_decisions()
     clicks = clicks_by_member(clicks_rows)
     members = store.approved_members()
+    global_pause = store.all_paused()
 
     totals, failed = {}, 0
     waiting_move = (DATA / "portfolio.json").exists()   # old public desk not moved yet
@@ -361,7 +400,10 @@ def main():
             print("Skipping the admin desk until the one-time move to Supabase has run.")
             continue
         try:
-            counts = Desk(m, sh, store, clicks.get(m["user_id"], {})).run(approvals_only)
+            if m.get("reset_requested") and not approvals_only:
+                store.reset_member(m["user_id"])
+                totals["reset"] = totals.get("reset", 0) + 1
+            counts = Desk(m, sh, store, clicks.get(m["user_id"], {}), global_pause).run(approvals_only)
             for k, v in counts.items():
                 totals[k] = totals.get(k, 0) + v
         except Exception as exc:      # one desk's problem must not stop the others
@@ -370,6 +412,8 @@ def main():
     store.mark_processed([r["id"] for r in clicks_rows])
 
     # Totals only: Actions logs are public.
+    if global_pause:
+        print("All desks are stopped by the admin: no trades were made.")
     print(f"{'Approvals run' if approvals_only else 'Daily run'}: {len(members)} desk(s), "
           f"{len(clicks_rows)} click(s) applied, {failed} failed")
     print("Orders: " + ", ".join(f"{k} {v}" for k, v in totals.items() if v) if any(totals.values())
