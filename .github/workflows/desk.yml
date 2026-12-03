@@ -1,5 +1,5 @@
 # Also started by the Supabase backup clock (event "daily"), because GitHub's own schedule may not fire.
-# Checker + portfolio agents. Runs once a day after the last markets close,
+# News + checker + portfolio agents. Runs once a day after the last markets close,
 # and again whenever a member clicks Approve / Decline on the website
 # (Supabase sends an "approval" event).
 #
@@ -44,13 +44,18 @@ jobs:
         if: env.APPROVAL_RUN != 'true'
         run: python agents/catchup.py
 
+      - name: News agent (reads public news, never trades)
+        if: env.APPROVAL_RUN != 'true'
+        continue-on-error: true
+        run: python agents/news_agent.py | tee -a desk_output.txt
+
       - name: Checker agent
         if: env.APPROVAL_RUN != 'true'
         run: python agents/checker.py
 
       - name: Portfolio agent (all members, daily run)
         if: env.APPROVAL_RUN != 'true'
-        run: python agents/portfolio.py | tee desk_output.txt
+        run: python agents/portfolio.py | tee -a desk_output.txt
 
       - name: Portfolio agent (apply approvals)
         if: env.APPROVAL_RUN == 'true'
@@ -68,8 +73,9 @@ jobs:
           git config user.name "desk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/checks.json data/signals 2>/dev/null || true
+          [ -f data/news.json ] && git add data/news.json
           git diff --cached --quiet && exit 0
-          git commit -m "Checker report (and any catch-up city reports)"
+          git commit -m "Checker and news reports (and any catch-up city reports)"
           for i in 1 2 3 4 5; do
             git pull --rebase && git push && exit 0
             sleep $((i * 5))
