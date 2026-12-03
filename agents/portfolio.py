@@ -350,6 +350,8 @@ class Desk:
                 market = self.M.get(e["city"], {}).get("name", e["city"])
                 lines.append(f"  #{e['id'] or '-'}  {e['side']} {e['ticker']} ({market}) {amt}".rstrip())
                 lines.append(f"      {e['reason']}")
+                if key == "proposed":
+                    lines += news_lines(e["ticker"])
         if n["proposed"]:
             lines += ["", f"Approve or decline here: {SITE_URL}"]
         else:
@@ -370,6 +372,18 @@ class Desk:
         return {"user_id": self.uid, "order_id": o["id"], "ticker": o["ticker"], "city": o["city"],
                 "side": o["side"], "amount_usd": o["amount_usd"], "reason": o["reason"],
                 "created": str(o["created"])[:10], "status": o["status"], "resolved_at": o.get("resolved_at")}
+
+
+def news_lines(ticker):
+    """Up to 2 public headlines for a stock, from the news agent (info only)."""
+    global _NEWS
+    if _NEWS is None:
+        _NEWS = load(DATA / "news.json", {}) or {}
+    items = (_NEWS.get("tickers") or {}).get(ticker, [])[:2]
+    return [f"      News: {x['title']}" + (f" ({x['publisher']})" if x.get("publisher") else "") for x in items]
+
+
+_NEWS = None
 
 
 def clicks_by_member(rows):
