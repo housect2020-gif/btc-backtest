@@ -2,8 +2,8 @@
   "city": "hong-kong",
   "name": "Hong Kong",
   "currency": "HKD",
-  "fx_to_usd": 0.127644,
-  "run_at": "2026-12-03T08:43:27+00:00",
+  "fx_to_usd": 0.127655,
+  "run_at": "2026-12-03T10:40:22+00:00",
   "as_of": "2026-12-03",
   "demo": false,
   "rule": "Above 50-day average and up over 3 months, ranked by 3-month change",
@@ -119,6 +119,6 @@
     "ticker": "2800.HK",
     "close": 22.7,
     "above_ma": false,
-    "momentum_3m": -0.1005
+    "momentum_3m": -0.097
   }
 }
