@@ -117,12 +117,22 @@ button.go{background:var(--ok);border-color:var(--ok);color:#fff}
 .cash input{font:inherit;font-size:16px;width:110px;min-height:40px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .cash input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .cash button{min-height:40px;padding:6px 12px}
+.ntag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:600;background:var(--panel);color:var(--ink);text-decoration:none;border:1px solid var(--line);vertical-align:1px}
+.ntag.hot{border-color:var(--red);color:var(--red)}
+.nday{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 18px;padding:14px 18px;border:2px solid var(--ink);border-radius:14px}
+.nday.ev{border-color:var(--red)}.nday b{font-family:"Inter Tight",sans-serif;font-size:20px}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.ncard{background:var(--panel);border-radius:14px;padding:16px 18px;min-width:0}
+.ncard h3{margin:0 0 8px;font-size:17px}
+.nlist{list-style:none;margin:0;padding:0}.nlist li{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.nlist li:first-child{border-top:0}.nlist a{color:var(--ink)}.nlist .note{font-size:13px}
+.nstock{scroll-margin-top:80px}.nstock>b{display:block;margin:10px 0 2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <nav><div class="wrap"><b><i></i>Global Paper Desk</b>
-<span id="navlinks" hidden><a href="#markets">Markets</a><a href="#approvals">Approvals</a><a href="#positions">Positions</a><a href="#log">Log</a><a href="#how">How it works</a><a href="#admin" id="navadmin" hidden>Admin</a><a href="explained.html">Bitcoin test</a><a href="check.html">System check</a></span>
+<span id="navlinks" hidden><a href="#markets">Markets</a><a href="#approvals">Approvals</a><a href="#positions">Positions</a><a href="#news">News</a><a href="#log">Log</a><a href="#how">How it works</a><a href="#admin" id="navadmin" hidden>Admin</a><a href="explained.html">Bitcoin test</a><a href="check.html">System check</a></span>
 <button type="button" class="navbtn" id="signout" hidden>Sign out</button></div></nav>
 <div class="demo" id="demo" hidden>Simulated test data, not real market prices.</div>
 
@@ -181,7 +191,13 @@ button.go{background:var(--ok);border-color:var(--ok);color:#fff}
 <div id="pos"></div>
 </div></section>
 
-<section class="band" id="log"><div class="wrap">
+<section class="band" id="news"><div class="wrap">
+<h2>News agent</h2>
+<p class="note">Reads public news every weekday before the desk runs. It only informs you: it never buys, sells or changes the rule.</p>
+<div id="newsbox"><p class="note">Loading…</p></div>
+</div></section>
+
+<section class="band alt" id="log"><div class="wrap">
 <h2>Activity log</h2>
 <p>Every order the desk considered for you: proposed, executed, declined, expired, rejected by a limit, or skipped.</p>
 <div class="dlbar"><span>Download your desk:</span><button type="button" class="no" data-dl="xlsx">Excel (.xlsx)</button><button type="button" class="no" data-dl="csv">CSV (trade log)</button><button type="button" class="no" data-dl="pdf">PDF report</button><span class="note" id="dlnote">Excel has 4 tabs: summary, positions, trades and daily history.</span></div>
@@ -189,7 +205,7 @@ button.go{background:var(--ok);border-color:var(--ok);color:#fff}
 <div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Stock</th><th>Market</th><th>Side</th><th class="n">Amount</th><th>Status</th><th>Reason</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div></section>
 
-<section class="band alt" id="how"><div class="wrap">
+<section class="band" id="how"><div class="wrap">
 <h2>How the agents check each other</h2>
 <div class="flow">
 <div><h3>1. City agents</h3><p>Six independent programs, one per market. Each downloads its prices, rejects bad data and ranks stocks by the written rule.</p></div>
@@ -202,7 +218,7 @@ button.go{background:var(--ok);border-color:var(--ok);color:#fff}
 <dl id="limits"></dl>
 </div></section>
 
-<section class="band" id="admin" hidden><div class="wrap">
+<section class="band alt" id="admin" hidden><div class="wrap">
 <h2>Admin: members</h2>
 <p>New people who sign in wait here until you approve them. Starting cash applies when their desk is created, at the first daily run after approval (weekdays around 5–6 PM New York time).</p>
 <div id="members"></div>
@@ -257,7 +273,7 @@ async function whoAmI(){
 /* ---------- data ---------- */
 async function load(){
   const uid=session.user.id;
-  const pub=Promise.all(["config/markets.json","config/limits.json","data/checks.json"].map(get));
+  const pub=Promise.all(["config/markets.json","config/limits.json","data/checks.json","data/news.json"].map(get));
   const sigs=Promise.all(order.map(c=>get(`data/signals/${c}.json`)));
   const [acc,ord,led,pref,ctl]=await Promise.all([
     sb.from("accounts").select("data").eq("user_id",uid).maybeSingle(),
@@ -265,8 +281,8 @@ async function load(){
     sb.from("ledger").select("*").eq("user_id",uid).order("time",{ascending:false}).limit(300),
     sb.from("settings").select("*").eq("user_id",uid).maybeSingle(),
     sb.from("control").select("all_paused").eq("id",1).maybeSingle()]);
-  const [markets,lim,checks]=await pub;const sg=await sigs;
-  Object.assign(S,{markets:markets||{},limits:lim||{},checks,pf:acc.data?acc.data.data:null,
+  const [markets,lim,checks,news]=await pub;const sg=await sigs;
+  Object.assign(S,{markets:markets||{},limits:lim||{},checks,news,pf:acc.data?acc.data.data:null,
     pending:(ord.data||[]).map(o=>({...o,id:o.order_id})),ledger:(led.data||[]).slice().reverse()});
   order.forEach((c,i)=>S.sig[c]=sg[i]);
   const pd=pref.data||{};
@@ -277,7 +293,7 @@ async function load(){
   const err=acc.error||ord.error||led.error;
   $("demo").hidden=!((S.pf&&S.pf.demo)||sg.some(s=>s&&s.demo));
   $("updated").textContent=err?"Couldn't load your desk: "+err.message:S.pf?`Signed in as ${me.email}. Your desk was last updated ${ago(S.pf.updated_at)}. Paper money only.`:`Signed in as ${me.email}. Your desk starts at the next daily run (weekdays around 5–6 PM New York time) with ${usd(me.start_cash)} of paper money.`;
-  kpis();nextbar();drawChart();board();pausebar();pending();prefs();positions();log();limits();
+  kpis();nextbar();drawChart();board();pausebar();pending();prefs();positions();newsPanel();log();limits();
   if(me.role==="admin")await members();
 }
 
@@ -339,7 +355,7 @@ function board(){
     const sc=st==="verified"?"s-ok":st==="partly verified"?"s-warn":/not/.test(st)?"s-off":"s-bad";
     const ver=new Set(chk?chk.verified:[]);
     const picks=sig?sig.stocks.filter(s=>s.rank).sort((a,b)=>a.rank-b.rank).slice(0,3):[];
-    const pk=picks.length?`<ul class="picks">${picks.map(s=>`<li><b>${esc(s.ticker)}</b><span class="${cls(s.momentum_3m)}">${pct(s.momentum_3m)} 3 mo${ver.has(s.ticker)?" ✓":""}</span></li>`).join("")}</ul>`:`<p class="note" style="margin:0">${sig?"No stock passes the rule today.":"Agent hasn't run yet."}</p>`;
+    const pk=picks.length?`<ul class="picks">${picks.map(s=>`<li><b>${esc(s.ticker)}</b>${newsTag(s.ticker)}<span class="${cls(s.momentum_3m)}">${pct(s.momentum_3m)} 3 mo${ver.has(s.ticker)?" ✓":""}</span></li>`).join("")}</ul>`:`<p class="note" style="margin:0">${sig?"No stock passes the rule today.":"Agent hasn't run yet."}</p>`;
     return `<article class="city"><header><b>${esc(m.name)}</b><span class="clock">${esc(o.time)} <span class="pill ${o.open?"s-ok":"s-off"}">${o.open?"Open":"Closed"}</span></span></header>
     <div class="note">${esc(m.exchange)} · ${esc(m.currency)} · agent ran ${esc(ago(sig&&sig.run_at))}</div>
     <div class="next">Next agent run: <b>${esc(when(nextRun(SCHED[c])))}</b> (${esc(countdown(nextRun(SCHED[c])))})</div>
@@ -354,7 +370,7 @@ function pending(){
   if(frozen){$("pending").innerHTML=`<p class="msg bad">${P.length} order${P.length>1?"s are":" is"} waiting, but your desk is paused, so nothing can be approved until it's resumed.</p>`;return;}
   $("pending").innerHTML=`<div class="approve">${open.length?`<div class="btns" style="margin-bottom:12px"><button type="button" data-all="approve">Approve all (${open.length})</button><button type="button" class="no" data-all="decline">Decline all</button></div>`:""}
   <table class="stack"><thead><tr><th>ID</th><th>Side</th><th>Stock</th><th>Market</th><th class="n">Amount</th><th>Why</th><th>Your call</th></tr></thead><tbody>${
-  P.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.side)}</td><td><b>${esc(p.ticker)}</b></td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td class="n">${usd(p.amount_usd)}</td><td>${esc(p.reason)}</td><td>${sent.has(p.id)?`<span class="pill ${sent.get(p.id)==="approve"?"s-ok":"s-bad"}">${sent.get(p.id)==="approve"?"Approve sent":"Decline sent"}</span>`:`<div class="btns"><button type="button" data-id="${esc(p.id)}" data-d="approve">Approve</button><button type="button" class="no" data-id="${esc(p.id)}" data-d="decline">Decline</button></div>`}</td></tr>`).join("")}</tbody></table>
+  P.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.side)}</td><td><b>${esc(p.ticker)}</b>${newsTag(p.ticker)}</td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td class="n">${usd(p.amount_usd)}</td><td>${esc(p.reason)}</td><td>${sent.has(p.id)?`<span class="pill ${sent.get(p.id)==="approve"?"s-ok":"s-bad"}">${sent.get(p.id)==="approve"?"Approve sent":"Decline sent"}</span>`:`<div class="btns"><button type="button" data-id="${esc(p.id)}" data-d="approve">Approve</button><button type="button" class="no" data-id="${esc(p.id)}" data-d="decline">Decline</button></div>`}</td></tr>`).join("")}</tbody></table>
   <p class="msg" id="dmsg" hidden></p><p class="note" style="margin:12px 0 0">Orders with no decision expire after ${esc(L.pending_expires_after_days)} days.</p></div>`;
   $("pending").querySelectorAll("button[data-id]").forEach(b=>b.addEventListener("click",()=>decide([{order_id:+b.dataset.id,decision:b.dataset.d}])));
   $("pending").querySelectorAll("button[data-all]").forEach(b=>b.addEventListener("click",()=>decide(S.pending.filter(p=>!sent.has(p.id)).map(p=>({order_id:+p.id,decision:b.dataset.all})))));
@@ -420,9 +436,50 @@ function positions(){
   const num=v=>Number(v).toLocaleString("en-US",{maximumFractionDigits:v<1?4:2});
   $("pos").innerHTML=`<p class="note">Gain starts slightly negative because each purchase paid ${esc(S.limits.cost_per_trade_pct)}% in fees and slippage. Prices are converted to US dollars.</p>
   <table class="stack"><thead><tr><th>Stock</th><th>Market</th><th>Bought</th><th class="n">Shares</th><th class="n">Price</th><th class="n">Cost</th><th class="n">Value</th><th class="n">Gain</th><th class="n">Share of account</th></tr></thead><tbody>${
-    pos.map(([t,p])=>`<tr><td><b>${esc(t)}</b></td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td>${esc(p.opened)}</td><td class="n">${esc(num(p.shares))}</td><td class="n">${usd(p.last_price_usd)}</td><td class="n">${usd(p.cost_usd)}</td><td class="n">${usd(p.value_usd)}</td><td class="n ${cls(p.gain_pct)}">${pct(p.gain_pct)}</td><td class="n">${((p.value_usd||0)/total*100).toFixed(1)}%</td></tr>`).join("")}</tbody>
+    pos.map(([t,p])=>`<tr><td><b>${esc(t)}</b>${newsTag(t)}</td><td>${esc((S.markets[p.city]||{}).name||p.city)}</td><td>${esc(p.opened)}</td><td class="n">${esc(num(p.shares))}</td><td class="n">${usd(p.last_price_usd)}</td><td class="n">${usd(p.cost_usd)}</td><td class="n">${usd(p.value_usd)}</td><td class="n ${cls(p.gain_pct)}">${pct(p.gain_pct)}</td><td class="n">${((p.value_usd||0)/total*100).toFixed(1)}%</td></tr>`).join("")}</tbody>
     <tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td><td class="n">${usd(cost)}</td><td class="n">${usd(val)}</td><td class="n ${cls(val/cost-1)}">${pct(val/cost-1)}</td><td class="n">${(val/total*100).toFixed(1)}%</td></tr></tfoot></table>`;
 }
+/* ---------- news ---------- */
+function newsTag(t){const n=S.news&&S.news.tickers&&S.news.tickers[t];if(!n||!n.length)return"";
+  const hot=n.some(x=>(x.tags||[]).some(k=>(S.news.today.hot||[]).includes(k)));
+  return `<a class="ntag${hot?" hot":""}" href="#news-${encodeURIComponent(t)}" title="${esc(n[0].title)}">News ${n.length}</a>`;}
+function headline(x){const lab=(S.news.theme_labels||{}),tg=(x.tags||[]).map(k=>lab[k]||k).join(", ");
+  return `<li>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}<div class="note">${esc(x.publisher||"")}${x.time?" · "+esc(ago(x.time)):""}${tg?" · "+esc(tg):""}</div></li>`;}
+function eventStats(){
+  // Your desk's daily change on event days vs normal days, worked out here in your browser.
+  const h=(S.pf&&S.pf.history)||[],D=(S.news&&S.news.days)||{},g={event:[],normal:[]};
+  for(let i=1;i<h.length;i++){const d=D[h[i].date];if(!d||d.event==null)continue;const a=h[i-1],b=h[i];
+    if(!a.value||!b.value)continue;
+    g[d.event?"event":"normal"].push({desk:b.value/a.value-1,spy:a.benchmark_value&&b.benchmark_value?b.benchmark_value/a.benchmark_value-1:null});}
+  const row=(name,r)=>{if(!r.length)return`<tr><td>${name}</td><td class="n">0</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>`;
+    const avg=k=>{const v=r.map(x=>x[k]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;};
+    const beat=r.filter(x=>x.spy!=null&&x.desk>x.spy).length,dk=avg("desk"),sp=avg("spy");
+    const p2=v=>v==null?"—":(v>=0?"+":"−")+Math.abs(v*100).toFixed(2)+"%";
+    return`<tr><td>${name}</td><td class="n">${r.length}</td><td class="n ${cls(dk)}">${p2(dk)}</td><td class="n ${cls(sp)}">${p2(sp)}</td><td class="n">${beat} of ${r.length}</td></tr>`;};
+  const enough=g.event.length>=10&&g.normal.length>=10;
+  return`<div class="ncard" style="grid-column:1/-1"><h3>Your desk on event days vs normal days</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Kind of day</th><th class="n">Days</th><th class="n">Your desk, average day</th><th class="n">S&amp;P 500, average day</th><th class="n">Desk beat S&amp;P</th></tr></thead><tbody>${row("Event days",g.event)}${row("Normal days",g.normal)}</tbody></table></div>
+  <p class="note" style="margin:10px 0 0">${enough?"Compare the two rows: if your desk does much worse than the S&amp;P on event days, the rule is weak when policy news hits.":`Too early to read anything: this needs at least 10 of each kind of day (now ${g.event.length} event, ${g.normal.length} normal). Counting started the day the news agent was added, so give it a few months.`} Event day = ${esc((S.news&&S.news.event_rule)||"")}.</p></div>`;}
+function newsPanel(){
+  const N=S.news,box=$("newsbox");
+  if(!N){box.innerHTML=`<p>The news agent hasn't run yet. It runs with tonight's desk run (weekdays around 5:17 PM New York time).</p>`;return;}
+  const lab=N.theme_labels||{},t=N.today||{},hot=t.hot||[];
+  const chips=Object.entries(t.themes||{}).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span class="pill ${hot.includes(k)?"s-bad":"s-off"}">${esc(lab[k]||k)}: ${n}${(t.usual||{})[k]!=null?` (${t.usual[k]})`:""}</span>`).join(" ");
+  const mine=[...new Set([...Object.keys((S.pf&&S.pf.positions)||{}),...S.pending.map(p=>p.ticker)])];
+  const withNews=mine.filter(x=>N.tickers&&N.tickers[x]);
+  const M=S.markets;
+  box.innerHTML=`<div class="nday${t.event?" ev":""}"><b>${t.event==null?"Learning what's normal":t.event?"Event day: "+esc(hot.map(k=>lab[k]||k).join(", ")):"Normal news day"}</b><span class="note">${t.event==null?`${t.learning_left||"A few"} more weekday${t.learning_left===1?"":"s"} before it can call event days. `:""}News checked ${esc(ago(N.run_at))}. Of ${esc(t.pool||0)} market headlines today, how many mention each theme (usual in brackets):</span><div>${chips}</div></div>
+  ${N.demo?`<p class="msg bad">Test headlines, not real news.</p>`:""}
+  <div class="ngrid">
+  <div class="ncard"><h3>Your stocks in the news</h3>${mine.length?(withNews.length?withNews.map(x=>`<div class="nstock" id="news-${esc(encodeURIComponent(x))}"><b>${esc(x)}</b><ul class="nlist">${N.tickers[x].map(headline).join("")}</ul></div>`).join(""):`<p class="note">No fresh headlines on your ${mine.length} stocks today.</p>`)+(mine.length>withNews.length&&withNews.length?`<p class="note">No fresh news: ${esc(mine.filter(x=>!withNews.includes(x)).join(", "))}.</p>`:""):`<p class="note">You don't hold or have waiting orders for any stock yet.</p>`}</div>
+  <div class="ncard"><h3>Big moves today (4% or more)</h3>${(N.big_moves||[]).length?`<ul class="nlist">${N.big_moves.map(m=>`<li><b>${esc(m.ticker)}</b> <span class="${cls(m.change)}">${pct(m.change)}</span> <span class="note">${esc((M[m.city]||{}).name||m.city)} · ${m.has_news?`<a href="#news-${encodeURIComponent(m.ticker)}" data-more="${esc(m.ticker)}">see headlines</a>`:"no headline found: the move may be market-wide or not yet reported"}</span></li>`).join("")}</ul>`:`<p class="note">No watchlist stock moved 4% or more today.</p>`}<div id="moreNews"></div></div>
+  <div class="ncard"><h3>Policy headlines</h3>${(N.policy||[]).length?`<ul class="nlist">${N.policy.slice(0,10).map(headline).join("")}</ul>`:`<p class="note">No policy headlines found today.</p>`}</div>
+  ${eventStats()}</div>
+  ${(N.problems||[]).length?`<p class="note">News feed problems today: ${N.problems.length} (usually temporary).</p>`:""}`;
+  box.querySelectorAll("a[data-more]").forEach(a=>a.addEventListener("click",e=>{const x=a.dataset.more;if(document.getElementById("news-"+encodeURIComponent(x)))return;e.preventDefault();
+    $("moreNews").innerHTML=`<div class="nstock" style="margin-top:8px"><b>${esc(x)}</b><ul class="nlist">${N.tickers[x].map(headline).join("")}</ul></div>`;}));
+}
+
 let filter="all";
 function log(){
   const all=[...S.ledger].reverse(),kinds=["all","proposed","executed","declined","expired","rejected","skipped"];

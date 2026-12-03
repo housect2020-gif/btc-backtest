@@ -134,6 +134,12 @@ async function run(){
   if(!checks)add(g3,"bad","Checker agent","no report yet","Run the Desk workflow from the Actions tab.");
   else{const [s,d]=freshness(checks.run_at,SCHED.desk);const cs=Object.values(checks.cities||{});const bad=cs.filter(x=>x.status!=="verified");
     add(g3,bad.length&&s==="ok"?"warn":s,"Checker agent",`${d}; ${Object.keys(checks.verified||{}).length} picks verified${bad.length?"; not fully verified: "+bad.map(x=>x.name+" ("+x.status+")").join(", "):""}`,"A city that isn't verified can't be traded that day. If it repeats, look at that city agent's report.");}
+  const news=await get("data/news.json");
+  if(!news)add(g3,"warn","News agent","no report yet","It runs with the next daily desk run. It only informs, so the desk still trades without it.");
+  else{let [s,d]=freshness(news.run_at,SCHED.desk);if(news.demo){s="bad";d="report contains test headlines";}
+    const np=(news.problems||[]).length,nt=Object.keys(news.tickers||{}).length;
+    if(s==="ok"&&np>10)s="warn";
+    add(g3,s,"News agent",`${d}; ${nt} of 60 stocks have fresh news; ${news.today&&news.today.event==null?"still learning what a normal news day looks like":news.today&&news.today.event?"today is an event day":"normal news day"}${np?`; ${np} feed problems`:""}`,"Info only: if it fails, trading carries on. If it stays red for days, open the latest Desk run in the Actions tab and look at the News agent step.");}
   render();
 
   // 4. Supabase
