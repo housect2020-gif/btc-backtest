@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-07T07:13:32+00:00",
+  "run_at": "2026-12-07T08:43:34+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -18,9 +18,7 @@
       "name": "Hong Kong",
       "status": "verified",
       "notes": [],
-      "verified": [
-        "0939.HK"
-      ],
+      "verified": [],
       "disputed": []
     },
     "london": {
@@ -77,7 +75,6 @@
     "6758.T": "tokyo",
     "6501.T": "tokyo",
     "9432.T": "tokyo",
-    "0939.HK": "hong-kong",
     "SHEL.L": "london",
     "AZN.L": "london",
     "ULVR.L": "london",
