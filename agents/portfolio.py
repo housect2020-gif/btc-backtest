@@ -153,6 +153,11 @@ class Desk:
             amount = pos["shares"] * p
         else:
             amount = float(order["amount_usd"])
+            # Prices move between proposal and approval. If cash now falls just
+            # short (within 2%), buy a little less instead of rejecting.
+            room = self.pf["cash"] / (1 + self.L["cost_per_trade_pct"] / 100)
+            if amount > room >= amount * 0.98:
+                amount = int(room * 100) / 100
         why = self.risk_check(side, t, order["city"], amount, value, kill_switch)
         if why:
             return self.log("rejected", t, order["city"], side, amount, why, order["id"])
@@ -231,7 +236,10 @@ class Desk:
         held = [t for t in self.pf["positions"] if t not in selling]
         slots = L["max_positions"] - len(held) - sum(1 for o in self.pending if o["side"] == "Buy")
         reserved = sum(float(o["amount_usd"]) for o in self.pending if o["side"] == "Buy")
-        cash = self.pf["cash"] + sum(o["amount_usd"] for o in orders) - reserved
+        fee_rate = L["cost_per_trade_pct"] / 100
+        # Cash a sell brings in is its value MINUS its fee (forgetting the fee
+        # made the next buy a few cents too big, so it was rejected).
+        cash = self.pf["cash"] + sum(o["amount_usd"] * (1 - fee_rate) for o in orders) - reserved
         slot_size = value / L["max_positions"]
         per_market = L.get("max_per_market")
         in_market = Counter(self.pf["positions"][t]["city"] for t in held)
