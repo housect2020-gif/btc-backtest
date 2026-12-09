@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-09T17:07:32+00:00",
+  "run_at": "2026-12-09T21:23:35+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -64,7 +64,6 @@
       "verified": [
         "AAPL",
         "AMZN",
-        "META",
         "V",
         "JNJ"
       ],
@@ -101,7 +100,6 @@
     "MUV2.DE": "frankfurt",
     "AAPL": "new-york",
     "AMZN": "new-york",
-    "META": "new-york",
     "V": "new-york",
     "JNJ": "new-york",
     "ENB.TO": "toronto",
