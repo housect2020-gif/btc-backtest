@@ -2,8 +2,8 @@
   "city": "toronto",
   "name": "Toronto",
   "currency": "CAD",
-  "fx_to_usd": 0.699839,
-  "run_at": "2026-12-09T21:37:25+00:00",
+  "fx_to_usd": 0.69847,
+  "run_at": "2026-12-10T09:56:57+00:00",
   "as_of": "2026-12-09",
   "demo": false,
   "rule": "Above 50-day average and up over 3 months, ranked by 3-month change",
@@ -60,10 +60,10 @@
       "ticker": "CNR.TO",
       "date": "2026-12-09",
       "close": 179.07,
-      "ma50": 175.9526,
+      "ma50": 175.0672,
       "above_ma": true,
-      "momentum_3m": 0.0687,
-      "day_change": 0.0053,
+      "momentum_3m": 0.0742,
+      "day_change": 0.0105,
       "flag": "",
       "rank": 4
     },
@@ -124,8 +124,8 @@
   "problems": [],
   "benchmark": {
     "ticker": "XIU.TO",
-    "close": 53.235,
+    "close": 53.24,
     "above_ma": true,
-    "momentum_3m": 0.0188
+    "momentum_3m": 0.0189
   }
 }
