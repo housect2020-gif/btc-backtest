@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-11T21:21:31+00:00",
+  "run_at": "2026-12-11T21:23:28+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -56,6 +56,7 @@
       "status": "verified",
       "notes": [],
       "verified": [
+        "META",
         "V"
       ],
       "disputed": []
@@ -84,6 +85,7 @@
     "LSEG.L": "london",
     "ALV.DE": "frankfurt",
     "MUV2.DE": "frankfurt",
+    "META": "new-york",
     "V": "new-york",
     "ENB.TO": "toronto",
     "CNR.TO": "toronto",
