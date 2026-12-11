@@ -15,7 +15,9 @@ Run:  python agents/market_agent.py --city london
 """
 
 import argparse
+import datetime as dt
 import sys
+from zoneinfo import ZoneInfo
 
 from common import DATA, FAKE, history, markets, save, today, utcnow
 
@@ -23,6 +25,21 @@ MA_DAYS = 50
 MOMENTUM_DAYS = 63      # about 3 months of trading days
 MAX_DATA_AGE_DAYS = 5   # older than this = stale (covers weekends + a holiday)
 BIG_MOVE = 0.20         # a 20%+ one-day move is flagged for the checker
+SETTLE_MINUTES = 15     # a day's price counts as final this long after the close
+
+
+def unfinished_day(m):
+    """Today's date in the market's own time zone if its session isn't over yet.
+
+    GitHub sometimes starts a city's run many hours late, for example London's
+    afternoon run the next morning while London is trading. Prices during the
+    session keep moving, so the checker couldn't confirm them. Leaving out an
+    unfinished day means every run uses settled closing prices.
+    """
+    now = dt.datetime.now(ZoneInfo(m["timezone"]))
+    h, mi = map(int, m["close"].split(":"))
+    final = now.replace(hour=h, minute=mi, second=0, microsecond=0) + dt.timedelta(minutes=SETTLE_MINUTES)
+    return now.date() if now < final else None
 
 
 def analyse(city):
@@ -31,6 +48,9 @@ def analyse(city):
     tickers = m["watchlist"]
     extra = [m["benchmark"]] + ([m["fx"]] if m.get("fx") else [])
     prices = history(tickers + extra)
+    cut = None if FAKE else unfinished_day(m)
+    if cut:
+        prices = {t: (s if t == m.get("fx") else s[s.index.date < cut]) for t, s in prices.items()}
 
     stocks, problems = [], []
     for t in tickers:
