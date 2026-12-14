@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-12T11:51:38+00:00",
+  "run_at": "2026-12-14T07:13:27+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -8,8 +8,9 @@
       "notes": [],
       "verified": [
         "7203.T",
-        "9432.T",
-        "7974.T"
+        "6758.T",
+        "6501.T",
+        "9432.T"
       ],
       "disputed": []
     },
@@ -72,8 +73,9 @@
   },
   "verified": {
     "7203.T": "tokyo",
+    "6758.T": "tokyo",
+    "6501.T": "tokyo",
     "9432.T": "tokyo",
-    "7974.T": "tokyo",
     "SHEL.L": "london",
     "AZN.L": "london",
     "ULVR.L": "london",

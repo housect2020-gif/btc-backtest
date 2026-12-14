@@ -2,127 +2,128 @@
   "city": "tokyo",
   "name": "Tokyo",
   "currency": "JPY",
-  "fx_to_usd": 0.00619,
-  "run_at": "2026-12-12T00:30:02+00:00",
-  "as_of": "2026-12-11",
+  "fx_to_usd": 0.006188,
+  "run_at": "2026-12-14T07:13:25+00:00",
+  "as_of": "2026-12-14",
   "demo": false,
   "rule": "Above 50-day average and up over 3 months, ranked by 3-month change",
   "top": [
     "7203.T",
-    "9432.T",
-    "7974.T"
+    "6758.T",
+    "6501.T"
   ],
-  "candidates": 3,
+  "candidates": 4,
   "stocks": [
     {
       "ticker": "7203.T",
-      "date": "2026-12-11",
-      "close": 3365.0,
-      "ma50": 3219.37,
+      "date": "2026-12-14",
+      "close": 3450.0,
+      "ma50": 3229.97,
       "above_ma": true,
-      "momentum_3m": 0.1054,
-      "day_change": -0.0024,
+      "momentum_3m": 0.182,
+      "day_change": 0.0253,
       "flag": "",
       "rank": 1
     },
     {
       "ticker": "6758.T",
-      "date": "2026-12-11",
-      "close": 4091.0,
-      "ma50": 4102.36,
-      "above_ma": false,
-      "momentum_3m": 0.0874,
-      "day_change": -0.0066,
-      "flag": ""
-    },
-    {
-      "ticker": "8306.T",
-      "date": "2026-12-11",
-      "close": 3059.0,
-      "ma50": 3366.1,
-      "above_ma": false,
-      "momentum_3m": -0.1649,
-      "day_change": -0.0393,
-      "flag": ""
-    },
-    {
-      "ticker": "6861.T",
-      "date": "2026-12-11",
-      "close": 14700.0,
-      "ma50": 15379.2,
-      "above_ma": false,
-      "momentum_3m": -0.0643,
-      "day_change": -0.0427,
-      "flag": ""
-    },
-    {
-      "ticker": "9984.T",
-      "date": "2026-12-11",
-      "close": 3318.0,
-      "ma50": 4234.3,
-      "above_ma": false,
-      "momentum_3m": -0.4658,
-      "day_change": -0.0405,
-      "flag": ""
-    },
-    {
-      "ticker": "6501.T",
-      "date": "2026-12-11",
-      "close": 5306.0,
-      "ma50": 5341.08,
-      "above_ma": false,
-      "momentum_3m": -0.0039,
-      "day_change": -0.0513,
-      "flag": ""
-    },
-    {
-      "ticker": "8035.T",
-      "date": "2026-12-11",
-      "close": 7692.0,
-      "ma50": 9671.02,
-      "above_ma": false,
-      "momentum_3m": -0.3061,
-      "day_change": -0.0415,
-      "flag": ""
-    },
-    {
-      "ticker": "9432.T",
-      "date": "2026-12-11",
-      "close": 175.7,
-      "ma50": 170.824,
+      "date": "2026-12-14",
+      "close": 4178.0,
+      "ma50": 4110.74,
       "above_ma": true,
-      "momentum_3m": 0.0572,
-      "day_change": 0.0046,
+      "momentum_3m": 0.1489,
+      "day_change": 0.0213,
       "flag": "",
       "rank": 2
     },
     {
-      "ticker": "7974.T",
-      "date": "2026-12-11",
-      "close": 8763.0,
-      "ma50": 8507.5,
+      "ticker": "8306.T",
+      "date": "2026-12-14",
+      "close": 3031.0,
+      "ma50": 3352.72,
+      "above_ma": false,
+      "momentum_3m": -0.1601,
+      "day_change": -0.0092,
+      "flag": ""
+    },
+    {
+      "ticker": "6861.T",
+      "date": "2026-12-14",
+      "close": 14900.0,
+      "ma50": 15355.28,
+      "above_ma": false,
+      "momentum_3m": -0.0253,
+      "day_change": 0.0136,
+      "flag": ""
+    },
+    {
+      "ticker": "9984.T",
+      "date": "2026-12-14",
+      "close": 3512.0,
+      "ma50": 4175.94,
+      "above_ma": false,
+      "momentum_3m": -0.4638,
+      "day_change": 0.0585,
+      "flag": ""
+    },
+    {
+      "ticker": "6501.T",
+      "date": "2026-12-14",
+      "close": 5415.0,
+      "ma50": 5339.6,
       "above_ma": true,
-      "momentum_3m": 0.0111,
-      "day_change": -0.0309,
+      "momentum_3m": 0.05,
+      "day_change": 0.0205,
       "flag": "",
       "rank": 3
     },
     {
-      "ticker": "4063.T",
-      "date": "2026-12-11",
-      "close": 5466.0,
-      "ma50": 5828.94,
+      "ticker": "8035.T",
+      "date": "2026-12-14",
+      "close": 7821.0,
+      "ma50": 9591.14,
       "above_ma": false,
-      "momentum_3m": -0.0573,
-      "day_change": -0.0444,
+      "momentum_3m": -0.2705,
+      "day_change": 0.0168,
+      "flag": ""
+    },
+    {
+      "ticker": "9432.T",
+      "date": "2026-12-14",
+      "close": 176.6,
+      "ma50": 170.924,
+      "above_ma": true,
+      "momentum_3m": 0.0429,
+      "day_change": 0.0051,
+      "flag": "",
+      "rank": 4
+    },
+    {
+      "ticker": "7974.T",
+      "date": "2026-12-14",
+      "close": 8548.0,
+      "ma50": 8519.58,
+      "above_ma": true,
+      "momentum_3m": -0.0137,
+      "day_change": -0.0245,
+      "flag": ""
+    },
+    {
+      "ticker": "4063.T",
+      "date": "2026-12-14",
+      "close": 5456.0,
+      "ma50": 5819.16,
+      "above_ma": false,
+      "momentum_3m": -0.0398,
+      "day_change": -0.0018,
       "flag": ""
     }
   ],
   "problems": [],
   "benchmark": {
     "ticker": "1306.T",
-    "close": 396.9,
+    "close": 401.4,
     "above_ma": false,
-    "momentum_3m": -0.0772
+    "momentum_3m": -0.0493
   }
 }
