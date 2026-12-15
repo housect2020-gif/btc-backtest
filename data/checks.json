@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-15T21:23:32+00:00",
+  "run_at": "2026-12-15T21:37:29+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -59,7 +59,6 @@
       "notes": [],
       "verified": [
         "SHOP.TO",
-        "ENB.TO",
         "BN.TO",
         "ATD.TO"
       ],
@@ -80,7 +79,6 @@
     "MUV2.DE": "frankfurt",
     "V": "new-york",
     "SHOP.TO": "toronto",
-    "ENB.TO": "toronto",
     "BN.TO": "toronto",
     "ATD.TO": "toronto"
   }
