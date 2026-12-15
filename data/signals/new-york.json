@@ -3,7 +3,7 @@
   "name": "New York",
   "currency": "USD",
   "fx_to_usd": 1.0,
-  "run_at": "2026-12-14T21:23:39+00:00",
+  "run_at": "2026-12-15T15:31:23+00:00",
   "as_of": "2026-12-14",
   "demo": false,
   "rule": "Above 50-day average and up over 3 months, ranked by 3-month change",
@@ -66,10 +66,10 @@
       "ticker": "META",
       "date": "2026-12-14",
       "close": 659.14,
-      "ma50": 653.122,
+      "ma50": 652.6332,
       "above_ma": true,
-      "momentum_3m": -0.0158,
-      "day_change": -0.041,
+      "momentum_3m": -0.015,
+      "day_change": -0.0403,
       "flag": ""
     },
     {
@@ -117,8 +117,8 @@
   "problems": [],
   "benchmark": {
     "ticker": "SPY",
-    "close": 697.33,
+    "close": 697.43,
     "above_ma": false,
-    "momentum_3m": -0.077
+    "momentum_3m": -0.0769
   }
 }
