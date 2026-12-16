@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-16T07:13:36+00:00",
+  "run_at": "2026-12-16T08:43:24+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -22,36 +22,24 @@
     },
     "london": {
       "name": "London",
-      "status": "partly verified",
+      "status": "verified",
       "notes": [],
       "verified": [
+        "AZN.L",
         "ULVR.L",
-        "DGE.L"
+        "GSK.L",
+        "REL.L",
+        "DGE.L",
+        "LSEG.L"
       ],
-      "disputed": [
-        {
-          "ticker": "AZN.L",
-          "reason": "3-month change differs"
-        },
-        {
-          "ticker": "GSK.L",
-          "reason": "3-month change differs"
-        },
-        {
-          "ticker": "REL.L",
-          "reason": "3-month change differs"
-        },
-        {
-          "ticker": "LSEG.L",
-          "reason": "3-month change differs"
-        }
-      ]
+      "disputed": []
     },
     "frankfurt": {
       "name": "Frankfurt",
       "status": "verified",
       "notes": [],
       "verified": [
+        "ALV.DE",
         "MUV2.DE"
       ],
       "disputed": []
@@ -88,8 +76,13 @@
     "7203.T": "tokyo",
     "6501.T": "tokyo",
     "9432.T": "tokyo",
+    "AZN.L": "london",
     "ULVR.L": "london",
+    "GSK.L": "london",
+    "REL.L": "london",
     "DGE.L": "london",
+    "LSEG.L": "london",
+    "ALV.DE": "frankfurt",
     "MUV2.DE": "frankfurt",
     "BN.TO": "toronto",
     "ATD.TO": "toronto"
