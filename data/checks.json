@@ -1,24 +1,18 @@
 {
-  "run_at": "2026-12-16T17:07:30+00:00",
+  "run_at": "2026-12-16T21:23:31+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
       "name": "Tokyo",
-      "status": "partly verified",
+      "status": "verified",
       "notes": [],
       "verified": [
-        "6501.T"
+        "7203.T",
+        "6758.T",
+        "6501.T",
+        "9432.T"
       ],
-      "disputed": [
-        {
-          "ticker": "7203.T",
-          "reason": "price differs (3429.00 vs 3319.00)"
-        },
-        {
-          "ticker": "9432.T",
-          "reason": "3-month change differs"
-        }
-      ]
+      "disputed": []
     },
     "hong-kong": {
       "name": "Hong Kong",
@@ -72,7 +66,10 @@
     }
   },
   "verified": {
+    "7203.T": "tokyo",
+    "6758.T": "tokyo",
     "6501.T": "tokyo",
+    "9432.T": "tokyo",
     "AZN.L": "london",
     "ULVR.L": "london",
     "REL.L": "london",
