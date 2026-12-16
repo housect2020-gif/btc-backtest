@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-15T22:17:53+00:00",
+  "run_at": "2026-12-16T07:13:36+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -8,7 +8,6 @@
       "notes": [],
       "verified": [
         "7203.T",
-        "6758.T",
         "6501.T",
         "9432.T"
       ],
@@ -23,17 +22,30 @@
     },
     "london": {
       "name": "London",
-      "status": "verified",
+      "status": "partly verified",
       "notes": [],
       "verified": [
-        "AZN.L",
         "ULVR.L",
-        "GSK.L",
-        "REL.L",
-        "DGE.L",
-        "LSEG.L"
+        "DGE.L"
       ],
-      "disputed": []
+      "disputed": [
+        {
+          "ticker": "AZN.L",
+          "reason": "3-month change differs"
+        },
+        {
+          "ticker": "GSK.L",
+          "reason": "3-month change differs"
+        },
+        {
+          "ticker": "REL.L",
+          "reason": "3-month change differs"
+        },
+        {
+          "ticker": "LSEG.L",
+          "reason": "3-month change differs"
+        }
+      ]
     },
     "frankfurt": {
       "name": "Frankfurt",
@@ -46,39 +58,39 @@
     },
     "new-york": {
       "name": "New York",
-      "status": "verified",
+      "status": "partly verified",
       "notes": [],
-      "verified": [
-        "V"
-      ],
-      "disputed": []
+      "verified": [],
+      "disputed": [
+        {
+          "ticker": "V",
+          "reason": "price differs (428.69 vs 417.06)"
+        }
+      ]
     },
     "toronto": {
       "name": "Toronto",
-      "status": "verified",
+      "status": "partly verified",
       "notes": [],
       "verified": [
-        "SHOP.TO",
         "BN.TO",
         "ATD.TO"
       ],
-      "disputed": []
+      "disputed": [
+        {
+          "ticker": "SHOP.TO",
+          "reason": "price differs (236.81 vs 242.97)"
+        }
+      ]
     }
   },
   "verified": {
     "7203.T": "tokyo",
-    "6758.T": "tokyo",
     "6501.T": "tokyo",
     "9432.T": "tokyo",
-    "AZN.L": "london",
     "ULVR.L": "london",
-    "GSK.L": "london",
-    "REL.L": "london",
     "DGE.L": "london",
-    "LSEG.L": "london",
     "MUV2.DE": "frankfurt",
-    "V": "new-york",
-    "SHOP.TO": "toronto",
     "BN.TO": "toronto",
     "ATD.TO": "toronto"
   }
