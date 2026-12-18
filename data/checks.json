@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-18T17:07:35+00:00",
+  "run_at": "2026-12-18T21:23:34+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -61,7 +61,6 @@
       "notes": [],
       "verified": [
         "AMZN",
-        "META",
         "V"
       ],
       "disputed": []
@@ -92,7 +91,6 @@
     "DTE.DE": "frankfurt",
     "MUV2.DE": "frankfurt",
     "AMZN": "new-york",
-    "META": "new-york",
     "V": "new-york",
     "SHOP.TO": "toronto",
     "BN.TO": "toronto",
