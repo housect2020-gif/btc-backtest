@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-18T16:53:31+00:00",
+  "run_at": "2026-12-18T17:07:35+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -50,7 +50,8 @@
       "notes": [],
       "verified": [
         "ALV.DE",
-        "DTE.DE"
+        "DTE.DE",
+        "MUV2.DE"
       ],
       "disputed": []
     },
@@ -89,6 +90,7 @@
     "LSEG.L": "london",
     "ALV.DE": "frankfurt",
     "DTE.DE": "frankfurt",
+    "MUV2.DE": "frankfurt",
     "AMZN": "new-york",
     "META": "new-york",
     "V": "new-york",
