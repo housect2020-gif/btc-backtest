@@ -3,7 +3,7 @@
   "name": "New York",
   "currency": "USD",
   "fx_to_usd": 1.0,
-  "run_at": "2026-12-17T21:23:52+00:00",
+  "run_at": "2026-12-18T00:50:00+00:00",
   "as_of": "2026-12-17",
   "demo": false,
   "rule": "Above 50-day average and up over 3 months, ranked by 3-month change",
@@ -121,8 +121,8 @@
   "problems": [],
   "benchmark": {
     "ticker": "SPY",
-    "close": 719.05,
+    "close": 719.14,
     "above_ma": false,
-    "momentum_3m": -0.056
+    "momentum_3m": -0.0559
   }
 }
