@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-22T16:53:40+00:00",
+  "run_at": "2026-12-22T17:07:38+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -53,6 +53,7 @@
       "verified": [
         "ALV.DE",
         "DTE.DE",
+        "BMW.DE",
         "MUV2.DE"
       ],
       "disputed": []
@@ -95,6 +96,7 @@
     "LSEG.L": "london",
     "ALV.DE": "frankfurt",
     "DTE.DE": "frankfurt",
+    "BMW.DE": "frankfurt",
     "MUV2.DE": "frankfurt",
     "AMZN": "new-york",
     "V": "new-york",
