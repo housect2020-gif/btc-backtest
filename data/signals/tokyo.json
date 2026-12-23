@@ -2,8 +2,8 @@
   "city": "tokyo",
   "name": "Tokyo",
   "currency": "JPY",
-  "fx_to_usd": 0.006186,
-  "run_at": "2026-12-23T07:13:31+00:00",
+  "fx_to_usd": 0.006177,
+  "run_at": "2026-12-23T14:53:08+00:00",
   "as_of": "2026-12-23",
   "demo": false,
   "rule": "Above 50-day average and up over 3 months, ranked by 3-month change",
@@ -126,6 +126,6 @@
     "ticker": "1306.T",
     "close": 409.5,
     "above_ma": false,
-    "momentum_3m": -0.028
+    "momentum_3m": -0.034
   }
 }
