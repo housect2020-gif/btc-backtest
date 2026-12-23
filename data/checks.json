@@ -1,30 +1,44 @@
 {
-  "run_at": "2026-12-23T08:43:38+00:00",
+  "run_at": "2026-12-23T16:53:40+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
       "name": "Tokyo",
-      "status": "verified",
+      "status": "partly verified",
       "notes": [],
       "verified": [
         "7203.T",
         "6758.T",
-        "6861.T",
-        "6501.T",
-        "9432.T",
-        "7974.T"
+        "9432.T"
       ],
-      "disputed": []
+      "disputed": [
+        {
+          "ticker": "6861.T",
+          "reason": "3-month change differs"
+        },
+        {
+          "ticker": "6501.T",
+          "reason": "3-month change differs"
+        },
+        {
+          "ticker": "7974.T",
+          "reason": "3-month change differs"
+        }
+      ]
     },
     "hong-kong": {
       "name": "Hong Kong",
-      "status": "verified",
+      "status": "partly verified",
       "notes": [],
       "verified": [
-        "0939.HK",
         "0941.HK"
       ],
-      "disputed": []
+      "disputed": [
+        {
+          "ticker": "0939.HK",
+          "reason": "3-month change differs"
+        }
+      ]
     },
     "london": {
       "name": "London",
@@ -34,6 +48,7 @@
         "SHEL.L",
         "AZN.L",
         "ULVR.L",
+        "GSK.L",
         "REL.L",
         "DGE.L",
         "LSEG.L"
@@ -86,15 +101,12 @@
   "verified": {
     "7203.T": "tokyo",
     "6758.T": "tokyo",
-    "6861.T": "tokyo",
-    "6501.T": "tokyo",
     "9432.T": "tokyo",
-    "7974.T": "tokyo",
-    "0939.HK": "hong-kong",
     "0941.HK": "hong-kong",
     "SHEL.L": "london",
     "AZN.L": "london",
     "ULVR.L": "london",
+    "GSK.L": "london",
     "REL.L": "london",
     "DGE.L": "london",
     "LSEG.L": "london",
