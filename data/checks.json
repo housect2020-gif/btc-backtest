@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-23T02:17:37+00:00",
+  "run_at": "2026-12-23T07:13:33+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -77,16 +77,23 @@
     },
     "toronto": {
       "name": "Toronto",
-      "status": "verified",
+      "status": "partly verified",
       "notes": [],
       "verified": [
-        "SHOP.TO",
         "ENB.TO",
         "BN.TO",
-        "CP.TO",
-        "ATD.TO"
+        "CP.TO"
       ],
-      "disputed": []
+      "disputed": [
+        {
+          "ticker": "SHOP.TO",
+          "reason": "3-month change differs"
+        },
+        {
+          "ticker": "ATD.TO",
+          "reason": "3-month change differs"
+        }
+      ]
     }
   },
   "verified": {
@@ -105,10 +112,8 @@
     "MUV2.DE": "frankfurt",
     "AMZN": "new-york",
     "V": "new-york",
-    "SHOP.TO": "toronto",
     "ENB.TO": "toronto",
     "BN.TO": "toronto",
-    "CP.TO": "toronto",
-    "ATD.TO": "toronto"
+    "CP.TO": "toronto"
   }
 }
