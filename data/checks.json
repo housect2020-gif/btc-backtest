@@ -1,44 +1,30 @@
 {
-  "run_at": "2026-12-23T21:23:34+00:00",
+  "run_at": "2026-12-23T21:37:36+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
       "name": "Tokyo",
-      "status": "partly verified",
+      "status": "verified",
       "notes": [],
       "verified": [
         "7203.T",
         "6758.T",
-        "9432.T"
+        "6861.T",
+        "6501.T",
+        "9432.T",
+        "7974.T"
       ],
-      "disputed": [
-        {
-          "ticker": "6861.T",
-          "reason": "3-month change differs"
-        },
-        {
-          "ticker": "6501.T",
-          "reason": "3-month change differs"
-        },
-        {
-          "ticker": "7974.T",
-          "reason": "3-month change differs"
-        }
-      ]
+      "disputed": []
     },
     "hong-kong": {
       "name": "Hong Kong",
-      "status": "partly verified",
+      "status": "verified",
       "notes": [],
       "verified": [
+        "0939.HK",
         "0941.HK"
       ],
-      "disputed": [
-        {
-          "ticker": "0939.HK",
-          "reason": "3-month change differs"
-        }
-      ]
+      "disputed": []
     },
     "london": {
       "name": "London",
@@ -79,29 +65,27 @@
     },
     "toronto": {
       "name": "Toronto",
-      "status": "partly verified",
+      "status": "verified",
       "notes": [],
       "verified": [
+        "SHOP.TO",
         "ENB.TO",
+        "CNR.TO",
         "BN.TO",
-        "CP.TO"
+        "CP.TO",
+        "ATD.TO"
       ],
-      "disputed": [
-        {
-          "ticker": "SHOP.TO",
-          "reason": "3-month change differs"
-        },
-        {
-          "ticker": "ATD.TO",
-          "reason": "3-month change differs"
-        }
-      ]
+      "disputed": []
     }
   },
   "verified": {
     "7203.T": "tokyo",
     "6758.T": "tokyo",
+    "6861.T": "tokyo",
+    "6501.T": "tokyo",
     "9432.T": "tokyo",
+    "7974.T": "tokyo",
+    "0939.HK": "hong-kong",
     "0941.HK": "hong-kong",
     "SHEL.L": "london",
     "AZN.L": "london",
@@ -116,8 +100,11 @@
     "MUV2.DE": "frankfurt",
     "AMZN": "new-york",
     "V": "new-york",
+    "SHOP.TO": "toronto",
     "ENB.TO": "toronto",
+    "CNR.TO": "toronto",
     "BN.TO": "toronto",
-    "CP.TO": "toronto"
+    "CP.TO": "toronto",
+    "ATD.TO": "toronto"
   }
 }
