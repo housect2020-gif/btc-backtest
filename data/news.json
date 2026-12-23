@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-23T02:17:36+00:00",
+  "run_at": "2026-12-23T22:17:51+00:00",
   "date": "2026-12-23",
   "demo": false,
   "theme_labels": {
@@ -17,12 +17,12 @@
     "hot": [],
     "themes": {
       "tariffs": 2,
-      "rates": 5,
-      "chips": 40,
-      "geopolitics": 2,
-      "government": 9,
-      "data": 7,
-      "earnings": 3
+      "rates": 3,
+      "chips": 29,
+      "geopolitics": 3,
+      "government": 8,
+      "data": 17,
+      "earnings": 11
     },
     "usual": {
       "tariffs": 0.8,
@@ -33,260 +33,268 @@
       "data": 6.2,
       "earnings": 12.0
     },
-    "pool": 333,
+    "pool": 336,
     "learning_left": 0
   },
   "policy": [
     {
-      "title": "Trump says, 'We'll see' when asked if he will sign AI chips export control bill",
-      "publisher": "Reuters",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOY3hIQjZrMFhHVXZRN3JveWhFR2d0OGxwa01nTzQ1UTJWcndjdVYwbW13TC1MdzA1WDZJMzdXQ3Nub1pLYURNRU9xanFXVmNtLWU3U1o0T0tBenFucFNrUHpYM0pYTXNWYWRMMFRwVnFuRTdweHdHQklYTW1lNkloWmEyZFg4QUNIaGpxR1Y2WENyWk5tbDJGc1ZoeVRETWRnRWRqT3R1VmNIM0xFSDFQWS1VZ3FIeU9J?oc=5",
-      "time": "2026-12-23T00:51:51+00:00",
-      "tags": [
-        "chips",
-        "government"
-      ]
-    },
-    {
-      "title": "Hyster Yale (HY) Stock Sees Fair Value Moves Lower As Tariff Risks Reset Views",
-      "publisher": "Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNOE1ScTBsWThld251VEZDYmktdE5aandzbDFyOS01blpPYkpweEppUFEtbklEUjUtTGtuZTBHcmRmQkVRNUI0M1ZUdlkwTHhnM2ZPWHcxY3VPVEFzOG0xWExjSVczV2k1OGZ3dXBSQ3Rndnl1bEl1LWx0OTd0QWxWZFkyODNCdS0xSWM5a1dfcnNYSkcz?oc=5",
-      "time": "2026-12-23T00:12:00+00:00",
-      "tags": [
-        "tariffs"
-      ]
-    },
-    {
-      "title": "Trump announces sale of Red Cross HQ in Washington to his presidential library foundation",
-      "publisher": "Reuters",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdkd5cU5felJqejViclphWlRCd3RjM3p4VG11TXZ6X2lMNU01bktQeWFKZ0paSDYwZHJGaWZvdnpJMG5hYWUxblpJQ19pekU5bTlPUHRUVkV0MHg1RjcwRTMybnZDRWJZMkhrbmdlN0plQ1NKRnJCSkNUdmhlWERXalZZMEx2WmZEWW1vM2p1bEIwdkgtMnJQelZ2dlJlek9vN2JZRy14bmx1aGQtTXZwWXUySHgxVUZaOFc4?oc=5",
-      "time": "2026-12-22T23:49:00+00:00",
-      "tags": [
-        "government"
-      ]
-    },
-    {
-      "title": "'We'll see': Trump noncommittal on signing chip export control bill that Congress passed unanimously",
-      "publisher": "ABC News - Breaking News, Latest News and Videos",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbUJHYkRpbjQ5U1NMUXBzemJVSEpTWm45MU1FNERrbDlZTGZlMlJNZDNlRzhZLUtMdWNTVVF3RlNGeWp1V25ydFNkQ2c4T3h3U0dlTFY3MG5mdFhWdzZCRFBvT0t1Z1VuY3U4NUpuMkk0NjR0eVhsZThqM0pIWWFKNzlCRm81WWdPa1h1Z1hZckZGTlNBTmo1YmducUlDbDhzU2ZyazBJclRSMDc30gGyAUFVX3lxTE11bTNTTVJqd3BfNl9GelhwMkl5Rmx4V1lYd0o1Mmx4WHFWRmZPekZqQzRHdDBxT0NuLU5heEdDelI4cDJCa2k1NDJacUxwZzNXQVdKeWM2LTZJT3ZRVVVOdTN2MjFrcENiNVNuS2dnTlhmSUlKd2VJblFud09HSVZ5X1FOalMyWmM3TW01bmRtTXF3RThUQUdKeWxPdHAzTk1EUDFCdm5vNmhSWk84Y25VQVE?oc=5",
-      "time": "2026-12-22T23:44:37+00:00",
-      "tags": [
-        "chips",
-        "government"
-      ]
-    },
-    {
-      "title": "Trump signals hesitation over signing chip export control bill",
-      "publisher": "Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRG5ndkFpRDZLazdoTGV6elNnZnptV0I5UHp3STdHVXU1dFpzUUtOYl9oNVRJc2tmallWSTg3elVOSHhtTVNpQTlENWV3WFVHYWU4ZEF1TWhrT0RXQ2VtX3MweE5IRU54WGJGeGMzTFowQ2dyNTAtRURhSU1HdUdfMmMxbHlNMHdUTVF1TDJ1dVljdDZJdmZiM29TdnZMUmxxZ1lqSS13WEdqNE9VWkNDeEdEbUlfN0I5OWpv?oc=5",
-      "time": "2026-12-22T23:08:11+00:00",
-      "tags": [
-        "chips",
-        "government"
-      ]
-    },
-    {
-      "title": "Russian Sanctions Impact Armenia\u2019s Agricultural Exports",
-      "publisher": "Asbarez",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQSGgwdXU4M1Mzc3pVbzhvMDhVZGdlNWQzOWp3MEYzWGluWk1CckJoQUJrTWc2ZkpRbUx3cWZiNF9VbXNTdDRZRkUwbGt6b0NPZzZHQlM3akhrbTNOM1lOQ2plZlVoVUE3Q1R4RmU3WXVXSU1OUkJhNFFuR0hHejA0dw?oc=5",
-      "time": "2026-12-22T23:03:04+00:00",
-      "tags": [
-        "geopolitics"
-      ]
-    },
-    {
-      "title": "Chile threatens sanctions over mining spill",
-      "publisher": "Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPX0h3a3M2WkZiNEoxNk5ZV0UtLUZtU0l6ZnlJekFSSUpSOXRkUmdycDJOeWxKdEVmNTZhOXVwdlpIQVZXSjRDTGF2VTMzN0lVTG9CVlRjaUJ0dGdiY0JqWTJzb0dsUXhzU2o2NFhQZHd2VHZIbUk4WmRzdU51S0l3VmE5UDJRaXROemhzblE1UC1qY2VCYlVjVTln?oc=5",
-      "time": "2026-12-22T23:00:07+00:00",
-      "tags": [
-        "geopolitics"
-      ]
-    },
-    {
-      "title": "Peggy Noonan Only Sees Sam Altman, Never the Would-Have-Beens",
-      "publisher": "RealClearMarkets",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOdDJPcG1QMzBGMW9oWER6cUl0QVA4MnZxdFVWRTZSczRZaEkza2s0T05IaVRfRzRTSUNXcGgzUk8xOFpiZDB3SXI4eGpmSGJDaUM3Vk5vQmt0SnYwMUNrZVhGWm5NcU5tb2JtaS1tUFBoN24yZWhNaVhPQm1mMF9vbG81b1A?oc=5",
-      "time": "2026-12-22T22:52:45+00:00",
-      "tags": [
-        "government"
-      ]
-    },
-    {
-      "title": "Trump leaves open whether he\u2019ll sign AI chip export control bill",
-      "publisher": "CNBC",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNZURTZjVOZkdjZEJuclg3N3hlYzg3VlBrMVAzdEx6X3UzRi14VDlOUVVncThLZ0xYakl4eXpDbE1nWTF3U1dFUWN6d3ZicHNFZ09mSG9jVEJHa2k2TzdxcEY3S3RDdXJwUnlNVmhCUkxwMVlwNi1aUzBZeWczNFhaQjlrWVF5UXRwZWdmRdIBkgFBVV95cUxQalBOWUV1M09jWXc2cTR0VzZzb0liYVFQVE9iN1JJMC1hV0VUZVZRUHA0ZUZlVjRwcldfQ0REcWUyQ2pFX3JlUHFoc0JKZXVucGYyazd5QTh5TzcxdEpwanRuYWpqTDU3YjAxWmxHU3BGQk1sM0VPczEtYU43VmNFVVFmZzc4VVZlWW9ILUgtenZzdw?oc=5",
-      "time": "2026-12-22T22:15:00+00:00",
-      "tags": [
-        "chips",
-        "government"
-      ]
-    },
-    {
-      "title": "Trump Pursues Red Cross Headquarters, Touting Plans to Expand White House Complex",
-      "publisher": "Realtor.com",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZDZWR2k5Y2V6ZFhaT05ETVRFQ3hWMHMyVG5GMFQxSGUtOTBDaDN4M2NIblpIQzdtWksyYTVySXpvcmRoZERMLWstOHVDQVRlYzR0RjBBdU5CdTI1VlE1Q09mTi1xTXA5V3Q1ZlVTNTVyZF9McDBseUh0TzllRFAxZXRNUVU4Nk83R2xNWkxGeHRhdS1oZ1c4?oc=5",
-      "time": "2026-12-22T22:06:59+00:00",
-      "tags": [
-        "government"
-      ]
-    },
-    {
-      "title": "Congress Just Passed \u2018Significant\u2019 New Export-Control Legislation. Here\u2019s What It Would Do.",
-      "publisher": "Kharon",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE01M1BaTkpoMHl1WDlFRlhod05WQlpKUHZOZURob1NnYXBicnhOSG02SUE0b1RpTXlfOXZNTkN1U1YwMkVHWWpZVmw1M3pjMVR6eUdqQ3RIMkg1eHM0RzJzMnRIR2s4NjRSUkZRUzVhNmxQSVcwcmZrbkZB?oc=5",
-      "time": "2026-12-22T22:03:51+00:00",
-      "tags": [
-        "chips",
-        "government"
-      ]
-    },
-    {
-      "title": "Canada finds new buyers for oil and gold, but tariff-hit manufacturers lag",
-      "publisher": "PrimeXBT",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOS3lHRF9Ka0VzSkh1OXZfaUxJRkttU1hEZU1qR1B4a3FyTEFjX05JUFN6a2xvMmdDTnFhSVJzSHlVd05xd1ZvNzZCdmdvSjNZcFZUWURSUV9oWHlhakgxYWR0bmhEWDV5Mk5BYTZLek1pYmJ5V0Jha3I0dEI2c080cjZURjZQbzFycFZsYUJ0dlFBc0NFUmU4WUVXWGx6N0RoalE?oc=5",
-      "time": "2026-12-22T22:02:35+00:00",
-      "tags": [
-        "tariffs"
-      ]
-    },
-    {
-      "title": "New export controls put global AI chip industry on edge, rattling markets",
-      "publisher": "NBC News",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVkRKZjZrbXVMSm51czE1XzRNeXl1T0VFQ2Y4WmJWdW9UZVAwdGNUMDlyVEVoS1hGaFlpTEx2NmwzYmx4eHk0dlVzbHZVNk9tSGhscDRFTktqU1E5ckpobmRoVjhIOFF4M25aanBfeGtCR1FqNGZOdzVtQzN6NGV3MkJvZnVnaTFLaC0yMnZvNjZRMHNMX2tj?oc=5",
-      "time": "2026-12-22T21:17:29+00:00",
+      "title": "House Unanimously Votes to Tighten Chip Export Restrictions",
+      "publisher": "The New York Times",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE42UnZCbTNOeW5WdkpxN1JpM2RiT3B3MnIxazFHZjhnVFNYc2xjYWlkd2I4eTNRSTY2eDNhM0lOdjVUZ0w2ak1zUzhIV094U1hzU2NsX2k2QzlfWXp3eTBjNVBOMVlLMXIxLVdjLU9sOHJxdldfb0Y5Y3VjdllJUQ?oc=5",
+      "time": "2026-12-23T22:06:46+00:00",
       "tags": [
         "chips"
       ]
     },
     {
-      "title": "Inflation Is Expected to Cool, but Another Fed Rate Hike Looks Likely",
-      "publisher": "Barron's",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSWRoOE4zTzRjeHdORTJneTRIQnBwWm5TWUhEVFpiVEs2X2JqZ19waWJkTFBuR2hoNC13MkZCcDN4OUgzam5GWkc5Y1FHX3ZPTS1YcFpsRWs4VXMtT3RKZno4WGJlcXA3VlJzbEh6V3pPU0dLRmNHblQ5SjdWQVZ5Mk1aV1NYMmx0Q2c?oc=5",
-      "time": "2026-12-22T21:10:00+00:00",
+      "title": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say",
+      "publisher": "Reuters",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3BseWtsOFN5NzhOcW1UMzVnMXE4RmlUWHluSlhweWtDMGNpOUQxaGRnYkJNUHpid2JmSldSeUV1SDBkWFVDZ1JfNnBWOGFCMzJwS1k4UHJjY2YwR3BaN3EweU9FbnVhSXl5SW9YMGNoamdhV3BvNE9JWjF0WVdXaDhLR1cwbEJrcjNEVVFZWDFIeGMzYlFJTDhEUzhwak9odEtBYno4akY0TGtmQTA1NWZRUl9MUWlCbjZCalFraTJGd19hMnc?oc=5",
+      "time": "2026-12-23T21:19:49+00:00",
+      "tags": [
+        "chips"
+      ]
+    },
+    {
+      "title": "Crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026: TRM Labs",
+      "publisher": "The Block",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMFdFQnowdnBHdnVYQ1podDFRLUxBSTFkZXpraHJuWjVuREJTX0RaYkg1Y2xUaV9WeUg1cExxUDlUcUtacUlSQlIwd2ZtV2ZzSko4S2lObUtWRVZoWUpXa1EtNWZLeVNheVFsTzRqVkRZTno2aXdVN19Zb1o1bGVpZUNaaHlXSjA1YXRMYS1URVU3eXZYVk9WeG1MLVE2QXQyOFpwa2xHOEc0YXl3UV8zZlVhNGlLQ09mV1VObDk0VWJCVFRWa3RSclpyVFpzWHBQZmNoYWphdlI?oc=5",
+      "time": "2026-12-23T21:12:00+00:00",
+      "tags": [
+        "geopolitics"
+      ]
+    },
+    {
+      "title": "Sticky US inflation keeps Fed on track for 2027 rate hikes",
+      "publisher": "Virginia Business",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOOXFUNjFwZk5DWWQ5dlNuVjNLcmhoekdfMGJnVFhkNFNoNUNQVHllVHpCODk2UzJqRWJNZXVMb3FxZzhtbnMwZFNKamVNeWdZMFA2Z013SjZEM2N4ZWxTVHZrSEViMkQtRTJ4dEIxZVh3dEVBX2VUOEJnclUwdF9wdHFwal9MLUhjc05hTVcyVkI5UQ?oc=5",
+      "time": "2026-12-23T21:05:12+00:00",
       "tags": [
         "data",
         "rates"
       ]
     },
     {
-      "title": "Federal Reserve may hike 75 bps or hold steady in H1 2027 as conditions evolve while doves replace hawks on FOMC",
-      "publisher": "Kitco",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMlI0TjB4N21Zb2ZETDRTQmYtSmhnVmFGREZHUjNzamM5aDBmWkNHMGVzVVJxbXlIR21aTDJSZFVnM3NIT0ZFZjBMSEVEZ2p6U1o3emJvOVliVl9mWWw2R0N0UjlLa3BFaTQwWTNzYjkzeFFMNTNXVVVpcjlkT09jRmNkb09xOG9Fd1d2Yk5wekNBS2JsMXFXNndTNzJKV2c0aDZxekR4bjI0anUyUG55UGFsSXBRSEdvZlE?oc=5",
-      "time": "2026-12-22T21:01:41+00:00",
-      "tags": [
-        "rates"
-      ]
-    },
-    {
-      "title": "Som Seif\u2019s Purpose Violated Securities Law With ESG Statements, Tribunal Finds",
-      "publisher": "Bloomberg.com",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMEsxSUVLVjN1bEZpdEhQVnBJZy1tVVdSeWk0V1BzaDhTeTg5RnYzT0VjYjVHbW1waFp6eW5kUnVlSllJVVJ3U1BSd1AzdHdleVhQSFdiQ0FzVzFLVzVIeGxFNk1NdHhWTWwtTlJWc1J4N1JEeXFLbWFIZXU5NjU2SVU0ZklHM09KSlBFcVg0UnVKYmtPcVNEU054dzVjeWU1NENWOFBOZzhib1k2STRLTw?oc=5",
-      "time": "2026-12-22T20:50:24+00:00",
+      "title": "Sanctions now cover a fifth of global crude tanker capacity",
+      "publisher": "Splash247",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQc0psbEE5NmM4YTM3bkJSS1RGZ3QtUkZsenVWRWUyNUZyZU95MHpjYkZCek9STnc2MHpKbl91dkgxUElvai1jcFdnMUFvV2dmZ0piTTRjcEhpQU95QXF2TG92UURselNaaEVGd09XS0U3cFhpQUpBcmwtZlpsWVl5cEpTNDB6Q2pwZkE?oc=5",
+      "time": "2026-12-23T20:58:06+00:00",
       "tags": [
         "geopolitics"
       ]
     },
     {
-      "title": "3 Indian IT Stocks Holding Up Better Against New US Tariffs",
-      "publisher": "Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMG9ZZnROYW9peWxrV212amt4ejl0UWYzTlRmQXVMZFFLX1BDVkl5NHFqUEY5aWVidU9HdFVBTHNQXzhzVmlLQ3RGaFRSTG04Zm9SSjNvby1vbG5uNjZqNV9KMUd1bGhIMkNxR3hzVjFRcUJtY0xhWHRlR1NNTVd6YW9VQzhaQzNFLXY0bmcwNjFIMjNNZ1hzZFV2dw?oc=5",
-      "time": "2026-12-22T20:09:41+00:00",
+      "title": "Interest rate odds: traders see 88% chance of Fed rate hike in January",
+      "publisher": "Kalshi News",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4zOWs2RWJEQk5na3h5TzhDdU83WXc5OFN3djFxUUljdlJPTWNvSldCUFpka3NRZ3lpd1FMcDIxdUxBblJXYnV1Y3ZRNktBUVFXMGhGLVdjVTFGZ3FFN3hXd3RHUDhTYWFKcFg1ZjV3?oc=5",
+      "time": "2026-12-23T20:50:23+00:00",
       "tags": [
-        "tariffs"
-      ]
-    },
-    {
-      "title": "Trump urges Federal Reserve to lower interest rates to boost economy",
-      "publisher": "Fox Business",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5aN1ZkMTRvQS1fNXh4b0c1SkNCT0ZhZUxFdUtySkI0ejZCUEZkTW5abGJ5OTBqOXVNczdvZ0RsMmg0a2tSQWE2ZHhZZWdaMmpyUEZWQ2Q5RkFYRDA?oc=5",
-      "time": "2026-12-22T18:52:25+00:00",
-      "tags": [
-        "government",
         "rates"
       ]
     },
     {
-      "title": "Trump says Doral charged 'peanuts' for G20 summit. Top Democrat wants the receipts",
-      "publisher": "PBS",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQTJBNVNHQV8tSXdpYzY3Z3hZZXBsTmpXNUdKX3Nhb2lUeC1JXzAtWmdTalk1VXdjOGd3NDlpU2dTWWFlTVVUcDI2V3ozUl9mU0lENUFkemR5dWhxWVpWdGxCZFFLd3ItU1Fkb1daeWVZeTVTLWpEejlNVlNHUXdxWlhLMkdERks3TllqLUMxelFpTW53X09PajdIbWpoRWpXZVpncHVUTTJ2N2FDYm8wTVF4VDhfTzdY?oc=5",
-      "time": "2026-12-22T18:45:43+00:00",
+      "title": "Exclusive | Trump Says Bill Restricting Chip Exports to China Will Likely Cause Trade War, Drive Stock Prices Down",
+      "publisher": "WSJ",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUVhGQ0trY05yMXh0d3lLUUJZSGZIa25HWlloUXBQWlNBZmJIcWh2WFBMZlFwZzV2cjlpTzhaMEVFRndFdkxFTEZDSFZJbk9Zekg2SEIyR3NuVktOVnBrWVFSZzB3bVBYaW9Wa3ZfbnQxZ21qZHN0WXVUOFltNDlGdDVHVURoQzhfTlZlaDVjY0ZmM1pBak5vSDBMMldUSnZ3Qk9weU9mM3ZWVjNxV3c?oc=5",
+      "time": "2026-12-23T20:16:41+00:00",
+      "tags": [
+        "chips",
+        "government",
+        "tariffs"
+      ]
+    },
+    {
+      "title": "Inflation outlook 2027: What treasury yields and financial conditions are signaling",
+      "publisher": "Silicon Valley Bank",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPY3A2RXlBQlZJUG9xajB0SXNqYzZ3Y2JOTmJwbnM0VGZPeWNoeGNqcElpa1Bia2xhY2ZkTi0wdktNdFRlWmxvRGt5VUZ3dHlSZ0R3dGRCNGVmM0RTTVlRdUN1R1laTWROUFFmRjNCYWJFVC10UTBJTV9DMWhVRWNPekprdkpaSTNjRkU2NzZRcE8zMHFYaXUzZ2N0bnNvU0Y5Mm9zUFVuQ1RlTkx4?oc=5",
+      "time": "2026-12-23T19:44:43+00:00",
+      "tags": [
+        "data",
+        "rates"
+      ]
+    },
+    {
+      "title": "SEC, CFTC face mounting political headwinds as they reshape crypto, prediction markets regulation",
+      "publisher": "The Block",
+      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQNGFlV01DSU5ZRk1YbmE1SDZFRk5LVEVzZkxvTmc1dnlHZ09OWFdvdndwX2JHRnEzaWJsSGt0bUdsVmdueXNaYlVjeG9VZVFmbmFvbjdibjhBUHFXTXV3aVZSUVplQW0xNzFVUnBfSkw5cXJ6ZmFtbXc4bWdLSTJDb2F5OGlWd3ppODRnZEs5T0M3eE9VLTZId2VjYzBiY3M1X2xjTXZNSHdQaHgwNTRtUWY4VTI4V0NrQnh2dnlEeko1aVhyRnNoY1VIZUNIY1g0Nm4xa0gxdmJSMFJIekc2TWNaeTBCam1I?oc=5",
+      "time": "2026-12-23T19:31:00+00:00",
       "tags": [
         "government"
       ]
     },
     {
-      "title": "Federal Reserve to deliver more tightening in first half of 2027",
-      "publisher": "Financial Times",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4yZURTT1hmbzFibEFDeGlGdjVhQ0x4cDhxV2JSYzlWM0dHSDFtc0p6Sl9aNG40QzE5N29QLVJocGdZaTZYRHA2UnBMREV2dXFESENzaWpMa0tVUHBVYTJJMy1hLXhhQUFXSzNIdE9vSGE?oc=5",
-      "time": "2026-12-22T16:30:01+00:00",
+      "title": "Congress Passes Tighter Chip Export Controls in Final Hours of 119th Congress",
+      "publisher": "Inside Global Tech",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPT2FuY1ZneWVWZHpuaXpwUEFqdU5sR2dqN2o4eEJZZGVLOHVTcjZBZDUxSW1idU9XajltTUhGd3p6TkYyY005ZENsQWJUVjh5dTJHRkRNSXE4T3hGTFFwQTdNbG5QWnZHNG9kT1BKbWluU28xSkVMVVE1bzNncHR5d0hUNmJaaWY3eURydFRKNGQzcmU4VHNfY0Y0aDZaeHpfV0dTWFhGOHpHUXBybmJKeUdSeEpISzdYdXZ2SkJlcw?oc=5",
+      "time": "2026-12-23T18:46:19+00:00",
+      "tags": [
+        "chips",
+        "government"
+      ]
+    },
+    {
+      "title": "UK Lifts Sanctions on Syrian Telecom Operator Syriatel - Enab Baladi",
+      "publisher": "Enab Baladi",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZGtEbjFnSTRiWXJybmRadllWUXpwNFc1UzY1QkZLbEtVQlEyVnpfMmNHVzczMFplczFvakVPM0lxTG43dVpBUzdEWVRTR3hJNE1QY2poU1BzWmQxcTNWQXlNQ0ljRDFmT21qQWx6ZVIyLVBMX3ZKZVlWb1ZURUFScmoySWxjQXpJMVpIRGM3Z3RIVnpNOC1RSVd6WVVuaEwxNEdaRW1n0gGrAUFVX3lxTE1RSmpGQUx1bWl1aHBVT3JlV2c2Nm1OeTgxRXp1OGtxaWFHY253dlVybzZyT29hUTJ3STFmTi1hczNFemQ0NTZNQ0MxYkhVd3R5czQ2V1M1Y0hDbmNwX2NpYmxYV3V4T1dDNTJaOVRTczNkMUlvT1lGRG5mQV9SMi11M3pEa0thMlktYmlWbnRjNnhKUVZlZ1lSYzB1VVk0VlJGYlJDN0gwNHptNA?oc=5",
+      "time": "2026-12-23T18:38:01+00:00",
+      "tags": [
+        "geopolitics"
+      ]
+    },
+    {
+      "title": "5 lessons from 2026 that will change how you look at housing data",
+      "publisher": "HousingWire",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPU2xUVUotOEpqTWdwNDlGTnJUSHNmQVl4bkxqMTN0YnBKTk9ZVXNiRVZ0VmVNODA5QXJNdmVFNEdPS3JiNk5pcV9FM2RWMllaY0JuZ01selJlZXYyRTZPQTN1bW0ybnRGazlhUngybTZEWWNBdzZJVXFvQnB3M01Cag?oc=5",
+      "time": "2026-12-23T18:36:03+00:00",
+      "tags": [
+        "government"
+      ]
+    },
+    {
+      "title": "Finra Fines Merrill $2 Million Over Best-Execution Lapses",
+      "publisher": "AdvisorHub",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMDMyX1NwQ0N4azB4eGpBSEdaNFRrT1oxOTB4TU5RWTlzdGdMUFhMX3hNVlNXRVlDdklpM3cyVnp2UmFfTWRTUjFyMENHV3VERkFja1RQSl9GNnhTcmRwZXFMcm9jTWlsdmNOdXRLc3VDa01fVlpPVWdOeGtVMnpOdmh2b29nNHJxMFdXWQ?oc=5",
+      "time": "2026-12-23T18:04:19+00:00",
+      "tags": [
+        "geopolitics"
+      ]
+    },
+    {
+      "title": "Why a Rare January Fed Rate Hike Seems Likely",
+      "publisher": "Barron's",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTXNsZTF5ZEZ2QVZrb05ZaGhLY2dFdVZTdVg3OUtzNXpsMUVyeXJacGxZdVJmZ1NRX3B2ZXVoYnVRdUduazlkN1paU3doNzdBVkZ5NmJCRk1mZ3RYQkMyd1NObjB2eS1mSmJPOHp5NGdmS2E3WXdPdWlnUmhNUHpoUGhMcjVkalVwSlRTZg?oc=5",
+      "time": "2026-12-23T17:41:00+00:00",
       "tags": [
         "rates"
+      ]
+    },
+    {
+      "title": "Trump: Tighter AI chip export controls on China will cause \u2018trade war\u2019 or \u2018worse\u2019",
+      "publisher": "MS NOW",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE15ZVhscUJOM204aEhCVFp0cGlXNU1sUy1oTWpSTHA3bzMxdWoyQ2FzaFcxdGJfS0R6NjJkLUFEMHdxT2VCNndvYThSZmYtWnpZcEpxdVBDajhLYldPLWRKT0xmNA?oc=5",
+      "time": "2026-12-23T17:31:24+00:00",
+      "tags": [
+        "chips",
+        "government",
+        "tariffs"
+      ]
+    },
+    {
+      "title": "Gold price falls as US rate-hike bets persist despite soft inflation data",
+      "publisher": "Mining.com",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSWVtLV9McUhvTGxSc2xiSWoteTJoOU1UZEE5Qmttb2hNTlh0SEFLdVV1Q3pEWHl5ZjZmN01Va1Q0UUpTNkI4SGhDSkZvNkkyYUI4V19qZ25jbC1Qd2xqcFpqVE5aY3l3Sksxa0hlZGkyYWF2UmZaSmROa0VzZVo0ZFFoTFJpNkVTUUFlRXctbHFkWVUwTHgzY29yUlZKeTQ0V2lj?oc=5",
+      "time": "2026-12-23T17:29:45+00:00",
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "title": "Canadian Dollar faces a January 1 US tariff threat of 50% on vehicles and parts",
+      "publisher": "FXStreet",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPcW5sR1Itb0tIZkQ2UDZXeVh1aGpHR3JycjJoLVc3Y2oyN0pnYlJ6X3NMcVJUWGNEb3dUVXlKR19aQ0doSXV6c1NodTdwT0cxMlhIdWx6MlpwanhoeG9JZ0xGcHJ5WEhjSmZ4MHBxUGdPRlNTRmd6YkgwYzlnUGJBQ1BDQ0xKUVQ1R0NPZDhrYTdXTVB2MzZ0TWJPV1hGcklBVUh4bk1XQVVrMVJUckZnMzZoNnhyanhJejU0UjV4OUFjeTQ?oc=5",
+      "time": "2026-12-23T17:05:18+00:00",
+      "tags": [
+        "tariffs"
+      ]
+    },
+    {
+      "title": "November\u2019s modest jobs growth in Wisconsin overshadowed by inflation, consumer pessimism",
+      "publisher": "VernonReporter",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOF9SWU5vZHpIVVVpdEdvVERKUkkzeGZZaUV1Z21QRFBfRnVvczMxemR4cjFUS0o2dUJMTnhkZjBZQ21ndjlkNnRFUkFFU3BpR2tQa2YxLXZFbEZoOGJmV1AxRDJOYzNlSnpXNlRIbEY3ZmJsUzA5MHBobDZaeE0tVkF5NDJGQVpkZzFILXY4YUtFZXQ0cjRXUDVnQTR1U2NIQ0M0MjA0R2t3MERLTWdtaUhSMl8?oc=5",
+      "time": "2026-12-23T16:41:53+00:00",
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "title": "Fed's favored inflation measure shows prices climbed 3.8% last month, above the central bank's target",
+      "publisher": "PBS",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPY3BOWjVRdkdWa2RReHFIQklVcnNINzlKY1c4S3Y0ZzFZeF85S2NmRUZSazZtcG9rY3FiMldVT2kweWt4UV93aGdYS3gybEN1T3VyajlZUTNhM3pNMzVWVjdvdjBSSE1ueGUtWENVNXZtQ056cE1UelFKcng5c2tyek5jb0pXR2F3NjFRNXVkbjREVzEtN01XbTNEdnVCMGtLVGo1ckpQYnphRUlpYkd6NTRZc2ZtcTdxQlVRQ1hhdmhKZ1BlaGhfclJoZWpWbXM?oc=5",
+      "time": "2026-12-23T15:38:28+00:00",
+      "tags": [
+        "data",
+        "rates"
+      ]
+    },
+    {
+      "title": "'Set up for killer question!': Sarcasm, showdowns & savage comebacks! Rubio's viral moments of 2026",
+      "publisher": "The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQdnNPaWVLbDh6Z2Q5SHdEZWxXMU4wcWlPd1l3RUZad1RNRS1SSHMyckp3MXhDb2ZkdFhsN2Z4QUVEREpfWFFLS2Nmbmk2VnpzNjk3QUdiY0l0SU04cmF2VjN6QUlNckcxOEdoWkd1WlhDbHdMMHRqUmNmcUxzT1hHd1FYWGNlbVJGMGdvRmhoNTI1LVgwdlJYMUJsc1hfODhyT3pXb1FLSmJRLTRDM0xDaWQ2cUZ5c2ZLZnJGai1yM3djWnl1MXlKdF9LaWwtVnFYaktETnF1MjY5b20yX3A4eGNrMUxibEZqMkdhV3R1OExGRVZ4a3M4N3hwWl81QnZTX2fSAYcCQVVfeXFMUFlWM0g4c0FxblEzV3hsRTlFdm1DSkFlMmpENlR0WmhIekJaV0o3ODdGd21RVklWeXNBaUU0VUFLVmhYbjVFWmdjU2dTOU85WHhrMHJqSnFQRDJueHVNUGZuZFNLNnlrZWdRMEM5NEhhSUhPbDR1NDJlTk1IYzJ5VnZRVFFxYzRxWWN3SnlXWnBDc25CMk5UOGpNTkNodGpVenFHR0twanRGWHlXdXkzNWFSSllITkE0RldfV1l1eEVnUE04cHBMUE1JaGJRWDlSaHh2VnFoSXI5NklvMFRCci1tUXlRRHFqX21CMC1CMGppM1VFOWFodmsyUURuckd1cENMZUJpaFE?oc=5",
+      "time": "2026-12-23T15:31:44+00:00",
+      "tags": [
+        "government"
       ]
     }
   ],
   "tickers": {
     "7203.T": [
       {
-        "title": "VYMI's Real Bet: 43% In Finance",
-        "publisher": "Trefis",
-        "link": "https://www.trefis.com/stock/vymi/articles/637340/1-million-in-vymi-its-biggest-stock-is-18-600-finance-429-500/2026-12-22",
-        "time": "2026-12-22T13:40:21Z",
+        "title": "Nissan opens engine talks with Toyota in Japan, weighs stake",
+        "publisher": "IntelliNews",
+        "link": "http://www.intellinews.com/nissan-opens-engine-talks-with-toyota-in-japan-weighs-stake/",
+        "time": "2026-12-23T20:51:26Z",
         "tags": []
       },
       {
-        "title": "Toyota Soars 5% as Goldman Sachs Names Toyota Its Top Global Auto Pick",
-        "publisher": "TIKR",
-        "link": "https://www.tikr.com/blog/toyota-soars-5-as-goldman-sachs-names-toyota-its-top-global-auto-pick?ref=yahoofinance&tlnk=yf-261221-4wv23q8g",
-        "time": "2026-12-21T22:07:44Z",
+        "title": "Toyota's 10 Million Vehicle Bet Reveals a Surprising Strategy",
+        "publisher": "GuruFocus.com",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/toyotas-10-million-vehicle-bet-201532272.html",
+        "time": "2026-12-23T20:15:32Z",
         "tags": []
       },
       {
-        "title": "General Motors Soars 6% as Goldman Sachs Favors GM, Sees 20% Auto Profit Jump in 2027",
-        "publisher": "TIKR",
-        "link": "https://www.tikr.com/blog/general-motors-soars-6-as-goldman-sachs-favors-gm-sees-20-auto-profit-jump-in-2027?ref=yahoofinance&tlnk=yf-261221-v9p8vw77",
-        "time": "2026-12-21T20:07:20Z",
+        "title": "Honda or Toyota: Can Nissan deal happen this time and which is more likely?",
+        "publisher": "Investing.com",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/honda-toyota-nissan-deal-happen-195736922.html",
+        "time": "2026-12-23T19:57:36Z",
         "tags": []
       },
       {
-        "title": "4 companies that stood out to customers in 2026",
-        "publisher": "CX Dive",
-        "link": "https://www.customerexperiencedive.com/news/how-4-companies-stood-out-with-customers-2026/886466/",
-        "time": "2026-12-21T17:16:06Z",
+        "title": "Nissan Resumes Talks to Combine With Honda, Financial Times Says",
+        "publisher": "Bloomberg",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/nissan-resumes-talks-combine-honda-183002558.html",
+        "time": "2026-12-23T18:30:02Z",
         "tags": []
       }
     ],
     "6758.T": [
       {
-        "title": "Tamron shares plunge 17% after Sony scraps takeover proposal",
-        "publisher": "Investing.com",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/tamron-shares-plunge-17-sony-024421371.html",
-        "time": "2026-12-22T02:44:21Z",
+        "title": "GameStop vs. MercadoLibre: Which Stock Is a Better Buy for 2027?",
+        "publisher": "Motley Fool",
+        "link": "https://www.fool.com/coverage/better-buy/2026/12/23/gamestop-vs-mercadolibre-which-stock-is-a-better-buy-for-2027/",
+        "time": "2026-12-23T21:20:02Z",
         "tags": []
       },
       {
-        "title": "Sony will receive $500 million in tariff refunds, but a judge says it won\u2019t have to give any to PS5 customers who paid hundreds more for the console",
-        "publisher": "Fortune",
-        "link": "https://finance.yahoo.com/economy/policy/articles/sony-receive-500-million-tariff-210157503.html",
-        "time": "2026-12-21T21:01:57Z",
-        "tags": [
-          "tariffs"
-        ]
+        "title": "2 Audio-Video Stocks Poised for Strong Growth Heading Into 2027",
+        "publisher": "Zacks",
+        "link": "https://finance.yahoo.com/media-advertising/articles/2-audio-video-stocks-poised-140300975.html",
+        "time": "2026-12-23T14:03:00Z",
+        "tags": []
       }
     ],
     "9984.T": [
       {
-        "title": "Japan Inc's $160bn overseas borrowing binge runs into a sliding yen",
-        "publisher": "IntelliNews",
-        "link": "http://www.intellinews.com/japan-incs-160bn-overseas-borrowing-binge-runs-into-a-sliding-yen/",
-        "time": "2026-12-22T01:51:25Z",
+        "title": "Opinion: Some AI Companies Will Make Profit \u201cBig Time\u201d Next Year, per Masayoshi Son. Anthropic Has to Prove It",
+        "publisher": "TIKR",
+        "link": "https://www.tikr.com/blog/opinion-some-ai-companies-will-make-profit-big-time-next-year-per-masayoshi-son-anthropic-has-to-prove-it?ref=yahoofinance&tlnk=yf-261223-9g2x5x9r",
+        "time": "2026-12-23T14:55:50Z",
         "tags": []
       },
       {
-        "title": "SoftBank Stock Jumps 6.9% as Arm's Rally Lifts a $180 Billion Stake",
-        "publisher": "GuruFocus.com",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/softbank-stock-jumps-6-9-192632392.html",
-        "time": "2026-12-21T19:26:32Z",
+        "title": "SoftBank CEO Masayoshi Son Sees AI Industry Growing 50-Fold By 2040, Says Arm Holdings Has \u2018Great Opportunity\u2019 In Chips",
+        "publisher": "Stocktwits",
+        "link": "https://stocktwits.com/news-articles/markets/equity/softbank-ceo-masayoshi-son-sees-ai-industry-growing-50-fold-by-2040-says-arm-holdings-has-great-opportunity-in-chips/cNdKnK3Rae1",
+        "time": "2026-12-23T13:10:43Z",
+        "tags": [
+          "chips"
+        ]
+      },
+      {
+        "title": "SoftBank Has 64% of Its 13F Stock Portfolio in Intel. Intel Stock Has Dropped 53% Since Sept. 30",
+        "publisher": "TIKR",
+        "link": "https://www.tikr.com/blog/softbank-has-64-of-its-13f-stock-portfolio-in-intel-intel-stock-has-dropped-51-since-sept-30?ref=yahoofinance&tlnk=yf-261223-vfjwm3rj",
+        "time": "2026-12-23T12:07:48Z",
         "tags": []
       }
     ],
@@ -300,6 +308,16 @@
       }
     ],
     "8035.T": [
+      {
+        "title": "New US chip bill threatens to widen tech war pain to suppliers, allies",
+        "publisher": "Reuters",
+        "link": "https://finance.yahoo.com/news/analysis-us-chip-bill-threatens-230400247.html",
+        "time": "2026-12-23T10:59:53Z",
+        "tags": [
+          "chips",
+          "geopolitics"
+        ]
+      },
       {
         "title": "AI chip curbs passed by Congress, SpaceX lands Starship booster, Nike ends deal with Durant",
         "publisher": "Yahoo Finance Video",
@@ -318,58 +336,48 @@
         "tags": [
           "chips"
         ]
-      },
+      }
+    ],
+    "7974.T": [
       {
-        "title": "Asia semiconductor stocks slide on fresh U.S. curbs targeting chip exports",
-        "publisher": "Investing.com",
-        "link": "https://finance.yahoo.com/technology/articles/asia-semiconductor-stocks-slide-fresh-035504988.html",
-        "time": "2026-12-22T03:55:04Z",
-        "tags": [
-          "chips"
-        ]
-      },
-      {
-        "title": "Congress Passes Bills to Curb China's Access to AI Chips",
-        "publisher": "Bloomberg",
-        "link": "https://finance.yahoo.com/video/congress-passes-bills-curb-chinas-222108053.html",
-        "time": "2026-12-21T22:21:08Z",
-        "tags": [
-          "chips",
-          "government"
-        ]
+        "title": "GameStop vs. MercadoLibre: Which Stock Is a Better Buy for 2027?",
+        "publisher": "Motley Fool",
+        "link": "https://www.fool.com/coverage/better-buy/2026/12/23/gamestop-vs-mercadolibre-which-stock-is-a-better-buy-for-2027/",
+        "time": "2026-12-23T21:20:02Z",
+        "tags": []
       }
     ],
     "0700.HK": [
       {
-        "title": "Why Tencent Holdings (SEHK:700) Is Getting Fresh Attention",
-        "publisher": "Simply Wall St.",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/why-tencent-holdings-sehk-700-231443142.html",
-        "time": "2026-12-22T23:14:43Z",
+        "title": "Tencent Stock Climbs as It Buys Back HK$636 Million of Shares in a Day",
+        "publisher": "GuruFocus.com",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/tencent-stock-climbs-buys-back-172048151.html",
+        "time": "2026-12-23T17:20:48Z",
         "tags": []
       },
       {
-        "title": "Intel Eyes $22 Billion AI Chip Opportunity as Nvidia Stumbles",
-        "publisher": "GuruFocus.com",
-        "link": "https://finance.yahoo.com/technology/ai/articles/intel-eyes-22-billion-ai-201912629.html",
-        "time": "2026-12-22T20:19:12Z",
+        "title": "Why Tencent Fans Might Look At ETFs After Intel Chip News",
+        "publisher": "Simply Wall St.",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/why-tencent-fans-might-look-160904986.html",
+        "time": "2026-12-23T16:09:04Z",
         "tags": [
           "chips"
         ]
       },
       {
-        "title": "Intel Wins Up to $22 Billion in China AI Chip Pledges as Nvidia Pauses",
-        "publisher": "GuruFocus.com",
-        "link": "https://finance.yahoo.com/technology/ai/articles/intel-wins-22-billion-china-201709296.html",
-        "time": "2026-12-22T20:17:09Z",
-        "tags": [
-          "chips"
-        ]
-      },
-      {
-        "title": "Intel Falls 4% Despite China AI Chip Pledges as House Passes \u201cMost Comprehensive Package of Export Controls\u201d",
+        "title": "Forget Nvidia: Intel Has More to Lose From the 331-0 Chip Export Bill",
         "publisher": "TIKR",
-        "link": "https://www.tikr.com/blog/intel-falls-4-despite-china-ai-chip-pledges-as-house-passes-most-comprehensive-package-of-export-controls?ref=yahoofinance&tlnk=yf-261222-5h4jwqpg",
-        "time": "2026-12-22T20:00:46Z",
+        "link": "https://www.tikr.com/blog/intel-stock-chip-export-bill-china?ref=yahoofinance&tlnk=yf-261223-h4jrgf8m",
+        "time": "2026-12-23T09:56:35Z",
+        "tags": [
+          "chips"
+        ]
+      },
+      {
+        "title": "Prosus shares rise after Tencent jumps on report of Intel AI chip commitments",
+        "publisher": "Investing.com",
+        "link": "https://finance.yahoo.com/technology/ai/articles/prosus-shares-rise-tencent-jumps-090817123.html",
+        "time": "2026-12-23T09:08:17Z",
         "tags": [
           "chips"
         ]
@@ -377,37 +385,33 @@
     ],
     "9988.HK": [
       {
-        "title": "Intel Eyes $22 Billion AI Chip Opportunity as Nvidia Stumbles",
-        "publisher": "GuruFocus.com",
-        "link": "https://finance.yahoo.com/technology/ai/articles/intel-eyes-22-billion-ai-201912629.html",
-        "time": "2026-12-22T20:19:12Z",
-        "tags": [
-          "chips"
-        ]
+        "title": "Alibaba vs. Target: Which Shopping Stock Is a Better Buy for 2027?",
+        "publisher": "Motley Fool",
+        "link": "https://www.fool.com/coverage/better-buy/2026/12/23/alibaba-vs-target-which-shopping-stock-is-a-better-buy-for-2027/",
+        "time": "2026-12-23T17:34:21Z",
+        "tags": []
       },
       {
-        "title": "Intel Wins Up to $22 Billion in China AI Chip Pledges as Nvidia Pauses",
-        "publisher": "GuruFocus.com",
-        "link": "https://finance.yahoo.com/technology/ai/articles/intel-wins-22-billion-china-201709296.html",
-        "time": "2026-12-22T20:17:09Z",
-        "tags": [
-          "chips"
-        ]
+        "title": "Hepsiburada, the Turkish Amazon, fell as much as 59% on news it\u2019s leaving Nasdaq. Why doesn\u2019t its 93.5% owner have to buy out everyone else?",
+        "publisher": "Fortune",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/hepsiburada-turkish-amazon-fell-much-133000093.html",
+        "time": "2026-12-23T13:30:00Z",
+        "tags": []
       },
       {
-        "title": "Intel Falls 4% Despite China AI Chip Pledges as House Passes \u201cMost Comprehensive Package of Export Controls\u201d",
+        "title": "Forget Nvidia: Intel Has More to Lose From the 331-0 Chip Export Bill",
         "publisher": "TIKR",
-        "link": "https://www.tikr.com/blog/intel-falls-4-despite-china-ai-chip-pledges-as-house-passes-most-comprehensive-package-of-export-controls?ref=yahoofinance&tlnk=yf-261222-5h4jwqpg",
-        "time": "2026-12-22T20:00:46Z",
+        "link": "https://www.tikr.com/blog/intel-stock-chip-export-bill-china?ref=yahoofinance&tlnk=yf-261223-h4jrgf8m",
+        "time": "2026-12-23T09:56:35Z",
         "tags": [
           "chips"
         ]
       },
       {
-        "title": "Intel's $20 Billion in China AI Chip Commitments Could Take Years to Deliver",
-        "publisher": "GuruFocus.com",
-        "link": "https://finance.yahoo.com/technology/ai/articles/intels-20-billion-china-ai-194914908.html",
-        "time": "2026-12-22T19:49:14Z",
+        "title": "Prosus shares rise after Tencent jumps on report of Intel AI chip commitments",
+        "publisher": "Investing.com",
+        "link": "https://finance.yahoo.com/technology/ai/articles/prosus-shares-rise-tencent-jumps-090817123.html",
+        "time": "2026-12-23T09:08:17Z",
         "tags": [
           "chips"
         ]
@@ -415,163 +419,155 @@
     ],
     "0005.HK": [
       {
-        "title": "Is HSBC Holdings (LSE:HSBA) Still Cheap After Its Buyback And Dividend Lift?",
-        "publisher": "Simply Wall St.",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/hsbc-holdings-lse-hsba-still-181041294.html",
-        "time": "2026-12-21T18:10:41Z",
+        "title": "Citi, HSBC and JPMorgan Back $1 Billion India Energy Deal",
+        "publisher": "GuruFocus.com",
+        "link": "https://finance.yahoo.com/energy/articles/citi-hsbc-jpmorgan-back-1-183342678.html",
+        "time": "2026-12-23T18:33:42Z",
         "tags": []
-      },
-      {
-        "title": "AI Sentiment Has \u201cNever Been More Negative\u201d Since HSBC Started Tracking It. Time to Buy Nvidia?",
-        "publisher": "TIKR",
-        "link": "https://www.tikr.com/blog/ai-sentiment-has-never-been-more-negative-since-hsbc-started-tracking-it-time-to-buy-nvidia?ref=yahoofinance&tlnk=yf-261221-mx8f878h",
-        "time": "2026-12-21T15:06:57Z",
-        "tags": [
-          "chips"
-        ]
       }
     ],
     "0941.HK": [
       {
-        "title": "Tech giant files plans for massive LA development in bold expansion",
-        "publisher": "NY Post",
-        "link": "https://nypost.com/2026/12/22/business/google-files-plans-for-massive-la-playa-vista-office-complex/",
-        "time": "2026-12-23T02:04:10Z",
+        "title": "3 Trends to Watch From Criteo's Latest Earnings Call",
+        "publisher": "Motley Fool",
+        "link": "https://www.fool.com/earnings/takeaways/2026/12/23/3-trends-to-watch-from-criteo-s-latest-earnings-call/",
+        "time": "2026-12-23T21:50:02Z",
+        "tags": [
+          "earnings"
+        ]
+      },
+      {
+        "title": "DIS Stock Surges To Over Four-Year Highs: Why These Three Analysts Have Hiked Price Targets On Disney",
+        "publisher": "Stocktwits",
+        "link": "https://stocktwits.com/news-articles/markets/equity/dis-stock-surges-to-over-four-year-highs-why-these-three-analysts-have-hiked-price-targets-on-disney/cNdK6eBRa7T",
+        "time": "2026-12-23T21:46:26Z",
         "tags": []
       },
       {
-        "title": "Can Pinterest Stock Get Back To Its Old High?",
+        "title": "How Solid Is First Solar's 58% Margin?",
         "publisher": "Trefis",
-        "link": "https://www.trefis.com/stock/pins/articles/637606/can-pinterest-stock-get-back-to-its-old-high/2026-12-22",
-        "time": "2026-12-23T01:08:55Z",
+        "link": "https://www.trefis.com/stock/fslr/articles/637961/one-number-that-makes-fslr-a-buy/2026-12-23",
+        "time": "2026-12-23T21:43:56Z",
         "tags": []
       },
       {
-        "title": "Cars.com (CARS) Stock Sees Modest Fair Value Lift After Capital One Deal",
-        "publisher": "Simply Wall St.",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/cars-com-cars-stock-sees-010845576.html",
-        "time": "2026-12-23T01:08:45Z",
-        "tags": []
-      },
-      {
-        "title": "Is The IJR Small-Cap ETF Dip One To Buy?",
-        "publisher": "Trefis",
-        "link": "https://www.trefis.com/stock/ijr/articles/637715/is-the-ijr-small-cap-etf-dip-one-to-buy/2026-12-22",
-        "time": "2026-12-23T00:28:33Z",
-        "tags": []
+        "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
+        "publisher": "Reuters",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html",
+        "time": "2026-12-23T21:30:01Z",
+        "tags": [
+          "chips",
+          "data"
+        ]
       }
     ],
     "SHEL.L": [
       {
-        "title": "Shell (SHEL) Advances While Market Declines: Some Information for Investors",
-        "publisher": "Zacks",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/shell-shel-advances-while-market-221505998.html",
-        "time": "2026-12-22T22:15:05Z",
+        "title": "Why Is BP (LSE:BP.) Entering Venezuela\u2019s Offshore Gas Market Now?",
+        "publisher": "Simply Wall St.",
+        "link": "https://finance.yahoo.com/energy/articles/why-bp-lse-bp-entering-191102794.html",
+        "time": "2026-12-23T19:11:02Z",
         "tags": []
       },
       {
-        "title": "Sector Update: Energy Stocks Gain Late Afternoon",
+        "title": "Sector Update: Energy",
         "publisher": "MT Newswires",
-        "link": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-gain-afternoon-210006614.html",
-        "time": "2026-12-22T21:00:06Z",
+        "link": "https://finance.yahoo.com/energy/articles/sector-energy-182923363.html",
+        "time": "2026-12-23T18:29:23Z",
         "tags": []
       },
       {
-        "title": "Shell Strikes $1.46 Billion Solar Deal With Apollo",
-        "publisher": "GuruFocus.com",
-        "link": "https://finance.yahoo.com/energy/articles/shell-strikes-1-46-billion-201945037.html",
-        "time": "2026-12-22T20:19:45Z",
-        "tags": []
-      },
-      {
-        "title": "Sector Update: Energy Stocks Rise Tuesday Afternoon",
+        "title": "European Equities Gain as Oil Prices Fall; Shell, Chevron, China Firms Sign Gas Deal With Kazakhstan",
         "publisher": "MT Newswires",
-        "link": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-rise-tuesday-184615472.html",
-        "time": "2026-12-22T18:46:15Z",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/european-equities-gain-oil-prices-171842034.html",
+        "time": "2026-12-23T17:18:42Z",
+        "tags": []
+      },
+      {
+        "title": "Shell Joins BP in the Push to Develop Venezuela\u2019s Offshore Gas Wealth",
+        "publisher": "Oilprice.com",
+        "link": "https://finance.yahoo.com/energy/articles/shell-joins-bp-push-develop-160000403.html",
+        "time": "2026-12-23T16:00:00Z",
         "tags": []
       }
     ],
     "AZN.L": [
       {
-        "title": "AstraZeneca axes bispecific cancer drug in research setback",
-        "publisher": "BioPharma Dive",
-        "link": "https://www.biopharmadive.com/news/astrazeneca-discontinue-volrustomig-bispecific-pd1-ctla4/886557/",
-        "time": "2026-12-22T21:16:00Z",
-        "tags": []
-      },
-      {
-        "title": "What Is AstraZeneca (LSE:AZN) Signaling With Its Lupus Win And Pipeline Reset?",
-        "publisher": "Simply Wall St.",
-        "link": "https://finance.yahoo.com/healthcare/articles/astrazeneca-lse-azn-signaling-lupus-190833069.html",
-        "time": "2026-12-22T19:08:33Z",
-        "tags": []
-      },
-      {
-        "title": "Mineralys faces uphill battle against AstraZeneca despite blood pressure drug approval",
-        "publisher": "Proactive",
-        "link": "https://www.proactiveinvestors.com/companies/news/1103999/mineralys-faces-uphill-battle-against-astrazeneca-despite-blood-pressure-drug-approval-1103999.html",
-        "time": "2026-12-22T19:00:00Z",
-        "tags": []
-      },
-      {
-        "title": "GSK vs. AZN: Which British Pharma Stock Has Greater Growth Potential?",
+        "title": "BMY versus AZN: Which Pharma/Biotech Stock Is the Better Buy Now?",
         "publisher": "Zacks",
-        "link": "https://finance.yahoo.com/healthcare/articles/gsk-vs-azn-british-pharma-153100706.html",
-        "time": "2026-12-22T15:31:00Z",
+        "link": "https://finance.yahoo.com/healthcare/articles/bmy-versus-azn-pharma-biotech-143800927.html",
+        "time": "2026-12-23T14:38:00Z",
+        "tags": []
+      },
+      {
+        "title": "AstraZeneca Scraps Volrustomig Development as Pipeline Setbacks Rise",
+        "publisher": "Zacks",
+        "link": "https://finance.yahoo.com/healthcare/articles/astrazeneca-scraps-volrustomig-development-pipeline-134400256.html",
+        "time": "2026-12-23T13:44:00Z",
+        "tags": []
+      },
+      {
+        "title": "MRK vs. PFE: Which Drugmaker Holds an Edge Amid Soft 2027 Outlook?",
+        "publisher": "Zacks",
+        "link": "https://finance.yahoo.com/healthcare/articles/mrk-vs-pfe-drugmaker-holds-133700944.html",
+        "time": "2026-12-23T13:37:00Z",
+        "tags": []
+      },
+      {
+        "title": "AZN vs GSK: pipeline, valuation, and dividend compared",
+        "publisher": "Investing.com",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/azn-vs-gsk-pipeline-valuation-133545710.html",
+        "time": "2026-12-23T13:35:45Z",
         "tags": []
       }
     ],
     "HSBA.L": [
       {
-        "title": "Is HSBC Holdings (LSE:HSBA) Still Cheap After Its Buyback And Dividend Lift?",
-        "publisher": "Simply Wall St.",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/hsbc-holdings-lse-hsba-still-181041294.html",
-        "time": "2026-12-21T18:10:41Z",
+        "title": "Citi, HSBC and JPMorgan Back $1 Billion India Energy Deal",
+        "publisher": "GuruFocus.com",
+        "link": "https://finance.yahoo.com/energy/articles/citi-hsbc-jpmorgan-back-1-183342678.html",
+        "time": "2026-12-23T18:33:42Z",
         "tags": []
-      },
-      {
-        "title": "AI Sentiment Has \u201cNever Been More Negative\u201d Since HSBC Started Tracking It. Time to Buy Nvidia?",
-        "publisher": "TIKR",
-        "link": "https://www.tikr.com/blog/ai-sentiment-has-never-been-more-negative-since-hsbc-started-tracking-it-time-to-buy-nvidia?ref=yahoofinance&tlnk=yf-261221-mx8f878h",
-        "time": "2026-12-21T15:06:57Z",
-        "tags": [
-          "chips"
-        ]
       }
     ],
     "BP.L": [
       {
-        "title": "High Oil Prices Persist: Will BP's Energy Business Gain?",
-        "publisher": "Zacks",
-        "link": "https://finance.yahoo.com/energy/articles/high-oil-prices-persist-bps-143400395.html",
-        "time": "2026-12-22T14:34:00Z",
+        "title": "BP (LSE:BP.) Stock Fair Value Edges Lower As Analysts Split On Deleveraging Plans",
+        "publisher": "Simply Wall St.",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/bp-lse-bp-stock-fair-211116747.html",
+        "time": "2026-12-23T21:11:16Z",
         "tags": []
       },
       {
-        "title": "Is BP (BP) Stock Outpacing Its Oils-Energy Peers This Year?",
-        "publisher": "Zacks",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/bp-bp-stock-outpacing-oils-134004087.html",
-        "time": "2026-12-22T13:40:04Z",
+        "title": "Why Is BP (LSE:BP.) Entering Venezuela\u2019s Offshore Gas Market Now?",
+        "publisher": "Simply Wall St.",
+        "link": "https://finance.yahoo.com/energy/articles/why-bp-lse-bp-entering-191102794.html",
+        "time": "2026-12-23T19:11:02Z",
         "tags": []
       },
       {
-        "title": "FTSE 100: Stocks close up despite mining drag; GDP revised down",
-        "publisher": "Investing.com",
-        "link": "https://finance.yahoo.com/markets/world-indices/articles/ftse-100-stocks-pare-gains-085208957.html",
-        "time": "2026-12-22T08:52:08Z",
-        "tags": [
-          "data"
-        ]
-      },
-      {
-        "title": "Big Oil Resists Spending Spree Despite Record 2026 Windfall",
+        "title": "Shell Joins BP in the Push to Develop Venezuela\u2019s Offshore Gas Wealth",
         "publisher": "Oilprice.com",
-        "link": "https://finance.yahoo.com/energy/articles/big-oil-resists-spending-spree-210000527.html",
-        "time": "2026-12-21T21:00:00Z",
+        "link": "https://finance.yahoo.com/energy/articles/shell-joins-bp-push-develop-160000403.html",
+        "time": "2026-12-23T16:00:00Z",
+        "tags": []
+      },
+      {
+        "title": "How to Build $1,000 a Month in Dividend Income From Europe\u2019s Oil Giants, Including 2 That Slashed Payouts in 2020",
+        "publisher": "24/7 Wall St.",
+        "link": "https://247wallst.com/investing/2026/12/23/how-to-build-1000-a-month-in-dividend-income-from-europes-oil-giants-including-2-that-slashed-payouts-in-2020/",
+        "time": "2026-12-23T11:47:20Z",
         "tags": []
       }
     ],
     "RIO.L": [
+      {
+        "title": "What Does Rio Tinto Group (LSE:RIO) Gaining A 35.4% Copper Stake Change?",
+        "publisher": "Simply Wall St.",
+        "link": "https://finance.yahoo.com/markets/commodities/articles/does-rio-tinto-group-lse-160815719.html",
+        "time": "2026-12-23T16:08:15Z",
+        "tags": []
+      },
       {
         "title": "Stellantis Raises $228 Million as Turnaround Pressure Mounts",
         "publisher": "GuruFocus.com",
@@ -595,6 +591,20 @@
       }
     ],
     "GSK.L": [
+      {
+        "title": "3 Health Care Dividend Stocks That Could Pay Investors to Wait for a Recovery",
+        "publisher": "24/7 Wall St.",
+        "link": "https://247wallst.com/investing/2026/12/23/3-health-care-dividend-stocks-that-could-pay-investors-to-wait-for-a-recovery/",
+        "time": "2026-12-23T16:18:07Z",
+        "tags": []
+      },
+      {
+        "title": "AZN vs GSK: pipeline, valuation, and dividend compared",
+        "publisher": "Investing.com",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/azn-vs-gsk-pipeline-valuation-133545710.html",
+        "time": "2026-12-23T13:35:45Z",
+        "tags": []
+      },
       {
         "title": "GSK vs. AZN: Which British Pharma Stock Has Greater Growth Potential?",
         "publisher": "Zacks",
@@ -644,6 +654,13 @@
     ],
     "SAP.DE": [
       {
+        "title": "SAP enters exclusive talks to acquire AI planning company Pigment",
+        "publisher": "Verdict",
+        "link": "https://www.verdict.co.uk/sap-to-acquire-pigment/",
+        "time": "2026-12-23T08:28:29Z",
+        "tags": []
+      },
+      {
         "title": "SAP sets out to boost AI capabilities with Pigment acquisition",
         "publisher": "CIO Dive",
         "link": "https://www.ciodive.com/news/sap-aims-aquire-pigment/886633/",
@@ -665,7 +682,35 @@
         "tags": []
       }
     ],
+    "SIE.DE": [
+      {
+        "title": "Strabag wins $245m contracts for university and road projects in Italy",
+        "publisher": "World Construction Network",
+        "link": "https://www.worldconstructionnetwork.com/news/strabag-contracts-university-road-italy/",
+        "time": "2026-12-23T10:28:28Z",
+        "tags": []
+      }
+    ],
     "ALV.DE": [
+      {
+        "title": "6 big money topics to hash over the holidays: A Yahoo Finance guide to Nvidia, markets, and more",
+        "publisher": "Yahoo Finance",
+        "link": "https://finance.yahoo.com/economy/article/6-big-money-topics-to-hash-over-the-holidays-a-yahoo-finance-guide-to-nvidia-markets-and-more-110000099.html",
+        "time": "2026-12-23T11:00:00Z",
+        "tags": [
+          "chips"
+        ]
+      },
+      {
+        "title": "Mohamed El-Erian Warns Dip Buyers Heading Into 2027 \u2014 Says Investors Can\u2019t Count On Trump Or The Fed",
+        "publisher": "Stocktwits",
+        "link": "https://stocktwits.com/news-articles/markets/equity/mohamed-el-erian-dip-buyers-2027-investors-cant-count-on-trump-or-fed/cNdKLgARaeP",
+        "time": "2026-12-23T08:07:36Z",
+        "tags": [
+          "rates",
+          "government"
+        ]
+      },
       {
         "title": "Will the buy-the-dip strategy still work in 2027?",
         "publisher": "Yahoo Finance Video",
@@ -679,54 +724,41 @@
         "link": "https://finance.yahoo.com/video/3-things-pushing-alphabet-higher-potential-for-a-2026-santa-claus-rally-huang-interview-takeaways-150513773.html",
         "time": "2026-12-22T15:05:13Z",
         "tags": []
-      },
-      {
-        "title": "Allianz to launch Lloyd\u2019s reinsurance syndicate",
-        "publisher": "Life Insurance International",
-        "link": "https://www.lifeinsuranceinternational.com/news/allianz-to-launch-lloyds-reinsurance-syndicate/",
-        "time": "2026-12-22T14:17:14Z",
-        "tags": []
-      }
-    ],
-    "MBG.DE": [
-      {
-        "title": "Turkey lobbies hard to join 'Made in Europe'",
-        "publisher": "AFP",
-        "link": "https://finance.yahoo.com/economy/policy/articles/turkey-lobbies-hard-join-made-154116829.html",
-        "time": "2026-12-21T17:11:44Z",
-        "tags": []
       }
     ],
     "BMW.DE": [
       {
-        "title": "VCCP US Appoints Mackler Chief Creative Officer",
-        "publisher": "MediaPost",
-        "link": "https://www.mediapost.com/publications/article/420208/vccp-us-appoints-mackler-chief-creative-officer.html",
-        "time": "2026-12-21T16:00:00Z",
+        "title": "BMW owners have one more thing to check before Christmas",
+        "publisher": "TheStreet",
+        "link": "https://www.thestreet.com/automotive/bmw-recall-owners-have-one-more-thing-to-check-before-christmas",
+        "time": "2026-12-23T03:47:00Z",
         "tags": []
       }
     ],
     "IFX.DE": [
       {
-        "title": "Global chip stocks tumble after U.S. House passes sweeping export-control bill",
-        "publisher": "Investing.com",
-        "link": "https://finance.yahoo.com/technology/articles/european-chip-stocks-slide-u-092730837.html",
-        "time": "2026-12-22T09:27:30Z",
-        "tags": [
-          "chips"
-        ]
+        "title": "Infineon Technologies (XTRA:IFX) Stock Gets Fair Value Trim As Analysts Tighten Targets",
+        "publisher": "Simply Wall St.",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/infineon-technologies-xtra-ifx-stock-190928019.html",
+        "time": "2026-12-23T19:09:28Z",
+        "tags": []
       },
       {
-        "title": "Corning vs. Vertiv: Which Infrastructure Innovator Is Seeing the Better Revenue Trend?",
-        "publisher": "Motley Fool",
-        "link": "https://www.fool.com/coverage/charts/2026/12/21/corning-vs-vertiv-which-infrastructure-innovator-is-seeing-the-better-revenue-trend/",
-        "time": "2026-12-21T17:27:02Z",
-        "tags": [
-          "earnings"
-        ]
+        "title": "\u00b5PLS jointly developed by Infineon and Nichia is used in Koito\u2019s ADB headlamps for Lexus ES",
+        "publisher": "Just Auto",
+        "link": "https://www.just-auto.com/news/%c2%b5pls-jointly-developed-by-infineon-and-nichia-is-used-in-koitos-adb-headlamps-for-lexus-es/",
+        "time": "2026-12-23T09:39:29Z",
+        "tags": []
       }
     ],
     "DBK.DE": [
+      {
+        "title": "Deutsche Bank Eyes Wealth-Asset Management Integration: What's Ahead?",
+        "publisher": "Zacks",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/deutsche-bank-eyes-wealth-asset-155800413.html",
+        "time": "2026-12-23T15:58:00Z",
+        "tags": []
+      },
       {
         "title": "Analysts Warn 6 \u201cOnce-in-a-Decade\u201d Shocks Could All Haunt Wall Street in 2027",
         "publisher": "24/7 Wall St.",
@@ -740,110 +772,105 @@
         "link": "https://www.privatebankerinternational.com/news/deutsche-bank-asset-management-personnel/",
         "time": "2026-12-22T11:47:10Z",
         "tags": []
-      },
-      {
-        "title": "Week ahead: A short trading week brings big tests for inflation and AI optimism",
-        "publisher": "Proactive",
-        "link": "https://www.proactiveinvestors.com/companies/news/1103914/week-ahead-a-short-trading-week-brings-big-tests-for-inflation-and-ai-optimism-1103914.html",
-        "time": "2026-12-21T16:03:00Z",
-        "tags": [
-          "data"
-        ]
       }
     ],
     "AAPL": [
       {
-        "title": "From SpaceX To Apple: Jim Cramer Names 5 Stocks Worth Gifting Your Kids This Christmas",
+        "title": "Jim Cramer\u2019s 5 Stocks to Gift a Child for the Next 10 to 20 Years",
+        "publisher": "24/7 Wall St.",
+        "link": "https://247wallst.com/investing/2026/12/23/jim-cramers-5-stocks-to-gift-a-child-for-the-next-10-to-20-years/",
+        "time": "2026-12-23T21:32:56Z",
+        "tags": []
+      },
+      {
+        "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
+        "publisher": "Reuters",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html",
+        "time": "2026-12-23T21:30:01Z",
+        "tags": [
+          "chips",
+          "data"
+        ]
+      },
+      {
+        "title": "AAPL Stock: Veteran Bank Sees Apple Selling 10 Million iPhone Duos",
+        "publisher": "GuruFocus.com",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/aapl-stock-veteran-bank-sees-205515286.html",
+        "time": "2026-12-23T20:55:15Z",
+        "tags": []
+      },
+      {
+        "title": "ASML Reportedly Lobbying Congress To Soften MATCH Act Enforcement After Chip Bill Passes",
         "publisher": "Stocktwits",
-        "link": "https://stocktwits.com/news-articles/markets/equity/jim-cramer-5-stocks-to-gift-kids-spacex-ant-aapl-lly-amzn/cNdKdoARaIK",
-        "time": "2026-12-23T01:27:22Z",
-        "tags": []
-      },
-      {
-        "title": "Apple vs. Broadcom: Which Stock Is a Better Buy for 2027?",
-        "publisher": "Motley Fool",
-        "link": "https://www.fool.com/coverage/better-buy/2026/12/22/apple-vs-broadcom-which-stock-is-a-better-buy-for-2027/",
-        "time": "2026-12-23T00:36:01Z",
-        "tags": []
-      },
-      {
-        "title": "Apple Is on Track to Be the Best \"Magnificent Seven\" Stock of 2026. History Says What the Year's Leader Usually Does Next.",
-        "publisher": "Motley Fool",
-        "link": "https://www.fool.com/investing/2026/12/22/apple-is-on-track-to-be-the-best-magnificent-seven-stock-of-2026-history-says-what-the-year-s-leader-usually-does-next/",
-        "time": "2026-12-23T00:36:01Z",
-        "tags": []
-      },
-      {
-        "title": "Is Apple (AAPL) Fully Valued As AI Devices And Services Lift Sentiment?",
-        "publisher": "Simply Wall St.",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-fully-valued-ai-001312696.html",
-        "time": "2026-12-23T00:13:12Z",
-        "tags": []
+        "link": "https://stocktwits.com/news-articles/markets/equity/asml-reportedly-lobbying-congress-to-soften-match-act-enforcement-after-chip-bill-passes/cNdKv7SRa7G",
+        "time": "2026-12-23T18:39:51Z",
+        "tags": [
+          "chips",
+          "government"
+        ]
       }
     ],
     "MSFT": [
       {
-        "title": "5 Most Valuable Companies in the World Right Now",
-        "publisher": "Insider Monkey",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/5-most-valuable-companies-world-231630398.html",
-        "time": "2026-12-22T23:16:30Z",
+        "title": "GameStop vs. MercadoLibre: Which Stock Is a Better Buy for 2027?",
+        "publisher": "Motley Fool",
+        "link": "https://www.fool.com/coverage/better-buy/2026/12/23/gamestop-vs-mercadolibre-which-stock-is-a-better-buy-for-2027/",
+        "time": "2026-12-23T21:20:02Z",
         "tags": []
       },
       {
-        "title": "Stock Market Today, Dec. 22: Anthropic Falls Amid Tighter AI Chip Export Limits",
-        "publisher": "Motley Fool",
-        "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-anthropic-falls-amid-tighter-ai-chip-export-limits/",
-        "time": "2026-12-22T22:28:02Z",
+        "title": "IRA, Roth Or Brokerage: Which To Tap First In Retirement?",
+        "publisher": "Trefis",
+        "link": "https://www.trefis.com/stock/spy/articles/638136/ira-roth-or-brokerage-which-to-tap-first-in-retirement/2026-12-23",
+        "time": "2026-12-23T20:50:04Z",
+        "tags": []
+      },
+      {
+        "title": "Wall Street Sees 339% Upside for IREN Despite Funding Risks",
+        "publisher": "GuruFocus.com",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-sees-339-upside-203853657.html",
+        "time": "2026-12-23T20:38:53Z",
+        "tags": []
+      },
+      {
+        "title": "Leaving Nvidia? What To Decide About Your Company Stock",
+        "publisher": "Trefis",
+        "link": "https://www.trefis.com/stock/nvda/articles/638157/leaving-nvidia-what-to-decide-about-your-company-stock/2026-12-23",
+        "time": "2026-12-23T20:30:03Z",
         "tags": [
           "chips"
         ]
-      },
-      {
-        "title": "The Firm Behind American Funds Runs a $38 Billion Dividend ETF. It Has Beaten the S&P 500 Since Its 2022 Launch.",
-        "publisher": "24/7 Wall St.",
-        "link": "https://247wallst.com/investing/etf/2026/12/22/the-firm-behind-american-funds-runs-a-38-billion-dividend-etf-it-has-beaten-the-sp-500-since-its-2022-launch/",
-        "time": "2026-12-22T21:33:21Z",
-        "tags": []
-      },
-      {
-        "title": "Meta (META) Is Spending Big on AI. I Think the Payoff Is Worth the Wait",
-        "publisher": "TipRanks",
-        "link": "https://finance.yahoo.com/technology/ai/articles/meta-meta-spending-big-ai-204700546.html",
-        "time": "2026-12-22T20:47:00Z",
-        "tags": []
       }
     ],
     "NVDA": [
       {
-        "title": "Wall Street weighs the fallout from new AI chip restrictions",
+        "title": "First quarter red flags, cheap stocks winning out, Jensen Huang apology tour",
         "publisher": "Yahoo Finance Video",
-        "link": "https://finance.yahoo.com/video/wall-street-weighs-the-fallout-from-new-ai-chip-restrictions-211934313.html",
-        "time": "2026-12-22T21:19:34Z",
-        "tags": [
-          "chips"
-        ]
-      },
-      {
-        "title": "2026 laid bare the race between the US and China for AI dominance",
-        "publisher": "Yahoo Finance",
-        "link": "https://finance.yahoo.com/markets/article/2026-laid-bare-the-race-between-the-us-and-china-for-ai-dominance-193731617.html",
-        "time": "2026-12-22T19:37:31Z",
+        "link": "https://finance.yahoo.com/video/first-quarter-red-flags-cheap-stocks-winning-out-jensen-huang-apology-tour-184429340.html",
+        "time": "2026-12-23T18:44:29Z",
         "tags": []
       },
       {
-        "title": "Market sell-off, US Chip export controls spark backlash, AI build-out peaks and valleys",
+        "title": "Which cheap chip stocks are winning out",
         "publisher": "Yahoo Finance Video",
-        "link": "https://finance.yahoo.com/video/market-sell-off-us-chip-export-controls-spark-backlash-ai-build-out-peaks-and-valleys-184017539.html",
-        "time": "2026-12-22T18:40:17Z",
+        "link": "https://finance.yahoo.com/video/which-cheap-chip-stocks-are-winning-out-181522934.html",
+        "time": "2026-12-23T18:15:22Z",
         "tags": [
           "chips"
         ]
       },
       {
-        "title": "Mohamed El-Erian has a warning for Jensen Huang as the Nvidia CEO returns to the spotlight",
-        "publisher": "Yahoo Finance",
-        "link": "https://finance.yahoo.com/markets/stocks/article/mohamed-el-erian-has-a-warning-for-jensen-huang-as-the-nvidia-ceo-returns-to-the-spotlight-182704642.html",
-        "time": "2026-12-22T18:27:04Z",
+        "title": "Why Jensen Huang's apology tour doesn't matter",
+        "publisher": "Yahoo Finance Video",
+        "link": "https://finance.yahoo.com/video/why-jensen-huangs-apology-tour-doesnt-matter-175703591.html",
+        "time": "2026-12-23T17:57:03Z",
+        "tags": []
+      },
+      {
+        "title": "Markets outlook, Bitcoin security threats, S&P's credit rating cut of Nvidia",
+        "publisher": "Yahoo Finance Video",
+        "link": "https://finance.yahoo.com/video/markets-outlook-bitcoin-security-threats-sps-credit-rating-cut-of-nvidia-150733105.html",
+        "time": "2026-12-23T15:07:33Z",
         "tags": [
           "chips"
         ]
@@ -851,63 +878,66 @@
     ],
     "AMZN": [
       {
-        "title": "Majority of investors see an AI capex cliff by 2028, Barclays survey shows",
+        "title": "Mamdani's win over Amazon could spark a broader Big Tech battle, Uber veteran says",
         "publisher": "Yahoo Finance",
-        "link": "https://finance.yahoo.com/markets/stocks/article/majority-of-investors-see-an-ai-capex-cliff-by-2028-barclays-survey-shows-164858289.html",
-        "time": "2026-12-22T16:48:58Z",
+        "link": "https://finance.yahoo.com/markets/article/mamdanis-win-over-amazon-could-spark-a-broader-big-tech-battle-uber-veteran-says-172744030.html",
+        "time": "2026-12-23T17:27:44Z",
         "tags": []
       },
       {
-        "title": "Major US grid provider warns of power outages to come: What to know",
+        "title": "Citi calls 2027 'the year of personal agents' \u2014 and Google, Meta, and Amazon could cash in",
+        "publisher": "Yahoo Finance",
+        "link": "https://finance.yahoo.com/markets/article/citi-calls-2027-the-year-of-personal-agents--and-google-meta-and-amazon-could-cash-in-163938044.html",
+        "time": "2026-12-23T16:39:38Z",
+        "tags": []
+      },
+      {
+        "title": "NYC Mayor Mamdani takes on Big Tech, battling both Waymo and Amazon",
         "publisher": "Yahoo Finance Video",
-        "link": "https://finance.yahoo.com/video/major-us-grid-provider-warns-of-power-outages-to-come-what-to-know-143456323.html",
-        "time": "2026-12-22T14:34:56Z",
+        "link": "https://finance.yahoo.com/video/nyc-mayor-mamdani-takes-on-big-tech-battling-both-waymo-and-amazon-153537515.html",
+        "time": "2026-12-23T15:35:37Z",
         "tags": []
       },
       {
-        "title": "From SpaceX To Apple: Jim Cramer Names 5 Stocks Worth Gifting Your Kids This Christmas",
-        "publisher": "Stocktwits",
-        "link": "https://stocktwits.com/news-articles/markets/equity/jim-cramer-5-stocks-to-gift-kids-spacex-ant-aapl-lly-amzn/cNdKdoARaIK",
-        "time": "2026-12-23T01:27:22Z",
-        "tags": []
-      },
-      {
-        "title": "SpaceX's Starship lands in Texas, completing first full recovery of an orbital rocket",
-        "publisher": "Reuters",
-        "link": "https://uk.finance.yahoo.com/news/spacex-aims-cap-starship-flight-100521517.html",
-        "time": "2026-12-23T00:46:41Z",
-        "tags": []
+        "title": "Google, Amazon, Nvidia \u2014 the companies other companies talked about the most this year",
+        "publisher": "Yahoo Finance",
+        "link": "https://finance.yahoo.com/technology/article/google-amazon-nvidia--the-companies-other-companies-talked-about-the-most-this-year-110000493.html",
+        "time": "2026-12-23T11:00:00Z",
+        "tags": [
+          "chips"
+        ]
       }
     ],
     "GOOGL": [
       {
-        "title": "Tech giant files plans for massive LA development in bold expansion",
-        "publisher": "NY Post",
-        "link": "https://nypost.com/2026/12/22/business/google-files-plans-for-massive-la-playa-vista-office-complex/",
-        "time": "2026-12-23T02:04:10Z",
+        "title": "How Solid Is First Solar's 58% Margin?",
+        "publisher": "Trefis",
+        "link": "https://www.trefis.com/stock/fslr/articles/637961/one-number-that-makes-fslr-a-buy/2026-12-23",
+        "time": "2026-12-23T21:43:56Z",
         "tags": []
       },
       {
-        "title": "'Immediately Contact': Trump Pitches 3 States as Data Center Hubs, Says They Have 'Everything Going'and Want Business",
-        "publisher": "Benzinga",
-        "link": "https://finance.yahoo.com/technology/articles/immediately-contact-trump-pitches-3-233007541.html",
-        "time": "2026-12-22T23:30:07Z",
+        "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
+        "publisher": "Reuters",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html",
+        "time": "2026-12-23T21:30:01Z",
         "tags": [
-          "government"
+          "chips",
+          "data"
         ]
       },
       {
-        "title": "5 Most Valuable Companies in the World Right Now",
-        "publisher": "Insider Monkey",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/5-most-valuable-companies-world-231630398.html",
-        "time": "2026-12-22T23:16:30Z",
+        "title": "Alphabet's Waymo Faces $2.5 Million California Penalty",
+        "publisher": "GuruFocus.com",
+        "link": "https://finance.yahoo.com/technology/ai/articles/alphabets-waymo-faces-2-5-211422511.html",
+        "time": "2026-12-23T21:14:22Z",
         "tags": []
       },
       {
-        "title": "Stock Market Today, Dec. 22: Anthropic Falls Amid Tighter AI Chip Export Limits",
-        "publisher": "Motley Fool",
-        "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-anthropic-falls-amid-tighter-ai-chip-export-limits/",
-        "time": "2026-12-22T22:28:02Z",
+        "title": "Leaving Nvidia? What To Decide About Your Company Stock",
+        "publisher": "Trefis",
+        "link": "https://www.trefis.com/stock/nvda/articles/638157/leaving-nvidia-what-to-decide-about-your-company-stock/2026-12-23",
+        "time": "2026-12-23T20:30:03Z",
         "tags": [
           "chips"
         ]
@@ -915,157 +945,165 @@
     ],
     "META": [
       {
-        "title": "Could AI spending peak earlier than investors expect by 2028?",
-        "publisher": "Yahoo Finance Video",
-        "link": "https://finance.yahoo.com/video/could-ai-spending-peak-earlier-than-investors-expect-by-2028-181627965.html",
-        "time": "2026-12-22T18:16:27Z",
+        "title": "Citi calls 2027 'the year of personal agents' \u2014 and Google, Meta, and Amazon could cash in",
+        "publisher": "Yahoo Finance",
+        "link": "https://finance.yahoo.com/markets/article/citi-calls-2027-the-year-of-personal-agents--and-google-meta-and-amazon-could-cash-in-163938044.html",
+        "time": "2026-12-23T16:39:38Z",
         "tags": []
       },
       {
-        "title": "What Makes Meta Platforms (META) One of the World\u2019s 10 Most Valuable Companies?",
-        "publisher": "Insider Monkey",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/makes-meta-platforms-meta-one-234503162.html",
-        "time": "2026-12-22T23:45:03Z",
+        "title": "Google, Meta, and Tesla are market leaders again, and Dan Niles says investors may have to chase the rally",
+        "publisher": "Yahoo Finance",
+        "link": "https://finance.yahoo.com/markets/article/google-meta-and-tesla-are-market-leaders-again-and-dan-niles-says-investors-may-have-to-chase-the-rally-093000177.html",
+        "time": "2026-12-23T09:30:00Z",
         "tags": []
       },
       {
-        "title": "'Immediately Contact': Trump Pitches 3 States as Data Center Hubs, Says They Have 'Everything Going'and Want Business",
-        "publisher": "Benzinga",
-        "link": "https://finance.yahoo.com/technology/articles/immediately-contact-trump-pitches-3-233007541.html",
-        "time": "2026-12-22T23:30:07Z",
+        "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
+        "publisher": "Reuters",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html",
+        "time": "2026-12-23T21:30:01Z",
         "tags": [
-          "government"
+          "chips",
+          "data"
         ]
       },
       {
-        "title": "Why the Market Dipped But Meta Platforms (META) Gained Today",
-        "publisher": "Zacks",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/why-market-dipped-meta-platforms-214504189.html",
-        "time": "2026-12-22T21:45:04Z",
+        "title": "Meta Faces a Competition Review Over WhatsApp AI Access in a 500 Million-User Market",
+        "publisher": "GuruFocus.com",
+        "link": "https://finance.yahoo.com/technology/ai/articles/meta-faces-competition-review-over-202711797.html",
+        "time": "2026-12-23T20:27:11Z",
         "tags": []
       }
     ],
     "JPM": [
       {
-        "title": "Has IWD Kept Pace With The S&P 500?",
-        "publisher": "Trefis",
-        "link": "https://www.trefis.com/stock/iwd/articles/637617/has-the-iwd-value-etf-kept-pace-with-the-market/2026-12-22",
-        "time": "2026-12-22T21:28:38Z",
+        "title": "At 93, She Took On JPMorgan Over Trades in Her $80 Million Account. Her Brokers Were Her Own Grandsons. Arbitrators Awarded Her About $19 Million",
+        "publisher": "24/7 Wall St.",
+        "link": "https://247wallst.com/personal-finance/2026/12/23/at-93-she-took-on-jpmorgan-over-trades-in-her-80-million-account-her-brokers-were-her-own-grandsons-arbitrators-awarded-her-about-19-million/",
+        "time": "2026-12-23T20:55:08Z",
         "tags": []
       },
       {
-        "title": "Cybersecurity leads 2027 M&A consolidation as tech deal volume hits $1.09T",
-        "publisher": "Investing.com",
-        "link": "https://finance.yahoo.com/technology/articles/cybersecurity-leads-2027-m-consolidation-210712529.html",
-        "time": "2026-12-22T21:07:12Z",
+        "title": "Citi, HSBC and JPMorgan Back $1 Billion India Energy Deal",
+        "publisher": "GuruFocus.com",
+        "link": "https://finance.yahoo.com/energy/articles/citi-hsbc-jpmorgan-back-1-183342678.html",
+        "time": "2026-12-23T18:33:42Z",
         "tags": []
       },
       {
-        "title": "Large-cap US bank stocks: valuations, NII outlook and sector signals",
-        "publisher": "Investing.com",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/large-cap-us-bank-stocks-205743879.html",
-        "time": "2026-12-22T20:57:43Z",
+        "title": "All 6 Big Bank Stocks Are Losing in a Winning Year for the S&P 500",
+        "publisher": "24/7 Wall St.",
+        "link": "https://247wallst.com/investing/2026/12/23/all-6-big-bank-stocks-are-losing-in-a-winning-year-for-the-sp-500/",
+        "time": "2026-12-23T16:42:49Z",
         "tags": []
       },
       {
-        "title": "Has iShares DYNF Earned Its Higher Fee?",
-        "publisher": "Trefis",
-        "link": "https://www.trefis.com/stock/dynf/articles/637718/ishares-dynf-or-an-s-p-500-fund-worth-the-fee/2026-12-22",
-        "time": "2026-12-22T20:38:00Z",
+        "title": "Deutsche Bank Eyes Wealth-Asset Management Integration: What's Ahead?",
+        "publisher": "Zacks",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/deutsche-bank-eyes-wealth-asset-155800413.html",
+        "time": "2026-12-23T15:58:00Z",
         "tags": []
       }
     ],
     "V": [
       {
-        "title": "US holiday retail spending rose 5% as online sales picked up, Visa says",
-        "publisher": "Yahoo Finance",
-        "link": "https://finance.yahoo.com/markets/article/us-holiday-retail-spending-rose-5-as-online-sales-picked-up-visa-says-120100106.html",
-        "time": "2026-12-22T12:01:00Z",
+        "title": "Why lower-income shoppers are driving holiday spending",
+        "publisher": "Yahoo Finance Video",
+        "link": "https://finance.yahoo.com/video/why-lower-income-shoppers-are-driving-holiday-spending-144001689.html",
+        "time": "2026-12-23T14:40:01Z",
         "tags": []
       },
       {
-        "title": "Visa (V) Advances While Market Declines: Some Information for Investors",
-        "publisher": "Zacks",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/visa-v-advances-while-market-214505465.html",
-        "time": "2026-12-22T21:45:05Z",
+        "title": "Is The GARP ETF Riskier Than The S&P 500?",
+        "publisher": "Trefis",
+        "link": "https://www.trefis.com/stock/garp/articles/638110/is-the-ishares-garp-etf-riskier-than-the-s-p-500/2026-12-23",
+        "time": "2026-12-23T20:40:05Z",
         "tags": []
       },
       {
-        "title": "AMZN, COST, WMT, TGT In Focus: US Holiday Sales Clock Strongest Year Since 2022, Mastercard Data Shows",
-        "publisher": "Stocktwits",
-        "link": "https://stocktwits.com/news-articles/markets/equity/amzn-cost-wmt-tgt-in-focus-us-holiday-sales-clock-strongest-year-since-2022-mastercard-data-shows/cNdhVWsRaII",
-        "time": "2026-12-22T17:36:16Z",
+        "title": "Here\u2019s What Strengthens Visa\u2019s (V) Durable Competitive Position",
+        "publisher": "Insider Monkey",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/strengthens-visa-v-durable-competitive-182253813.html",
+        "time": "2026-12-23T18:22:53Z",
         "tags": []
       },
       {
-        "title": "Holiday Retail Spending Growth Hits 4-Year High, Mastercard Says",
-        "publisher": "MT Newswires",
-        "link": "https://finance.yahoo.com/economy/articles/holiday-retail-spending-growth-hits-164456732.html",
-        "time": "2026-12-22T16:44:56Z",
+        "title": "Visa (V) Stock May Be Fully Priced On Fresh AI Commerce News",
+        "publisher": "Simply Wall St.",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/visa-v-stock-may-fully-180934382.html",
+        "time": "2026-12-23T18:09:34Z",
         "tags": []
       }
     ],
     "XOM": [
       {
-        "title": "How Investors Are Reacting To ExxonMobil Stock Papua LNG Approval",
-        "publisher": "Simply Wall St.",
-        "link": "https://finance.yahoo.com/energy/articles/investors-reacting-exxonmobil-stock-papua-200805106.html",
-        "time": "2026-12-22T20:08:05Z",
-        "tags": []
-      },
-      {
-        "title": "Your 2026 RMD Is Due Dec. 31 and Missing It Costs 25%. These 2 ETFs Are Where the Money Goes After It Lands",
+        "title": "Two Retirees Each Collect $6,000 a Month in Dividends. One Owes the IRS About $10,000 a Year. The Other Owes Nothing, Because Hers Come Out of a Roth",
         "publisher": "24/7 Wall St.",
-        "link": "https://247wallst.com/investing/etf/2026/12/22/your-2026-rmd-is-due-dec-31-and-missing-it-costs-25-these-2-etfs-are-where-the-money-goes-after-it-lands/",
-        "time": "2026-12-22T19:33:38Z",
+        "link": "https://247wallst.com/personal-finance/2026/12/23/two-retirees-each-collect-6000-a-month-in-dividends-one-owes-the-irs-about-10000-a-year-the-other-owes-nothing-because-hers-come-out-of-a-roth/",
+        "time": "2026-12-23T18:17:41Z",
         "tags": []
       },
       {
-        "title": "Goldman Sachs Sees Oil Prices Defying Wall Street",
-        "publisher": "GuruFocus.com",
-        "link": "https://finance.yahoo.com/energy/articles/goldman-sachs-sees-oil-prices-163303775.html",
-        "time": "2026-12-22T16:33:03Z",
+        "title": "Are You Overpaying For ExxonMobil Stock Versus Its Rivals?",
+        "publisher": "Trefis",
+        "link": "https://www.trefis.com/stock/xom/articles/637899/are-you-overpaying-for-exxonmobil-stock-versus-its-rivals/2026-12-23",
+        "time": "2026-12-23T16:20:09Z",
         "tags": []
       },
       {
-        "title": "Will ExxonMobil's Papua LNG Project Boost Its Long-Term LNG Growth?",
-        "publisher": "Zacks",
-        "link": "https://finance.yahoo.com/energy/articles/exxonmobils-papua-lng-project-boost-154800643.html",
-        "time": "2026-12-22T15:48:00Z",
+        "title": "VIX Today: What Wall Street\u2019s Fear Gauge Is Telling Investors Today",
+        "publisher": "24/7 Wall St.",
+        "link": "https://247wallst.com/investing/2026/12/23/vix-today-what-wall-streets-fear-gauge-is-telling-investors-today/",
+        "time": "2026-12-23T15:07:42Z",
+        "tags": []
+      },
+      {
+        "title": "We Told You to Sell Exxon. The Stock Kept Climbing. Buy, Sell or Hold Now?",
+        "publisher": "24/7 Wall St.",
+        "link": "https://247wallst.com/investing/2026/12/23/we-told-you-to-sell-exxon-the-stock-kept-climbing-buy-sell-or-hold-now/",
+        "time": "2026-12-23T13:07:54Z",
         "tags": []
       }
     ],
     "JNJ": [
       {
-        "title": "Johnson & Johnson (JNJ) Stock Could Be 47% Below Fair Value Despite Myeloma Trial Data",
-        "publisher": "Simply Wall St.",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/johnson-johnson-jnj-stock-could-220950602.html",
-        "time": "2026-12-22T22:09:50Z",
+        "title": "Is Johnson & Johnson Stock A Safe Investment?",
+        "publisher": "Trefis",
+        "link": "https://www.trefis.com/stock/jnj/articles/638154/is-johnson-johnson-stock-a-safe-investment/2026-12-23",
+        "time": "2026-12-23T20:10:04Z",
         "tags": []
       },
       {
-        "title": "What Is Johnson & Johnson (JNJ) Betting On With Its $1.1 Billion AI Cancer Deal?",
-        "publisher": "Simply Wall St.",
-        "link": "https://finance.yahoo.com/healthcare/articles/johnson-johnson-jnj-betting-1-211306325.html",
-        "time": "2026-12-22T21:13:06Z",
+        "title": "Amgen vs. Johnson & Johnson: Which Healthcare Stock Is a Better Buy for 2027?",
+        "publisher": "Motley Fool",
+        "link": "https://www.fool.com/coverage/better-buy/2026/12/23/amgen-vs-johnson-and-johnson-which-healthcare-stock-is-a-better-buy-for-2027/",
+        "time": "2026-12-23T18:20:02Z",
         "tags": []
       },
       {
-        "title": "Sector Update: Healthcare Stocks Advance Late Afternoon",
-        "publisher": "MT Newswires",
-        "link": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-advance-afternoon-205321190.html",
-        "time": "2026-12-22T20:53:21Z",
-        "tags": []
-      },
-      {
-        "title": "Your 2026 RMD Is Due Dec. 31 and Missing It Costs 25%. These 2 ETFs Are Where the Money Goes After It Lands",
+        "title": "Two Retirees Each Collect $6,000 a Month in Dividends. One Owes the IRS About $10,000 a Year. The Other Owes Nothing, Because Hers Come Out of a Roth",
         "publisher": "24/7 Wall St.",
-        "link": "https://247wallst.com/investing/etf/2026/12/22/your-2026-rmd-is-due-dec-31-and-missing-it-costs-25-these-2-etfs-are-where-the-money-goes-after-it-lands/",
-        "time": "2026-12-22T19:33:38Z",
+        "link": "https://247wallst.com/personal-finance/2026/12/23/two-retirees-each-collect-6000-a-month-in-dividends-one-owes-the-irs-about-10000-a-year-the-other-owes-nothing-because-hers-come-out-of-a-roth/",
+        "time": "2026-12-23T18:17:41Z",
+        "tags": []
+      },
+      {
+        "title": "How Many Shares of Johnson & Johnson, Merck or Gilead Sciences Pay $1,000 a Month in Dividends?",
+        "publisher": "TIKR",
+        "link": "https://www.tikr.com/blog/how-many-shares-of-johnson-johnson-merck-or-gilead-sciences-pay-1000-a-month-in-dividends?ref=yahoofinancedividend&tlnk=yf-261223-xx2vh37q",
+        "time": "2026-12-23T16:37:05Z",
         "tags": []
       }
     ],
     "RY.TO": [
+      {
+        "title": "Rayonier (RYN) Stock Still Looks Cheap Following Its 36% Five Year Slide",
+        "publisher": "Simply Wall St.",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/rayonier-ryn-stock-still-looks-031122451.html",
+        "time": "2026-12-23T03:11:22Z",
+        "tags": []
+      },
       {
         "title": "UniUni placed in receivership as brands, 3PLs navigate US pickup halt",
         "publisher": "Supply Chain Dive",
@@ -1076,31 +1114,31 @@
     ],
     "SHOP.TO": [
       {
-        "title": "Can Pinterest Stock Get Back To Its Old High?",
-        "publisher": "Trefis",
-        "link": "https://www.trefis.com/stock/pins/articles/637606/can-pinterest-stock-get-back-to-its-old-high/2026-12-22",
-        "time": "2026-12-23T01:08:55Z",
+        "title": "Cathie Wood\u2019s ARK Buys Archer Aviation Again, Cuts Palantir Stake",
+        "publisher": "TipRanks",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-ark-buys-archer-204242437.html",
+        "time": "2026-12-23T20:42:42Z",
         "tags": []
       },
       {
-        "title": "What Became of These 5 Companies After the Collapse of Archegos Capital Management?",
-        "publisher": "Insider Monkey",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/became-5-companies-collapse-archegos-214402894.html",
-        "time": "2026-12-22T21:44:02Z",
+        "title": "Cathie Wood Just Dropped $2.8 Million on This Flying Taxi Stock",
+        "publisher": "GuruFocus.com",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-just-dropped-2-141755391.html",
+        "time": "2026-12-23T14:17:55Z",
         "tags": []
       },
       {
-        "title": "Shopify Stock Is Back Near Its Record High. Here's What I Think of It Now.",
-        "publisher": "Motley Fool",
-        "link": "https://www.fool.com/investing/2026/12/22/shopify-stock-is-back-near-its-record-high-here-s-what-i-think-of-it-now/",
-        "time": "2026-12-22T18:27:02Z",
+        "title": "Cathie Wood Dumps Nearly 8,000 More Palantir Shares",
+        "publisher": "GuruFocus.com",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-dumps-nearly-8-134107496.html",
+        "time": "2026-12-23T13:41:07Z",
         "tags": []
       },
       {
-        "title": "Shopify and 2 other high-beta stocks with Santa rally potential",
-        "publisher": "Investing.com",
-        "link": "https://finance.yahoo.com/markets/stocks/articles/shopify-2-other-high-beta-141814738.html",
-        "time": "2026-12-22T14:18:14Z",
+        "title": "Palantir Soars 16% in a Week as JPMorgan Picks It for 2027. Michael Burry Calls Its Valuation \u201cLaughable.\u201d Who\u2019s Right?",
+        "publisher": "TIKR",
+        "link": "https://www.tikr.com/blog/palantir-soars-16-in-a-week-as-jpmorgan-picks-it-for-2027-michael-burry-calls-its-valuation-laughable-whos-right?ref=yahoofinance&tlnk=yf-261223-gxw986mp",
+        "time": "2026-12-23T13:20:37Z",
         "tags": []
       }
     ],
@@ -1134,33 +1172,65 @@
         "tags": []
       }
     ],
+    "CNR.TO": [
+      {
+        "title": "3 Railroad Stocks That Keep Paying Dividends Through Economic Booms and Busts",
+        "publisher": "24/7 Wall St.",
+        "link": "https://247wallst.com/investing/2026/12/23/3-railroad-stocks-that-keep-paying-dividends-through-economic-booms-and-busts/",
+        "time": "2026-12-23T16:47:11Z",
+        "tags": []
+      }
+    ],
+    "BN.TO": [
+      {
+        "title": "Brookfield (TSX:BN) Stock Looks Cheap on Earnings Even After a 72% Run",
+        "publisher": "Simply Wall St.",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/brookfield-tsx-bn-stock-looks-191112958.html",
+        "time": "2026-12-23T19:11:12Z",
+        "tags": [
+          "earnings"
+        ]
+      }
+    ],
     "BMO.TO": [
+      {
+        "title": "Nike turnaround outlook: cheap valuation but estimates keep falling",
+        "publisher": "Investing.com",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/nike-turnaround-outlook-cheap-valuation-205524672.html",
+        "time": "2026-12-23T20:55:24Z",
+        "tags": []
+      },
+      {
+        "title": "Bank of Montreal (TSX:BMO) Eyes $2.5 Billion Loan Risk Transfer By January",
+        "publisher": "Simply Wall St.",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/bank-montreal-tsx-bmo-eyes-191038848.html",
+        "time": "2026-12-23T19:10:38Z",
+        "tags": []
+      },
+      {
+        "title": "BMO Raises Its Vistra Target to $201. Is It Still Too Low?",
+        "publisher": "TIKR",
+        "link": "https://www.tikr.com/blog/bmo-raises-its-vistra-target-to-201-is-it-still-too-low?ref=yahoofinance&tlnk=yf-261223-ccm66fjp",
+        "time": "2026-12-23T13:37:19Z",
+        "tags": []
+      },
       {
         "title": "Gilead Sciences shares jump 3% after FDA approves blood cancer treatment",
         "publisher": "Proactive",
         "link": "https://www.proactiveinvestors.com/companies/news/1103988/gilead-sciences-shares-jump-3-after-fda-approves-blood-cancer-treatment-1103988.html",
         "time": "2026-12-22T15:40:00Z",
         "tags": []
-      },
-      {
-        "title": "BMO pursues $2.5 billion SRT as it pushes toward 15% ROE target - Bloomberg",
-        "publisher": "Investing.com",
-        "link": "https://finance.yahoo.com/small-business/articles/bmo-pursues-2-5-billion-142028672.html",
-        "time": "2026-12-21T14:20:28Z",
-        "tags": []
-      }
-    ],
-    "SU.TO": [
-      {
-        "title": "Suncor Energy (TSX:SU) Sets Record 2027 Targets After A Buying Opportunity Or Priced In",
-        "publisher": "Simply Wall St.",
-        "link": "https://finance.yahoo.com/energy/articles/suncor-energy-tsx-su-sets-001240500.html",
-        "time": "2026-12-22T00:12:40Z",
-        "tags": []
       }
     ]
   },
-  "big_moves": [],
+  "big_moves": [
+    {
+      "ticker": "0700.HK",
+      "city": "hong-kong",
+      "change": 0.0464,
+      "has_news": true
+    }
+  ],
   "problems": [],
   "days": {
     "2026-12-03": {
@@ -1447,16 +1517,16 @@
       "hot": [],
       "themes": {
         "tariffs": 2,
-        "rates": 5,
-        "chips": 40,
-        "geopolitics": 2,
-        "government": 9,
-        "data": 7,
-        "earnings": 3
+        "rates": 3,
+        "chips": 29,
+        "geopolitics": 3,
+        "government": 8,
+        "data": 17,
+        "earnings": 11
       },
-      "pool": 333,
-      "spy_change": 0.0056,
-      "big_moves": 0
+      "pool": 336,
+      "spy_change": 0.004,
+      "big_moves": 1
     }
   }
 }
