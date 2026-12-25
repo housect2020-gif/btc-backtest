@@ -3,7 +3,7 @@
   "name": "Hong Kong",
   "currency": "HKD",
   "fx_to_usd": 0.127593,
-  "run_at": "2026-12-25T08:43:27+00:00",
+  "run_at": "2026-12-25T15:58:50+00:00",
   "as_of": "2026-12-24",
   "demo": false,
   "rule": "Above 50-day average and up over 3 months, ranked by 3-month change",
@@ -119,8 +119,8 @@
   "problems": [],
   "benchmark": {
     "ticker": "2800.HK",
-    "close": 22.78,
+    "close": 22.86,
     "above_ma": false,
-    "momentum_3m": -0.0931
+    "momentum_3m": -0.0792
   }
 }
