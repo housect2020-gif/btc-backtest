@@ -2,8 +2,8 @@
   "city": "hong-kong",
   "name": "Hong Kong",
   "currency": "HKD",
-  "fx_to_usd": 0.127577,
-  "run_at": "2026-12-24T15:56:07+00:00",
+  "fx_to_usd": 0.127593,
+  "run_at": "2026-12-25T08:43:27+00:00",
   "as_of": "2026-12-24",
   "demo": false,
   "rule": "Above 50-day average and up over 3 months, ranked by 3-month change",
@@ -16,62 +16,62 @@
     {
       "ticker": "0700.HK",
       "date": "2026-12-24",
-      "close": 359.0,
-      "ma50": 370.948,
+      "close": 358.8,
+      "ma50": 370.944,
       "above_ma": false,
-      "momentum_3m": -0.1811,
-      "day_change": -0.0044,
+      "momentum_3m": -0.1816,
+      "day_change": -0.005,
       "flag": ""
     },
     {
       "ticker": "9988.HK",
       "date": "2026-12-24",
-      "close": 83.75,
-      "ma50": 91.192,
+      "close": 83.65,
+      "ma50": 91.19,
       "above_ma": false,
-      "momentum_3m": -0.2386,
-      "day_change": -0.0012,
+      "momentum_3m": -0.2395,
+      "day_change": -0.0024,
       "flag": ""
     },
     {
       "ticker": "0005.HK",
       "date": "2026-12-24",
-      "close": 123.4,
-      "ma50": 132.8519,
+      "close": 123.5,
+      "ma50": 132.8539,
       "above_ma": false,
-      "momentum_3m": -0.2131,
-      "day_change": 0.0033,
+      "momentum_3m": -0.2124,
+      "day_change": 0.0041,
       "flag": ""
     },
     {
       "ticker": "1299.HK",
       "date": "2026-12-24",
-      "close": 73.2,
-      "ma50": 74.2,
+      "close": 73.1,
+      "ma50": 74.198,
       "above_ma": false,
-      "momentum_3m": -0.0343,
-      "day_change": 0.0021,
+      "momentum_3m": -0.0356,
+      "day_change": 0.0007,
       "flag": ""
     },
     {
       "ticker": "0939.HK",
       "date": "2026-12-24",
-      "close": 10.45,
-      "ma50": 9.9929,
+      "close": 10.43,
+      "ma50": 9.9925,
       "above_ma": true,
-      "momentum_3m": 0.1047,
-      "day_change": 0.0097,
+      "momentum_3m": 0.1026,
+      "day_change": 0.0077,
       "flag": "",
       "rank": 1
     },
     {
       "ticker": "3690.HK",
       "date": "2026-12-24",
-      "close": 71.35,
-      "ma50": 70.361,
+      "close": 71.4,
+      "ma50": 70.362,
       "above_ma": true,
-      "momentum_3m": -0.0125,
-      "day_change": 0.0056,
+      "momentum_3m": -0.0118,
+      "day_change": 0.0063,
       "flag": ""
     },
     {
@@ -88,11 +88,11 @@
     {
       "ticker": "1810.HK",
       "date": "2026-12-24",
-      "close": 25.28,
-      "ma50": 26.7464,
+      "close": 25.22,
+      "ma50": 26.7452,
       "above_ma": false,
-      "momentum_3m": -0.0489,
-      "day_change": 0.0235,
+      "momentum_3m": -0.0512,
+      "day_change": 0.0211,
       "flag": ""
     },
     {
@@ -108,19 +108,19 @@
     {
       "ticker": "2318.HK",
       "date": "2026-12-24",
-      "close": 51.2,
-      "ma50": 50.8532,
+      "close": 51.25,
+      "ma50": 50.8542,
       "above_ma": true,
-      "momentum_3m": -0.0385,
-      "day_change": 0.0069,
+      "momentum_3m": -0.0376,
+      "day_change": 0.0079,
       "flag": ""
     }
   ],
   "problems": [],
   "benchmark": {
     "ticker": "2800.HK",
-    "close": 22.86,
+    "close": 22.78,
     "above_ma": false,
-    "momentum_3m": -0.0792
+    "momentum_3m": -0.0931
   }
 }
