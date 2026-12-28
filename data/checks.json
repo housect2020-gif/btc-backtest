@@ -1,23 +1,20 @@
 {
-  "run_at": "2026-12-28T17:07:34+00:00",
+  "run_at": "2026-12-28T21:23:40+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
       "name": "Tokyo",
-      "status": "partly verified",
+      "status": "verified",
       "notes": [],
       "verified": [
         "7203.T",
+        "6758.T",
+        "6861.T",
         "6501.T",
         "9432.T",
         "7974.T"
       ],
-      "disputed": [
-        {
-          "ticker": "6758.T",
-          "reason": "3-month change differs"
-        }
-      ]
+      "disputed": []
     },
     "hong-kong": {
       "name": "Hong Kong",
@@ -61,8 +58,8 @@
       "status": "verified",
       "notes": [],
       "verified": [
-        "AAPL",
         "AMZN",
+        "META",
         "V"
       ],
       "disputed": []
@@ -84,6 +81,8 @@
   },
   "verified": {
     "7203.T": "tokyo",
+    "6758.T": "tokyo",
+    "6861.T": "tokyo",
     "6501.T": "tokyo",
     "9432.T": "tokyo",
     "7974.T": "tokyo",
@@ -100,8 +99,8 @@
     "DTE.DE": "frankfurt",
     "BMW.DE": "frankfurt",
     "MUV2.DE": "frankfurt",
-    "AAPL": "new-york",
     "AMZN": "new-york",
+    "META": "new-york",
     "V": "new-york",
     "SHOP.TO": "toronto",
     "ENB.TO": "toronto",
