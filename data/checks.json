@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-29T21:23:38+00:00",
+  "run_at": "2026-12-29T21:37:33+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -73,6 +73,7 @@
         "CNR.TO",
         "BN.TO",
         "CP.TO",
+        "SU.TO",
         "ATD.TO"
       ],
       "disputed": []
@@ -105,6 +106,7 @@
     "CNR.TO": "toronto",
     "BN.TO": "toronto",
     "CP.TO": "toronto",
+    "SU.TO": "toronto",
     "ATD.TO": "toronto"
   }
 }
