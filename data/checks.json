@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-31T21:23:34+00:00",
+  "run_at": "2026-12-31T21:37:48+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -69,7 +69,6 @@
       "verified": [
         "SHOP.TO",
         "ENB.TO",
-        "CNR.TO",
         "BN.TO",
         "CP.TO",
         "SU.TO",
@@ -101,7 +100,6 @@
     "V": "new-york",
     "SHOP.TO": "toronto",
     "ENB.TO": "toronto",
-    "CNR.TO": "toronto",
     "BN.TO": "toronto",
     "CP.TO": "toronto",
     "SU.TO": "toronto",
