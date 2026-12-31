@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-31T07:13:28+00:00",
+  "run_at": "2026-12-31T08:43:34+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -43,19 +43,15 @@
     },
     "frankfurt": {
       "name": "Frankfurt",
-      "status": "partly verified",
+      "status": "verified",
       "notes": [],
       "verified": [
+        "ALV.DE",
         "DTE.DE",
         "BMW.DE",
         "MUV2.DE"
       ],
-      "disputed": [
-        {
-          "ticker": "ALV.DE",
-          "reason": "3-month change differs"
-        }
-      ]
+      "disputed": []
     },
     "new-york": {
       "name": "New York",
@@ -99,6 +95,7 @@
     "REL.L": "london",
     "DGE.L": "london",
     "LSEG.L": "london",
+    "ALV.DE": "frankfurt",
     "DTE.DE": "frankfurt",
     "BMW.DE": "frankfurt",
     "MUV2.DE": "frankfurt",
