@@ -1,5 +1,5 @@
 {
-  "run_at": "2027-01-01T07:13:28+00:00",
+  "run_at": "2027-01-01T08:43:31+00:00",
   "demo": false,
   "cities": {
     "tokyo": {
@@ -27,22 +27,18 @@
     },
     "london": {
       "name": "London",
-      "status": "partly verified",
+      "status": "verified",
       "notes": [],
       "verified": [
         "SHEL.L",
+        "AZN.L",
         "ULVR.L",
         "BP.L",
         "GSK.L",
         "REL.L",
         "LSEG.L"
       ],
-      "disputed": [
-        {
-          "ticker": "AZN.L",
-          "reason": "3-month change differs"
-        }
-      ]
+      "disputed": []
     },
     "frankfurt": {
       "name": "Frankfurt",
@@ -90,6 +86,7 @@
     "0939.HK": "hong-kong",
     "0941.HK": "hong-kong",
     "SHEL.L": "london",
+    "AZN.L": "london",
     "ULVR.L": "london",
     "BP.L": "london",
     "GSK.L": "london",
